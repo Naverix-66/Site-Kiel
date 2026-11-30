@@ -169,7 +169,12 @@ scene.add(lumiereInterieure);
 // Le halo (« bloom ») : tout ce qui est très lumineux bave un peu de
 // lumière autour de lui, comme dans un objectif photo. C'est lui qui
 // fait briller les cases à ouvrir et l'étoile.
-const composition = new EffectComposer(rendu);
+// ⚠️ Passer par un compositeur (pour le halo) fait perdre l'anticrénelage
+// du canvas : les bords deviennent « en escalier ». On lui fournit donc
+// une image de travail multi-échantillonnée (samples: 4 = MSAA × 4) et
+// en demi-flottants (HalfFloat), pour des dégradés propres.
+const imageDeTravail = new THREE.WebGLRenderTarget(1, 1, { samples: 4, type: THREE.HalfFloatType });
+const composition = new EffectComposer(rendu, imageDeTravail);
 composition.addPass(new RenderPass(scene, camera));
 const halo = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.4, 0.45, 1.5);
 composition.addPass(halo);
@@ -500,9 +505,10 @@ etoile.position.set(0, Y_HAUT + TOIT + 0.22, Z_PIGNON - 0.1);
 // --- la plaque « pour Klara » sur le socle ---
 (function plaque() {
     const c = document.createElement("canvas");
-    c.width = 1024;
-    c.height = 160;
+    c.width = 2048;
+    c.height = 320;
     const p = c.getContext("2d");
+    p.scale(2, 2);   // on dessine comme avant, mais en deux fois plus fin
     const fond = p.createLinearGradient(0, 0, 0, 160);
     fond.addColorStop(0, "#FFFAF3");
     fond.addColorStop(1, "#F3E2CF");
@@ -524,7 +530,7 @@ etoile.position.set(0, Y_HAUT + TOIT + 0.22, Z_PIGNON - 0.1);
     p.fillText("pour " + CONFIG.prenom, 512, 86);
     const texture = new THREE.CanvasTexture(c);
     texture.colorSpace = THREE.SRGBColorSpace;
-    texture.anisotropy = 8;
+    texture.anisotropy = rendu.capabilities.getMaxAnisotropy();
     const objet = maille(new THREE.PlaneGeometry(1.8, 0.28), new THREE.MeshPhysicalMaterial({ map: texture, roughness: 0.35, clearcoat: 0.6, transparent: true }));
     objet.position.set(0, SOCLE / 2, PROFONDEUR / 2 + 0.255);
     objet.castShadow = false;
@@ -648,13 +654,15 @@ function dessinerEtiquette(t) {
     const w = c.width;
     const h = c.height;
     const rond = t.forme === "rond";
+    // k : les traits sont pensés pour 240 px par unité ; on les agrandit d'autant
+    const k = w / (t.largeur * 240);
     p.clearRect(0, 0, w, h);
 
     // le fond pastel, avec un reflet en haut à gauche
     p.save();
     p.beginPath();
     if (rond) p.arc(w / 2, h / 2, w / 2, 0, Math.PI * 2);
-    else p.roundRect(0, 0, w, h, 18);
+    else p.roundRect(0, 0, w, h, 18 * k);
     p.clip();
     p.fillStyle = COULEURS_TIROIRS[TEINTES[t.jour]];
     p.fillRect(0, 0, w, h);
@@ -671,15 +679,15 @@ function dessinerEtiquette(t) {
     or.addColorStop(0.5, "#A9813F");
     or.addColorStop(1, "#E3C489");
     p.strokeStyle = or;
-    p.lineWidth = 4;
+    p.lineWidth = 4 * k;
     p.beginPath();
-    if (rond) p.arc(w / 2, h / 2, w / 2 - 22, 0, Math.PI * 2);
-    else p.roundRect(16, 16, w - 32, h - 32, 8);
+    if (rond) p.arc(w / 2, h / 2, w / 2 - 22 * k, 0, Math.PI * 2);
+    else p.roundRect(16 * k, 16 * k, w - 32 * k, h - 32 * k, 8 * k);
     p.stroke();
-    p.lineWidth = 1.5;
+    p.lineWidth = 1.5 * k;
     p.beginPath();
-    if (rond) p.arc(w / 2, h / 2, w / 2 - 30, 0, Math.PI * 2);
-    else p.roundRect(24, 24, w - 48, h - 48, 6);
+    if (rond) p.arc(w / 2, h / 2, w / 2 - 30 * k, 0, Math.PI * 2);
+    else p.roundRect(24 * k, 24 * k, w - 48 * k, h - 48 * k, 6 * k);
     p.stroke();
 
     // le numéro, doré à chaud (ou rose quand la case est ouverte)
@@ -744,7 +752,7 @@ function creerTiroir(jour, largeur, hauteur, position, normale, droite, forme) {
 
     // l'étiquette : un canvas devient une texture, posée sur la façade
     const canvas = document.createElement("canvas");
-    const resolution = 240;
+    const resolution = 480;   // pixels par unité : assez pour rester net de près
     canvas.width = Math.round(largeur * resolution);
     canvas.height = Math.round(hauteur * resolution);
     const texture = new THREE.CanvasTexture(canvas);
