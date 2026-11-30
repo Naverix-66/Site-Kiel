@@ -1,0 +1,1955 @@
+/* ============================================================
+   DÉCEMBRE — le coffret de l'Avent
+   ============================================================
+    1. Variables
+    2. Base et mise en page
+    3. En-tête et perles
+    4. La scène 3D, la caméra, le coffret
+    5. Le toit
+    6. Le corps et l'intérieur
+    7. Les tiroirs
+    8. Les portes
+    9. Le ruban et le fermoir
+   10. Le socle
+   11. Le pied de page et la bulle
+   12. La carte
+   13. Les types de carte
+   14. Le panneau de développement
+   15. Moins d'animations
+
+   L'UNITÉ « em » DU COFFRET
+   Tout le coffret est dessiné en em, et .scene reçoit
+   font-size: var(--em). Il suffit donc de changer --em pour que
+   TOUT le coffret grandisse ou rétrécisse d'un bloc, en gardant
+   ses proportions. --em est calculé pour que le coffret (38 em de
+   large, environ 63 em de haut) tienne dans l'écran.
+   ============================================================ */
+
+
+/* ============================================================
+   1. VARIABLES
+   ============================================================ */
+:root {
+    /* le fond : un velours prune très sombre */
+    --velours-clair: #5A3740;
+    --velours: #382128;
+    --velours-fonce: #1D1014;
+
+    /* le coffret : chocolat, glaçage, satin */
+    --cacao-clair: #9A6852;
+    --cacao: #7C4F3E;
+    --cacao-fonce: #5E3829;
+    --cacao-ombre: #3F2219;
+    --creme: #FFF6EC;
+    --ivoire: #F8EBDD;
+    --rose-pale: #FBE3E8;
+    --rose: #F2B7C4;
+    --rose-vif: #E795A8;
+    --rose-fonce: #C26F84;
+    --bleu-pale: #DDE8F2;
+    --or-clair: #F6E3B4;
+    --or: #D8B06A;
+    --or-fonce: #A27C3C;
+
+    --texte-clair: #F7E9DC;
+    --texte-doux: rgba(247, 233, 220, 0.6);
+    --encre: #4A2F2A;
+    --encre-douce: #8C6F66;
+
+    --police-titre: 'Cormorant Garamond', Georgia, serif;
+    --police-texte: 'Jost', system-ui, sans-serif;
+    --police-main: 'Caveat', cursive;
+    --police-script: 'Pinyon Script', cursive;
+
+    --sortie: cubic-bezier(.2, .8, .2, 1);
+    --ressort: cubic-bezier(.34, 1.45, .5, 1);
+
+    /* La taille du coffret : la plus petite de trois limites.
+       - 88 % de la largeur de l'écran, répartis sur 38 em
+       - la hauteur de l'écran moins l'en-tête et le pied (≈ 200 px),
+         répartie sur 64 em
+       - 11 px maximum (sur ordinateur, inutile d'aller plus gros) */
+    --em: min(calc(88vw / 38), calc((100vh - 200px) / 64), 11px);
+}
+
+/* svh = la hauteur de l'écran quand les barres de Safari sont
+   visibles : le coffret ne se fait jamais couper. */
+@supports (height: 100svh) {
+    :root {
+        --em: min(calc(88vw / 38), calc((100svh - 200px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 64), 11px);
+    }
+}
+
+
+/* ============================================================
+   2. BASE ET MISE EN PAGE
+   ============================================================ */
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    height: 100%;
+    background-color: var(--velours-fonce);
+    background-image: radial-gradient(ellipse 120% 75% at 50% 42%, var(--velours-clair) 0%, var(--velours) 48%, var(--velours-fonce) 100%);
+    background-attachment: fixed;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    color: var(--texte-clair);
+    font-family: var(--police-texte);
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+button:focus {
+    outline: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--or);
+    outline-offset: 3px;
+}
+
+#fond,
+#paillettes {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+#fond {
+    z-index: 0;
+}
+
+#paillettes {
+    z-index: 70;
+}
+
+
+/* ============================================================
+   3. EN-TÊTE ET PERLES
+   ============================================================ */
+.entete {
+    position: relative;
+    z-index: 2;
+    flex: none;
+    text-align: center;
+    padding: 14px 56px 2px;
+}
+
+body.autonome .entete {
+    padding-top: 6px;
+}
+
+.entete__surtitre {
+    margin: 0;
+    font-size: 0.64rem;
+    font-weight: 400;
+    letter-spacing: 0.36em;
+    text-transform: uppercase;
+    color: var(--or-clair);
+    opacity: 0.75;
+}
+
+.entete__titre {
+    margin: 2px 0 9px;
+    font-family: var(--police-titre);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 2.1rem;
+    line-height: 1;
+    color: var(--creme);
+    text-shadow: 0 2px 18px rgba(255, 200, 150, 0.25);
+}
+
+/* Le collier : 24 perles, une par case */
+.perles {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+}
+
+.perle {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1px solid rgba(246, 227, 180, 0.28);
+    transition: background-color 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+
+.perle--dispo {
+    border-color: var(--or);
+    animation: perle-respire 2.2s ease-in-out infinite;
+}
+
+.perle--ouverte {
+    border-color: transparent;
+    background: radial-gradient(circle at 35% 30%, #fff 0 14%, var(--rose) 45%, var(--rose-fonce) 100%);
+    box-shadow: 0 0 6px rgba(242, 183, 196, 0.55);
+    animation: perle-pose 0.5s var(--ressort);
+}
+
+@keyframes perle-respire {
+    0%, 100% { box-shadow: 0 0 2px rgba(216, 176, 106, 0.3); }
+    50% { box-shadow: 0 0 8px rgba(246, 227, 180, 0.9); }
+}
+
+@keyframes perle-pose {
+    from { transform: scale(0.3); }
+}
+
+.bouton-son {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    color: var(--or-clair);
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.bouton-son svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.son-barre {
+    display: none;
+}
+
+.bouton-son--coupe {
+    opacity: 0.45;
+}
+
+.bouton-son--coupe .son-ondes {
+    display: none;
+}
+
+.bouton-son--coupe .son-barre {
+    display: inline;
+}
+
+
+/* ============================================================
+   4. LA SCÈNE 3D, LA CAMÉRA, LE COFFRET
+   ============================================================
+   La 3D CSS repose sur deux propriétés :
+   - perspective (sur .scene) : à quelle distance est l'œil. Plus
+     elle est petite, plus la 3D est « forte ». Elle est en em pour
+     rester proportionnelle au coffret, quelle que soit sa taille ;
+   - transform-style: preserve-3d (sur chaque parent) : sans elle,
+     chaque élément « s'aplatit » sur son parent et la profondeur
+     disparaît.
+
+   ⚠️ Le piège classique : overflow: hidden, filter ou opacity < 1
+   sur un parent EN 3D l'aplatit aussi. On n'en met donc jamais sur
+   .camera, .coffret, .corps, .interieur, .porte, .tiroir.
+   ============================================================ */
+.scene {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--em);
+    perspective: 125em;
+    perspective-origin: 50% 42%;
+}
+
+.camera {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.95s var(--sortie);
+}
+
+.coffret {
+    position: relative;
+    width: 38em;
+    transform-style: preserve-3d;
+    animation: balancement 10s ease-in-out infinite;
+}
+
+/* Le coffret se balance très doucement : c'est ce qui montre, sans
+   rien dire, que c'est un objet en volume. */
+@keyframes balancement {
+    0%, 100% { transform: rotateY(-4deg) rotateX(3deg); }
+    50% { transform: rotateY(4deg) rotateX(1.5deg); }
+}
+
+/* Pendant qu'une carte est sortie, on fige le balancement (sinon le
+   tiroir bougerait sous la carte). */
+.coffret--fige {
+    animation-play-state: paused;
+}
+
+.ombre {
+    position: absolute;
+    left: 50%;
+    bottom: -2.6em;
+    width: 46em;
+    height: 5em;
+    margin-left: -23em;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.25) 40%, transparent 70%);
+    transform: translateZ(-3em);
+    pointer-events: none;
+}
+
+
+/* ============================================================
+   5. LE TOIT
+   ============================================================ */
+.toit {
+    position: relative;
+    width: 38em;
+    height: 16em;
+    margin-bottom: -1.3em;           /* il chevauche le haut de la façade */
+    transform: translateZ(0.3em);
+    transform-style: preserve-3d;
+    pointer-events: none;            /* seule la case 24 est cliquable */
+}
+
+.toit > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.toit__halo {
+    opacity: 0.35;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: etoile-respire 3.5s ease-in-out infinite;
+}
+
+.toit__etoile {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+@keyframes etoile-respire {
+    0%, 100% { opacity: 0.25; transform: scale(0.85); }
+    50% { opacity: 0.55; transform: scale(1.05); }
+}
+
+/* Le 24 ouvert : l'étoile s'illumine pour de bon. */
+.coffret--noel .toit__halo {
+    animation: etoile-noel 2.2s ease-in-out infinite;
+}
+
+.coffret--noel .toit__etoile {
+    animation: etoile-tourne 6s linear infinite;
+}
+
+@keyframes etoile-noel {
+    0%, 100% { opacity: 0.8; transform: scale(1.4); }
+    50% { opacity: 1; transform: scale(1.9); }
+}
+
+@keyframes etoile-tourne {
+    to { transform: rotate(360deg); }
+}
+
+
+/* ============================================================
+   6. LE CORPS ET L'INTÉRIEUR
+   ============================================================ */
+.corps {
+    position: relative;
+    width: 36em;
+    height: 44em;
+    margin: 0 auto;
+    transform-style: preserve-3d;
+    border-radius: 0.3em 0.3em 0 0;
+    background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.12), transparent 8%, transparent 92%, rgba(0, 0, 0, 0.12)),
+        linear-gradient(180deg, var(--cacao-clair) 0%, var(--cacao) 45%, var(--cacao-fonce) 100%);
+    cursor: pointer;
+}
+
+/* Un rang de perles de glaçage tout autour de la façade */
+.corps::before {
+    content: "";
+    position: absolute;
+    inset: 0.45em;
+    border-radius: 0.2em;
+    background:
+        radial-gradient(circle, var(--creme) 32%, transparent 38%) top / 0.75em 0.75em repeat-x,
+        radial-gradient(circle, var(--creme) 32%, transparent 38%) bottom / 0.75em 0.75em repeat-x,
+        radial-gradient(circle, var(--creme) 32%, transparent 38%) left / 0.75em 0.75em repeat-y,
+        radial-gradient(circle, var(--creme) 32%, transparent 38%) right / 0.75em 0.75em repeat-y;
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+/* L'épaisseur de la boîte : deux panneaux tournés de 90°, qui partent
+   vers l'arrière. On ne les voit que de biais, quand le coffret se balance. */
+.corps__cote {
+    position: absolute;
+    top: 0;
+    width: 7em;
+    height: 100%;
+    background: linear-gradient(90deg, var(--cacao-fonce), var(--cacao-ombre));
+}
+
+.corps__cote--g {
+    left: 0;
+    transform-origin: left center;
+    transform: rotateY(90deg);
+}
+
+.corps__cote--d {
+    right: 0;
+    transform-origin: right center;
+    transform: rotateY(-90deg);
+}
+
+/* Le mur de tiroirs. La grille décrit la place de chaque case :
+   « j6 j6 » = la case 6 prend deux colonnes, etc. Les numéros sont
+   volontairement mélangés, comme dans un vrai calendrier de l'Avent :
+   chercher la case du jour fait partie du plaisir. */
+.interieur {
+    position: absolute;
+    inset: 1.5em 1.6em;
+    padding: 0.9em;
+    border-radius: 0.4em;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(7, 1fr);
+    gap: 0.55em;
+    grid-template-areas:
+        "j6  j6  j14 j3"
+        "j19 j12 j1  j22"
+        "j9  j12 j17 j17"
+        "j4  j21 j11 j20"
+        "j23 j23 j8  j20"
+        "j15 j2  j18 j7"
+        "j10 j13 j5  j16";
+    transform-style: preserve-3d;
+    background:
+        radial-gradient(circle at 0.7em 0.7em, rgba(255, 255, 255, 0.5) 0.1em, transparent 0.14em) 0 0 / 1.4em 1.4em,
+        linear-gradient(180deg, #F7D5DC, #EFC2CC);
+    box-shadow:
+        inset 0 0.5em 1.2em rgba(70, 25, 25, 0.35),
+        inset 0 0 0 0.12em rgba(120, 60, 50, 0.25);
+}
+
+/* Le flot de lumière quand les portes s'ouvrent */
+.interieur__lumiere {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(ellipse at 50% 45%, rgba(255, 236, 200, 0.95), rgba(255, 214, 160, 0.4) 50%, transparent 80%);
+    opacity: 0;
+    transform: translateZ(4em);
+    pointer-events: none;
+}
+
+.coffret--ouvert .interieur__lumiere {
+    animation: flot-de-lumiere 1.8s ease-out 0.25s;
+}
+
+@keyframes flot-de-lumiere {
+    0% { opacity: 0; }
+    25% { opacity: 0.85; }
+    100% { opacity: 0; }
+}
+
+
+/* ============================================================
+   7. LES TIROIRS
+   ============================================================
+   Chaque tiroir est une vraie petite boîte en 3D :
+     .tiroir__creux   le trou dans le mur, éclairé de l'intérieur
+     .tiroir__boite   la boîte qui sort, avec :
+       .tiroir__face  la façade (numéro, bouton)
+       .tiroir__cote  4 côtés tournés de 90° qui partent vers l'arrière
+
+   Au repos, la boîte est au ras du mur : ses côtés sont DERRIÈRE le
+   mur, donc invisibles. Quand on l'ouvre, on l'avance (translateZ) :
+   les côtés sortent du mur, et la perspective les montre.
+   ============================================================ */
+.tiroir {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 0.3em;
+    transform-style: preserve-3d;
+    --face: var(--ivoire);
+    --face-fonce: #E9D5C2;
+}
+
+.tiroir--rose {
+    --face: #FBE0E6;
+    --face-fonce: #EDBFCB;
+}
+
+.tiroir--bleu {
+    --face: #E2ECF5;
+    --face-fonce: #BFD0E2;
+}
+
+.tiroir--ivoire {
+    --face: #FBF0E4;
+    --face-fonce: #E7D3BF;
+}
+
+.tiroir__creux {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(ellipse at 50% 55%, #FFF0C9 0%, #F2C27E 22%, #8A4C34 62%, #3A1A12 100%);
+    box-shadow: inset 0 0.35em 0.7em rgba(0, 0, 0, 0.6);
+}
+
+.tiroir__boite {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    transform-style: preserve-3d;
+    transform: translateZ(0.06em);
+    transition: transform 0.7s var(--sortie);
+}
+
+.tiroir--deja .tiroir__boite {
+    transform: translateZ(0.5em);
+}
+
+.tiroir--sorti .tiroir__boite {
+    transform: translateZ(3.4em);
+}
+
+.tiroir__cote {
+    position: absolute;
+    background: linear-gradient(rgba(90, 40, 30, 0.12), rgba(90, 40, 30, 0.32)), var(--face-fonce);
+}
+
+.tiroir__cote--h {
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3.5em;
+    transform-origin: top center;
+    transform: rotateX(-90deg);
+}
+
+.tiroir__cote--b {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3.5em;
+    transform-origin: bottom center;
+    transform: rotateX(90deg);
+}
+
+.tiroir__cote--g {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 3.5em;
+    transform-origin: left center;
+    transform: rotateY(90deg);
+}
+
+.tiroir__cote--d {
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 3.5em;
+    transform-origin: right center;
+    transform: rotateY(-90deg);
+}
+
+.tiroir__face {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2em;
+    background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 45%),
+        var(--face);
+    box-shadow:
+        inset 0.08em 0.08em 0 rgba(255, 255, 255, 0.85),
+        inset -0.1em -0.12em 0 rgba(110, 60, 50, 0.16),
+        0 0.15em 0.35em rgba(70, 25, 25, 0.28);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transition: box-shadow 0.4s;
+}
+
+/* le filet doré, à l'intérieur de la façade */
+.tiroir__face::before {
+    content: "";
+    position: absolute;
+    inset: 0.3em;
+    border-radius: 0.15em;
+    border: 0.07em solid rgba(190, 150, 85, 0.75);
+    pointer-events: none;
+}
+
+.tiroir--deja .tiroir__face {
+    box-shadow:
+        inset 0.08em 0.08em 0 rgba(255, 255, 255, 0.85),
+        inset -0.1em -0.12em 0 rgba(110, 60, 50, 0.16),
+        0 0.5em 0.8em rgba(70, 25, 25, 0.35);
+}
+
+.tiroir__numero {
+    position: relative;
+    font-family: var(--police-titre);
+    font-weight: 600;
+    font-size: 2.1em;
+    line-height: 0.9;
+    /* un numéro « doré à chaud » : un dégradé découpé dans le texte */
+    background: linear-gradient(170deg, #C9A05A 0%, #9A7232 40%, #D7B677 60%, #8C6427 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.tiroir--large .tiroir__numero,
+.tiroir--haut .tiroir__numero {
+    font-size: 2.7em;
+}
+
+.tiroir--deja .tiroir__numero {
+    background: linear-gradient(170deg, #D98CA0, #B66479 60%, #D98CA0);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+/* le bouton du tiroir : une petite perle */
+.tiroir__bouton {
+    position: relative;
+    width: 0.7em;
+    height: 0.7em;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff 0 18%, #F4E8DA 40%, #C8B197 100%);
+    box-shadow: 0 0.08em 0.14em rgba(80, 40, 30, 0.45);
+}
+
+/* l'icône qui remplace le bouton une fois la case ouverte */
+.tiroir__icone {
+    display: none;
+    width: 1.5em;
+    height: 1.5em;
+    color: var(--rose-fonce);
+}
+
+.tiroir__icone svg {
+    width: 100%;
+    height: 100%;
+}
+
+.tiroir--deja .tiroir__bouton {
+    display: none;
+}
+
+.tiroir--deja .tiroir__icone {
+    display: block;
+}
+
+/* le petit nœud des grands tiroirs */
+.tiroir__noeud {
+    width: 3.4em;
+    height: 1.4em;
+    margin-bottom: 0.1em;
+}
+
+/* --- le halo des cases à ouvrir --- */
+.tiroir__halo {
+    position: absolute;
+    inset: -0.2em;
+    border-radius: 0.45em;
+    box-shadow: 0 0 0.9em 0.25em rgba(255, 216, 150, 0.9), inset 0 0 0.5em rgba(255, 220, 160, 0.7);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.tiroir--dispo .tiroir__halo {
+    animation: halo 2.8s ease-in-out infinite;
+}
+
+.tiroir--aujourdhui .tiroir__halo {
+    animation: halo-fort 1.8s ease-in-out infinite;
+}
+
+@keyframes halo {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 0.65; }
+}
+
+@keyframes halo-fort {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+}
+
+/* --- le reflet qui passe sur la case du jour --- */
+.tiroir__reflet {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.tiroir__reflet::after {
+    content: "";
+    position: absolute;
+    top: -20%;
+    bottom: -20%;
+    width: 40%;
+    left: -60%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+    transform: skewX(-15deg);
+    opacity: 0;
+}
+
+.tiroir--aujourdhui .tiroir__reflet::after {
+    animation: reflet 3.2s ease-in-out infinite 0.6s;
+}
+
+@keyframes reflet {
+    0% { left: -60%; opacity: 0; }
+    10% { opacity: 1; }
+    45% { left: 120%; opacity: 1; }
+    46%, 100% { left: 120%; opacity: 0; }
+}
+
+/* --- la secousse « pas encore » --- */
+.tiroir.secoue .tiroir__boite {
+    animation: secousse 0.45s ease-in-out;
+}
+
+@keyframes secousse {
+    0%, 100% { transform: translateZ(0.06em); }
+    20% { transform: translateZ(0.06em) translateX(-0.18em) rotateZ(-1.5deg); }
+    40% { transform: translateZ(0.06em) translateX(0.18em) rotateZ(1.5deg); }
+    60% { transform: translateZ(0.06em) translateX(-0.1em) rotateZ(-0.8deg); }
+    80% { transform: translateZ(0.06em) translateX(0.08em); }
+}
+
+/* --- une case qui s'ouvre sous ses yeux (minuit) --- */
+.tiroir--nouveau .tiroir__face {
+    animation: nouveau 1.2s var(--ressort);
+}
+
+@keyframes nouveau {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+}
+
+/* --- la case 24 : la fenêtre ronde de la couronne --- */
+.tiroir--rond {
+    position: absolute;
+    left: 50%;
+    top: 60%;
+    width: 4.4em;
+    height: 4.4em;
+    margin: -2.2em 0 0 -2.2em;
+    border-radius: 50%;
+    pointer-events: auto;
+    transform: translateZ(0.2em);
+}
+
+.tiroir--rond .tiroir__boite {
+    transform-origin: left center;
+}
+
+/* elle ne glisse pas : elle s'ouvre comme une petite porte */
+.tiroir--rond.tiroir--deja .tiroir__boite {
+    transform: translateZ(0.1em) rotateY(-28deg);
+}
+
+.tiroir--rond.tiroir--sorti .tiroir__boite {
+    transform: translateZ(0.2em) rotateY(-118deg);
+}
+
+.tiroir--rond .tiroir__face {
+    background:
+        radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 55%),
+        var(--face);
+    box-shadow:
+        inset 0 0 0 0.22em var(--or),
+        inset 0 0 0 0.32em var(--creme),
+        0 0.15em 0.4em rgba(40, 15, 10, 0.4);
+}
+
+.tiroir--rond .tiroir__face::before {
+    inset: 0.55em;
+    border-radius: 50%;
+}
+
+.tiroir--rond .tiroir__numero {
+    font-size: 1.9em;
+}
+
+.tiroir--rond .tiroir__noeud,
+.tiroir--rond .tiroir__bouton {
+    display: none;
+}
+
+.tiroir--rond .tiroir__halo {
+    border-radius: 50%;
+}
+
+.tiroir--rond .tiroir__icone {
+    width: 1.2em;
+    height: 1.2em;
+}
+
+
+/* ============================================================
+   8. LES PORTES
+   ============================================================
+   Chaque porte tourne autour de sa charnière (transform-origin
+   sur le bord extérieur). rotateY(-112deg) : la porte gauche
+   pivote vers nous et vers la gauche, comme une armoire.
+   Une porte a deux faces (dessus / dessous) et une tranche.
+   backface-visibility: hidden cache la face qui nous tourne le dos.
+   ============================================================ */
+.porte {
+    position: absolute;
+    top: 1.5em;
+    bottom: 1.5em;
+    width: 16.4em;
+    transform-style: preserve-3d;
+    transition: transform 1.45s cubic-bezier(.6, .02, .2, 1);
+}
+
+.porte--gauche {
+    left: 1.6em;
+    transform-origin: left center;
+    transform: translateZ(0.35em);
+}
+
+.porte--droite {
+    right: 1.6em;
+    transform-origin: right center;
+    transform: translateZ(0.35em);
+}
+
+.coffret--ouvert .porte--gauche {
+    transform: translateZ(0.35em) rotateY(-112deg);
+}
+
+.coffret--ouvert .porte--droite {
+    transform: translateZ(0.35em) rotateY(112deg);
+    transition-delay: 0.09s;
+}
+
+.porte__face,
+.porte__dos {
+    position: absolute;
+    inset: 0;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.porte__face {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1em;
+    padding: 1.3em 1.15em;
+    background:
+        linear-gradient(170deg, rgba(255, 255, 255, 0.08), transparent 40%),
+        linear-gradient(180deg, #936250 0%, var(--cacao) 55%, #6C4232 100%);
+    box-shadow:
+        inset 0 0 0 0.12em rgba(255, 246, 236, 0.18),
+        inset 0 0 1.2em rgba(40, 15, 10, 0.25);
+}
+
+.porte--gauche .porte__face {
+    border-radius: 0.3em 0.05em 0.05em 0.3em;
+    box-shadow:
+        inset 0 0 0 0.12em rgba(255, 246, 236, 0.18),
+        inset -0.18em 0 0.15em rgba(30, 10, 5, 0.35);
+}
+
+.porte--droite .porte__face {
+    border-radius: 0.05em 0.3em 0.3em 0.05em;
+    box-shadow:
+        inset 0 0 0 0.12em rgba(255, 246, 236, 0.18),
+        inset 0.18em 0 0.15em rgba(30, 10, 5, 0.35);
+}
+
+/* Les panneaux en arc, crème, bordés de rose */
+.panneau {
+    position: relative;
+    flex: 1;
+    border-radius: 50% 50% 0.5em 0.5em / 4em 4em 0.5em 0.5em;
+    background: var(--creme);
+    box-shadow:
+        inset 0 0 0 0.3em var(--creme),
+        inset 0 0 0 0.48em var(--rose),
+        0 0.25em 0.45em rgba(40, 15, 10, 0.4);
+}
+
+.panneau__motif {
+    position: absolute;
+    inset: 0.85em;
+    border-radius: inherit;
+}
+
+/* en haut : des pois blancs sur fond rose */
+.panneau--haut .panneau__motif {
+    background:
+        radial-gradient(circle, rgba(255, 255, 255, 0.95) 0.13em, transparent 0.16em) 0 0 / 1.3em 1.3em,
+        radial-gradient(circle, rgba(255, 255, 255, 0.95) 0.13em, transparent 0.16em) 0.65em 0.65em / 1.3em 1.3em,
+        var(--rose-pale);
+}
+
+/* en bas : un capitonné crème */
+.panneau--bas .panneau__motif {
+    background:
+        repeating-linear-gradient(45deg, transparent 0 1.1em, rgba(194, 111, 132, 0.28) 1.1em 1.18em),
+        repeating-linear-gradient(-45deg, transparent 0 1.1em, rgba(194, 111, 132, 0.28) 1.1em 1.18em),
+        #FCEFE6;
+}
+
+.poignee {
+    position: absolute;
+    top: 50%;
+    width: 1.1em;
+    height: 1.1em;
+    margin-top: -0.55em;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff 0 15%, #F6E9D8 40%, #BFA585 100%);
+    box-shadow: 0 0.15em 0.25em rgba(30, 10, 5, 0.5);
+}
+
+.porte--gauche .poignee {
+    right: 0.55em;
+}
+
+.porte--droite .poignee {
+    left: 0.55em;
+}
+
+/* l'intérieur des portes : un papier rayé rose et crème */
+.porte__dos {
+    transform: rotateY(180deg);
+    background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.12), transparent 30%),
+        repeating-linear-gradient(90deg, #F8D5DD 0 0.9em, #FFF3EE 0.9em 1.8em);
+    border-radius: 0.3em;
+    box-shadow: inset 0 0 0 0.45em #F2C4CF, inset 0 0 0 0.55em var(--or);
+}
+
+/* la tranche : l'épaisseur de la porte, sur le bord qui s'ouvre */
+.porte__tranche {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 0.35em;
+    background: var(--cacao-fonce);
+}
+
+.porte--gauche .porte__tranche {
+    right: 0;
+    transform-origin: right center;
+    transform: rotateY(-90deg);
+}
+
+.porte--droite .porte__tranche {
+    left: 0;
+    transform-origin: left center;
+    transform: rotateY(90deg);
+}
+
+/* une fois ouvertes, les portes ne doivent plus capter les touchers */
+.coffret--ouvert .porte {
+    pointer-events: none;
+}
+
+.coffret--ouvert .corps {
+    cursor: default;
+}
+
+
+/* ============================================================
+   9. LE RUBAN ET LE FERMOIR
+   ============================================================ */
+.ruban {
+    position: absolute;
+    top: 1.5em;
+    bottom: 1.5em;
+    left: 50%;
+    width: 2.6em;
+    margin-left: -1.3em;
+    transform: translateZ(0.75em);
+    transform-style: preserve-3d;
+}
+
+.ruban__bande {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #D9849A 0%, #F4BCCA 28%, #FDE5EB 46%, #F2AFBF 62%, #D27D93 100%);
+    box-shadow: 0 0 0.5em rgba(60, 15, 25, 0.35);
+    transform-origin: top center;
+}
+
+.noeud {
+    position: absolute;
+    left: 50%;
+    top: 3.4em;
+    width: 15.5em;
+    height: 10em;
+    margin-left: -7.75em;
+    transform: translateZ(0.3em);
+    filter: drop-shadow(0 0.35em 0.4em rgba(50, 15, 20, 0.45));
+    animation: noeud-attend 2.6s ease-in-out infinite;
+}
+
+.noeud svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* le nœud « respire » pour inviter à tirer dessus */
+@keyframes noeud-attend {
+    0%, 100% { transform: translateZ(0.3em) scale(1); }
+    50% { transform: translateZ(0.3em) scale(1.045); }
+}
+
+.noeud__boucle,
+.noeud__pan,
+.noeud__centre {
+    transform-box: fill-box;
+}
+
+.noeud__boucle--g { transform-origin: right center; }
+.noeud__boucle--d { transform-origin: left center; }
+.noeud__pan--g { transform-origin: right top; }
+.noeud__pan--d { transform-origin: left top; }
+.noeud__centre { transform-origin: center; }
+
+/* --- on tire sur le ruban : le nœud se défait, le ruban tombe --- */
+.ruban--part .noeud {
+    animation: none;
+}
+
+.ruban--part .noeud__boucle--g {
+    animation: boucle-g 0.5s cubic-bezier(.5, 0, .7, .4) forwards;
+}
+
+.ruban--part .noeud__boucle--d {
+    animation: boucle-d 0.5s cubic-bezier(.5, 0, .7, .4) forwards;
+}
+
+.ruban--part .noeud__centre {
+    animation: centre 0.45s ease-in 0.2s forwards;
+}
+
+.ruban--part .noeud__pan--g {
+    animation: pan-g 0.7s ease-in 0.15s forwards;
+}
+
+.ruban--part .noeud__pan--d {
+    animation: pan-d 0.7s ease-in 0.15s forwards;
+}
+
+.ruban--part .ruban__bande {
+    animation: bande 0.75s cubic-bezier(.55, 0, .8, .5) 0.25s forwards;
+}
+
+@keyframes boucle-g {
+    30% { transform: scale(1.1, 0.9); }
+    100% { transform: translateX(30%) scale(0, 0.3) rotate(-30deg); opacity: 0; }
+}
+
+@keyframes boucle-d {
+    30% { transform: scale(1.1, 0.9); }
+    100% { transform: translateX(-30%) scale(0, 0.3) rotate(30deg); opacity: 0; }
+}
+
+@keyframes centre {
+    to { transform: scale(0); opacity: 0; }
+}
+
+@keyframes pan-g {
+    to { transform: translate(-20%, 140%) rotate(25deg); opacity: 0; }
+}
+
+@keyframes pan-d {
+    to { transform: translate(20%, 140%) rotate(-25deg); opacity: 0; }
+}
+
+@keyframes bande {
+    to { transform: translateY(65%) scaleY(0.4); opacity: 0; }
+}
+
+.coffret--denoue .ruban {
+    display: none;
+}
+
+/* --- le fermoir : un médaillon en cœur, les fois suivantes --- */
+.fermoir {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 3.4em;
+    height: 3.4em;
+    margin: -1.7em 0 0 -1.7em;
+    transform: translateZ(0.6em) scale(0);
+    opacity: 0;
+    filter: drop-shadow(0 0.2em 0.25em rgba(30, 10, 5, 0.5));
+    pointer-events: none;
+}
+
+.fermoir svg {
+    width: 100%;
+    height: 100%;
+}
+
+.coffret--denoue .fermoir {
+    transform: translateZ(0.6em) scale(1);
+    opacity: 1;
+    transition: transform 0.5s var(--ressort), opacity 0.3s;
+}
+
+.coffret--fermoir-saute .fermoir,
+.coffret--ouvert .fermoir {
+    transform: translateZ(2.5em) translateY(-1.2em) scale(1.4) rotate(-12deg);
+    opacity: 0;
+    transition: transform 0.45s ease-out, opacity 0.35s ease-in 0.1s;
+}
+
+.fermoir.secoue,
+.ruban.secoue .noeud {
+    animation: petite-secousse 0.45s ease-in-out;
+}
+
+@keyframes petite-secousse {
+    0%, 100% { transform: translateZ(0.6em) rotate(0); }
+    25% { transform: translateZ(0.6em) rotate(-8deg); }
+    50% { transform: translateZ(0.6em) rotate(7deg); }
+    75% { transform: translateZ(0.6em) rotate(-4deg); }
+}
+
+
+/* ============================================================
+   10. LE SOCLE
+   ============================================================ */
+.socle {
+    position: relative;
+    width: 38em;
+    height: 3.8em;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-style: preserve-3d;
+    border-radius: 0.25em 0.25em 0.55em 0.55em;
+    background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.15), transparent 10%, transparent 90%, rgba(0, 0, 0, 0.15)),
+        linear-gradient(180deg, #8A5A47, var(--cacao-fonce) 60%, var(--cacao-ombre));
+}
+
+/* le glaçage qui coule du bord du socle */
+.socle::before {
+    content: "";
+    position: absolute;
+    left: 0.4em;
+    right: 0.4em;
+    top: -0.1em;
+    height: 0.95em;
+    background:
+        radial-gradient(circle at 50% 0, var(--creme) 0.42em, transparent 0.46em) 0 0 / 0.95em 0.95em repeat-x;
+}
+
+.socle__cote {
+    position: absolute;
+    top: 0;
+    width: 8em;
+    height: 100%;
+    background: var(--cacao-ombre);
+}
+
+.socle__cote--g {
+    left: 0;
+    transform-origin: left center;
+    transform: rotateY(90deg);
+}
+
+.socle__cote--d {
+    right: 0;
+    transform-origin: right center;
+    transform: rotateY(-90deg);
+}
+
+.plaque {
+    position: relative;
+    font-family: var(--police-script);
+    font-size: 1.85em;
+    line-height: 1;
+    padding: 0.18em 0.85em 0.12em;
+    color: #7A4A3B;
+    background: linear-gradient(180deg, #FFFAF3, #F6E7D6);
+    border-radius: 1em;
+    box-shadow:
+        inset 0 0 0 0.06em var(--or),
+        inset 0 0 0 0.12em #FFFAF3,
+        inset 0 0 0 0.16em var(--or-fonce),
+        0 0.08em 0.2em rgba(30, 10, 5, 0.5);
+    transform: translateZ(0.25em);
+}
+
+
+/* ============================================================
+   11. LE PIED DE PAGE ET LA BULLE
+   ============================================================ */
+.pied {
+    position: relative;
+    z-index: 2;
+    flex: none;
+    text-align: center;
+    padding: 4px 20px 16px;
+}
+
+.pied__message {
+    margin: 0;
+    font-family: var(--police-titre);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.3rem;
+    line-height: 1.25;
+    color: var(--creme);
+}
+
+.pied__message.apparait {
+    animation: apparait 0.6s var(--sortie);
+}
+
+@keyframes apparait {
+    from { opacity: 0; transform: translateY(6px); }
+}
+
+.pied__decompte {
+    margin: 5px 0 0;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--or-clair);
+    opacity: 0.72;
+    font-variant-numeric: tabular-nums;
+}
+
+.bulle {
+    position: fixed;
+    z-index: 40;
+    left: 50%;
+    bottom: calc(env(safe-area-inset-bottom) + 92px);
+    width: max-content;
+    max-width: min(86vw, 22rem);
+    margin: 0;
+    padding: 11px 18px;
+    border-radius: 18px;
+    text-align: center;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    color: var(--encre);
+    background: rgba(255, 246, 236, 0.96);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(216, 176, 106, 0.6);
+    transform: translate(-50%, 12px) scale(0.96);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.35s var(--ressort), opacity 0.25s;
+}
+
+.bulle--visible {
+    transform: translate(-50%, 0) scale(1);
+    opacity: 1;
+}
+
+.bulle__indice {
+    display: block;
+    margin-top: 5px;
+    font-family: var(--police-main);
+    font-size: 1.15rem;
+    color: var(--rose-fonce);
+}
+
+
+/* ============================================================
+   12. LA CARTE
+   ============================================================
+   .voile   le fond assombri et flouté, qui centre la carte
+   .carte   l'objet 3D : deux faces dos à dos
+   ============================================================ */
+.voile {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px);
+    perspective: 1300px;
+    background: rgba(20, 8, 12, 0);
+    transition: background-color 0.6s, -webkit-backdrop-filter 0.6s, backdrop-filter 0.6s;
+}
+
+.voile[hidden] {
+    display: none;
+}
+
+.voile--actif {
+    background: rgba(20, 8, 12, 0.55);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.carte {
+    position: relative;
+    width: min(100%, 21.5rem);
+    transform-style: preserve-3d;
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+.carte__face {
+    border-radius: 18px;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+/* La face avant est « dans le flux » : c'est elle qui donne sa
+   hauteur à la carte. Le dos se cale dessus (inset: 0). */
+.carte__face--avant {
+    position: relative;
+    max-height: calc(100svh - 48px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    padding: 22px 24px 14px;
+    color: var(--encre);
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 60%),
+        linear-gradient(180deg, #FFF9F2, #FBEEE2);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(216, 176, 106, 0.35);
+}
+
+/* le double filet doré, comme une carte de papeterie */
+.carte__face--avant::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(216, 176, 106, 0.65);
+    box-shadow: inset 0 0 0 3px #FFF9F2, inset 0 0 0 4px rgba(216, 176, 106, 0.35);
+    pointer-events: none;
+}
+
+.carte__face--dos {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.35), transparent 50%),
+        radial-gradient(circle, rgba(255, 255, 255, 0.55) 1.2px, transparent 1.6px) 0 0 / 16px 16px,
+        linear-gradient(160deg, #F7C9D3, #E9A2B4);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+}
+
+.dos__cadre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 26px 34px;
+    border-radius: 999px 999px 18px 18px;
+    border: 1.5px solid rgba(255, 246, 236, 0.9);
+    box-shadow: inset 0 0 0 4px rgba(216, 176, 106, 0.5);
+    color: #FFF8F1;
+}
+
+.dos__numero {
+    font-family: var(--police-titre);
+    font-weight: 600;
+    font-size: 5rem;
+    line-height: 1;
+}
+
+.dos__mot {
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+}
+
+.carte__croix {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--encre-douce);
+}
+
+.carte__croix svg {
+    width: 18px;
+    height: 18px;
+}
+
+.carte__haut {
+    display: flex;
+    justify-content: space-between;
+    padding-right: 30px;
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--encre-douce);
+}
+
+.carte__genre {
+    margin: 14px 0 6px;
+    text-align: center;
+    font-family: var(--police-titre);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--rose-fonce);
+}
+
+.carte__genre::before,
+.carte__genre::after {
+    content: "";
+    display: inline-block;
+    width: 26px;
+    height: 1px;
+    margin: 0 10px;
+    vertical-align: middle;
+    background: rgba(194, 111, 132, 0.45);
+}
+
+.carte__corps {
+    position: relative;
+    text-align: center;
+}
+
+.carte__titre {
+    margin: 8px 0 0;
+    font-family: var(--police-titre);
+    font-weight: 600;
+    font-size: 1.95rem;
+    line-height: 1.08;
+    color: var(--encre);
+}
+
+.carte__titre--petit {
+    font-size: 1.5rem;
+}
+
+.carte__texte {
+    margin: 12px 4px 4px;
+    font-size: 0.98rem;
+    font-weight: 300;
+    line-height: 1.55;
+    color: #5E4740;
+    transition: opacity 0.6s 0.2s;
+}
+
+.carte__bouton {
+    display: inline-block;
+    margin: 18px 0 4px;
+    padding: 12px 26px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #FFF8F1;
+    background: linear-gradient(160deg, #E7A0B2, #C8728A);
+    box-shadow: 0 6px 16px rgba(194, 111, 132, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    transition: transform 0.2s, background 0.3s;
+}
+
+.carte__bouton:active {
+    transform: scale(0.96);
+}
+
+.carte__bouton--confirmer {
+    background: linear-gradient(160deg, #D9B26F, #A9813F);
+}
+
+.carte__bouton:disabled {
+    cursor: default;
+    color: var(--encre-douce);
+    background: #EFE3D8;
+    box-shadow: none;
+}
+
+.carte__refermer {
+    display: block;
+    margin: 14px auto 0;
+    padding: 8px 14px;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--encre-douce);
+}
+
+
+/* ============================================================
+   13. LES TYPES DE CARTE
+   ============================================================ */
+
+/* --- surprise et lien : le médaillon --- */
+.revelation {
+    position: relative;
+    padding: 10px 0 6px;
+    border-radius: 14px;
+}
+
+.medaillon {
+    width: 76px;
+    height: 76px;
+    margin: 4px auto 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--rose-fonce);
+    background: radial-gradient(circle at 35% 30%, #fff, #FBE6EB 70%);
+    box-shadow: inset 0 0 0 2px var(--or), inset 0 0 0 5px #FFF9F2, inset 0 0 0 6px rgba(216, 176, 106, 0.6), 0 6px 14px rgba(194, 111, 132, 0.25);
+}
+
+.medaillon .icone {
+    width: 36px;
+    height: 36px;
+}
+
+.carte--neuve .medaillon {
+    animation: medaillon 0.9s var(--ressort) 1.2s both;
+}
+
+@keyframes medaillon {
+    from { transform: scale(0.4) rotate(-20deg); }
+}
+
+/* la feuille d'or à gratter, posée sur le médaillon et le titre */
+.grattage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 14px;
+    touch-action: none;
+    cursor: grab;
+    box-shadow: 0 4px 14px rgba(160, 110, 50, 0.35);
+    transition: opacity 0.7s, transform 0.7s;
+}
+
+.grattage--fini {
+    opacity: 0;
+    transform: scale(1.06);
+    pointer-events: none;
+}
+
+.carte--a-gratter .carte__texte,
+.carte--a-gratter .carte__bouton {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* --- le bon : un ticket détachable --- */
+.ticket {
+    position: relative;
+    margin: 6px 0 0;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #FDE9EE, #F9DCE3);
+    box-shadow: inset 0 0 0 1px rgba(194, 111, 132, 0.25);
+    overflow: hidden;
+}
+
+.ticket__haut {
+    padding: 20px 18px 16px;
+}
+
+.ticket__pour {
+    display: block;
+    font-size: 0.64rem;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--rose-fonce);
+}
+
+.ticket__titre {
+    margin: 8px 0 0;
+    font-family: var(--police-titre);
+    font-weight: 600;
+    font-style: italic;
+    font-size: 1.85rem;
+    line-height: 1.08;
+    color: var(--encre);
+}
+
+.ticket__texte {
+    margin: 10px 0 0;
+    font-size: 0.92rem;
+    font-weight: 300;
+    line-height: 1.5;
+    color: #5E4740;
+}
+
+/* la ligne pointillée, avec deux encoches rondes sur les bords */
+.ticket__perforation {
+    position: relative;
+    height: 0;
+    margin: 0 14px;
+    border-top: 2px dashed rgba(194, 111, 132, 0.35);
+}
+
+.ticket__perforation::before,
+.ticket__perforation::after {
+    content: "";
+    position: absolute;
+    top: -10px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #FCF1E8;
+}
+
+.ticket__perforation::before {
+    left: -24px;
+}
+
+.ticket__perforation::after {
+    right: -24px;
+}
+
+.ticket__bas {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px 14px;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: var(--encre-douce);
+    text-align: left;
+}
+
+.ticket__serie {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+}
+
+/* le tampon « utilisé » */
+.tampon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 6px 16px;
+    border: 3px double rgba(178, 64, 92, 0.8);
+    border-radius: 8px;
+    color: rgba(178, 64, 92, 0.85);
+    font-family: var(--police-titre);
+    font-weight: 600;
+    font-size: 1.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    line-height: 1;
+    transform: translate(-50%, -50%) rotate(-14deg) scale(0);
+    opacity: 0;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+}
+
+.tampon small {
+    margin-top: 4px;
+    font-family: var(--police-texte);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+}
+
+.carte--bon-utilise .tampon {
+    transform: translate(-50%, -50%) rotate(-14deg) scale(1);
+    opacity: 1;
+}
+
+.carte--tamponne .tampon {
+    animation: tampon 0.45s cubic-bezier(.5, 0, .7, 1.4) 0.25s both;
+}
+
+@keyframes tampon {
+    0% { transform: translate(-50%, -50%) rotate(-8deg) scale(2.4); opacity: 0; }
+    70% { transform: translate(-50%, -50%) rotate(-14deg) scale(0.95); opacity: 1; }
+    100% { transform: translate(-50%, -50%) rotate(-14deg) scale(1); opacity: 1; }
+}
+
+.carte--tamponne .ticket {
+    animation: choc 0.3s ease-out 0.55s;
+}
+
+@keyframes choc {
+    30% { transform: translateY(2px) scale(0.99); }
+}
+
+/* --- le mot : écrit à la main sur papier ligné --- */
+.lettre {
+    margin: 4px 0 0;
+    padding: 14px 16px 10px;
+    border-radius: 10px;
+    text-align: left;
+    background:
+        repeating-linear-gradient(180deg, transparent 0 31px, rgba(194, 111, 132, 0.18) 31px 32px),
+        #FFFBF6;
+    background-position: 0 6px;
+    box-shadow: inset 0 0 0 1px rgba(216, 176, 106, 0.25);
+}
+
+.lettre__titre {
+    margin: 0 0 4px;
+    font-family: var(--police-main);
+    font-weight: 600;
+    font-size: 2rem;
+    line-height: 1.1;
+    color: var(--rose-fonce);
+}
+
+.lettre__texte {
+    margin: 0;
+    font-family: var(--police-main);
+    font-weight: 500;
+    font-size: 1.45rem;
+    line-height: 32px;
+    color: #4E3A55;
+}
+
+.lettre__signature {
+    margin: 6px 0 0;
+    text-align: right;
+    font-family: var(--police-main);
+    font-weight: 600;
+    font-size: 1.6rem;
+    color: var(--rose-fonce);
+}
+
+.lettre__signature::before {
+    content: "— ";
+}
+
+.carte--neuve .lettre > * {
+    animation: ecriture 0.9s ease-out both;
+}
+
+.carte--neuve .lettre__titre { animation-delay: 1.3s; }
+.carte--neuve .lettre__texte { animation-delay: 1.7s; }
+.carte--neuve .lettre__signature { animation-delay: 2.5s; }
+
+@keyframes ecriture {
+    from { opacity: 0; clip-path: inset(0 100% 0 0); }
+    to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+
+/* --- la photo : un polaroid qui se développe --- */
+.polaroid {
+    margin: 8px auto 0;
+    width: 86%;
+    padding: 10px 10px 0;
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(60, 25, 20, 0.22);
+    transform: rotate(-2.5deg);
+}
+
+.polaroid__cadre {
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: #2B2422;
+}
+
+.polaroid__image,
+.polaroid__vide {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.polaroid__vide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--rose-fonce);
+    background: linear-gradient(160deg, #FBE6EB, #F3D0D9);
+    font-family: var(--police-main);
+    font-size: 1.3rem;
+}
+
+.polaroid__vide .icone {
+    width: 34px;
+    height: 34px;
+}
+
+.carte--neuve .polaroid__image {
+    animation: developpement 6s ease-out 1.2s both;
+}
+
+@keyframes developpement {
+    0% { filter: brightness(2.4) contrast(0.3) saturate(0) blur(3px); }
+    40% { filter: brightness(1.5) contrast(0.6) saturate(0.4) blur(1px); }
+    100% { filter: none; }
+}
+
+.polaroid__legende {
+    padding: 10px 4px 14px;
+    font-family: var(--police-main);
+    font-size: 1.35rem;
+    line-height: 1.15;
+    color: #4E3A55;
+}
+
+
+/* ============================================================
+   14. LE PANNEAU DE DÉVELOPPEMENT (?dev)
+   ============================================================ */
+.dev {
+    position: fixed;
+    z-index: 80;
+    left: 10px;
+    bottom: calc(env(safe-area-inset-bottom) + 10px);
+    font-size: 12px;
+    color: var(--encre);
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+.dev__ouvrir {
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: rgba(255, 246, 236, 0.85);
+    font-family: ui-monospace, monospace;
+}
+
+.dev__contenu {
+    position: absolute;
+    left: 0;
+    bottom: 32px;
+    width: min(92vw, 460px);
+    max-height: 70vh;
+    overflow: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #FFF9F2;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.dev__contenu label {
+    display: block;
+    margin: 6px 0;
+}
+
+.dev__effacer {
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #F2B7C4;
+}
+
+.dev__planning {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.dev__planning td {
+    padding: 5px 4px;
+    vertical-align: top;
+    border-top: 1px solid #EAD9CC;
+}
+
+.dev__planning td:first-child {
+    font-weight: 600;
+    width: 24px;
+}
+
+.dev__planning td:nth-child(2) {
+    color: var(--encre-douce);
+    width: 60px;
+}
+
+.dev__pense-bete {
+    display: block;
+    color: #A27C3C;
+}
+
+.dev__alerte {
+    display: block;
+    color: #B2405C;
+}
+
+
+/* ============================================================
+   15. MOINS D'ANIMATIONS
+   ============================================================
+   Si le téléphone est réglé sur « Réduire les animations », on
+   garde la 3D mais on supprime les mouvements continus.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+    .coffret,
+    .noeud,
+    .tiroir__halo,
+    .tiroir__reflet::after,
+    .perle--dispo,
+    .toit__halo {
+        animation: none !important;
+    }
+
+    .tiroir--dispo .tiroir__halo {
+        opacity: 0.6;
+    }
+
+    .camera,
+    .porte,
+    .tiroir__boite {
+        transition-duration: 0.01s !important;
+    }
+}

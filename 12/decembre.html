@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- viewport-fit=cover : le fond passe sous l'encoche de l'iPhone.
+         user-scalable=no : un double-tap sur un tiroir ne doit pas zoomer. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <!-- Page non répertoriée : accessible avec le lien, mais pas indexée. -->
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- « Sur l'écran d'accueil » : s'ouvre en plein écran, comme une app
+         (même principe qu'en novembre). -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="L'Avent">
+    <meta name="theme-color" content="#24141A">
+    <!-- À ajouter quand l'icône existera (PNG 180 × 180, voir README_DEV.md) :
+    <link rel="apple-touch-icon" href="assets/icone_180.png"> -->
+
+    <!-- Polices :
+         - Cormorant Garamond + Jost : l'identité du site (comme l'accueil)
+         - Caveat : l'écriture à la main, pour les petits mots
+         - Pinyon Script : la calligraphie de la plaque « pour Klara » -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap">
+
+    <link rel="stylesheet" href="decembre.css">
+    <title>L'Avent de Klara</title>
+</head>
+<body>
+
+    <!-- Le fond animé : neige et lumières floues (dessiné par js/decor.js) -->
+    <canvas id="fond" aria-hidden="true"></canvas>
+
+
+    <!-- ============================================================
+         EN-TÊTE : le titre et le collier de 24 perles (la progression)
+         ============================================================ -->
+    <header class="entete">
+        <p class="entete__surtitre">Calendrier de l'Avent</p>
+        <h1 class="entete__titre">Décembre</h1>
+        <ol class="perles" id="perles" aria-label="Cases déjà ouvertes"></ol>
+
+        <button class="bouton-son" id="bouton-son" type="button" aria-label="Couper le son">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path class="son-haut-parleur" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/>
+                <path class="son-ondes" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/>
+                <path class="son-barre" d="M15.5 9.5l5 5m0-5l-5 5"/>
+            </svg>
+        </button>
+    </header>
+
+
+    <!-- ============================================================
+         LA SCÈNE 3D
+         ============================================================
+         .scene    porte la perspective (la « distance » de l'œil)
+         .camera   s'avance vers un tiroir quand on l'ouvre
+         .coffret  se balance doucement, c'est l'objet lui-même
+         ============================================================ -->
+    <main class="scene" id="scene">
+        <div class="camera" id="camera">
+
+            <div class="coffret" id="coffret">
+
+                <!-- Le toit : dessiné en SVG par js/coffret.js.
+                     La case 24 est la fenêtre ronde au milieu de la couronne. -->
+                <div class="toit" id="toit"></div>
+
+                <div class="corps" id="corps">
+                    <!-- l'épaisseur de la boîte, visible quand elle se balance -->
+                    <div class="corps__cote corps__cote--g"></div>
+                    <div class="corps__cote corps__cote--d"></div>
+
+                    <!-- le mur de tiroirs (les tiroirs sont créés en JS) -->
+                    <div class="interieur" id="interieur">
+                        <div class="interieur__lumiere"></div>
+                    </div>
+
+                    <!-- les deux portes -->
+                    <div class="porte porte--gauche">
+                        <div class="porte__face">
+                            <div class="panneau panneau--haut"><span class="panneau__motif"></span></div>
+                            <div class="panneau panneau--bas"><span class="panneau__motif"></span></div>
+                            <span class="poignee"></span>
+                        </div>
+                        <div class="porte__dos"></div>
+                        <div class="porte__tranche"></div>
+                    </div>
+                    <div class="porte porte--droite">
+                        <div class="porte__face">
+                            <div class="panneau panneau--haut"><span class="panneau__motif"></span></div>
+                            <div class="panneau panneau--bas"><span class="panneau__motif"></span></div>
+                            <span class="poignee"></span>
+                        </div>
+                        <div class="porte__dos"></div>
+                        <div class="porte__tranche"></div>
+                    </div>
+
+                    <!-- le ruban qui ferme le coffret la toute première fois -->
+                    <div class="ruban" id="ruban">
+                        <div class="ruban__bande"></div>
+                        <div class="noeud" id="noeud"></div>
+                    </div>
+
+                    <!-- le fermoir doré, les fois suivantes -->
+                    <div class="fermoir" id="fermoir"></div>
+                </div>
+
+                <div class="socle">
+                    <div class="socle__cote socle__cote--g"></div>
+                    <div class="socle__cote socle__cote--d"></div>
+                    <span class="plaque" id="plaque">pour Klara</span>
+                </div>
+
+            </div>
+
+            <div class="ombre"></div>
+        </div>
+    </main>
+
+
+    <!-- ============================================================
+         PIED : ce qu'il faut faire, et le compte à rebours
+         ============================================================ -->
+    <footer class="pied">
+        <p class="pied__message" id="message">&nbsp;</p>
+        <p class="pied__decompte" id="decompte">&nbsp;</p>
+    </footer>
+
+    <!-- la petite bulle qui répond quand on touche un tiroir fermé -->
+    <p class="bulle" id="bulle" role="status" aria-live="polite"></p>
+
+    <!-- la carte qui sort du tiroir (remplie par js/carte.js) -->
+    <div class="voile" id="voile" hidden></div>
+
+    <!-- les paillettes, par-dessus tout -->
+    <canvas id="paillettes" aria-hidden="true"></canvas>
+
+
+    <!-- ============================================================
+         L'ORDRE DE CES FICHIERS COMPTE (comme en octobre et novembre) :
+         pas d'import/export, chaque fichier utilise ce qui est défini
+         dans les fichiers AU-DESSUS de lui.
+         ============================================================ -->
+    <script src="js/config.js"></script>
+    <script src="js/contenus.js"></script>
+    <script src="js/sauvegarde.js"></script>
+    <script src="js/icones.js"></script>
+    <script src="js/sons.js"></script>
+    <script src="js/decor.js"></script>
+    <script src="js/coffret.js"></script>
+    <script src="js/carte.js"></script>
+    <script src="js/decembre.js"></script>
+</body>
+</html>

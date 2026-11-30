@@ -5,7 +5,7 @@
    Mets simplement le numéro du mois en cours (1 = janvier,
    9 = septembre, 12 = décembre, etc.)
    ============================================================ */
-const MOIS_ACTUEL = 11;
+const MOIS_ACTUEL = 12;
 
 
 //Mettre un higher_score.
@@ -32,6 +32,16 @@ const ORDRE_DU_CALENDRIER = [9, 10, 11, 12, 1, 2, 3, 4, 5, 6, 7];
    décompte au survol ("encore X jours").
    ============================================================ */
 const JOUR_DE_DEBLOCAGE = 8;
+
+// Les exceptions : décembre est un calendrier de l'Avent, il doit
+// s'ouvrir dès le 1er (sinon les 7 premières cases seraient perdues).
+const JOURS_DE_DEBLOCAGE_SPECIAUX = {
+    12: 1,
+};
+
+function jourDeDeblocage(mois) {
+    return JOURS_DE_DEBLOCAGE_SPECIAUX[mois] || JOUR_DE_DEBLOCAGE;
+}
 
 
 /* ============================================================
@@ -74,12 +84,36 @@ function estDisponible(mois) {
         return true;
     }
 
+    // On compare de VRAIES dates, pas seulement le numéro du jour.
+    // Avant, on testait « aujourd'hui >= 8 » : si on passait au mois
+    // suivant un peu en avance (le 30 novembre pour décembre), le 30
+    // était « plus grand que 8 » et le mois s'ouvrait trop tôt.
     if (indexDuMois === indexDuMoisActuel) {
-        const jourAujourdhui = new Date().getDate();
-        return jourAujourdhui >= JOUR_DE_DEBLOCAGE;
+        return new Date() >= dateDeDeblocage(mois);
     }
 
     return false;
+}
+
+
+/* ============================================================
+   FONCTION : dateDeDeblocage(mois)
+   ============================================================
+   La date exacte (à minuit) où le mois donné se débloque. Si le
+   mois ciblé arrive « avant » le mois civil actuel, c'est qu'on
+   parle de ce mois l'année prochaine (on est en décembre, le mois
+   ciblé est janvier).
+   ============================================================ */
+function dateDeDeblocage(mois) {
+    const aujourdhui = new Date();
+    const moisReelActuel = aujourdhui.getMonth() + 1;   // getMonth() renvoie 0 à 11
+
+    let anneeCible = aujourdhui.getFullYear();
+    if (mois < moisReelActuel) {
+        anneeCible = anneeCible + 1;
+    }
+
+    return new Date(anneeCible, mois - 1, jourDeDeblocage(mois));
 }
 
 
@@ -92,20 +126,7 @@ function estDisponible(mois) {
    suivante (ex : on est en décembre, le mois ciblé est janvier).
    ============================================================ */
 function joursAvantDeblocage(mois) {
-    const aujourdhui = new Date();
-    const anneeActuelle = aujourdhui.getFullYear();
-    const moisReelActuel = aujourdhui.getMonth() + 1;   // getMonth() renvoie 0 à 11
-
-    // Si le mois ciblé arrive "avant" le mois civil actuel, c'est qu'on
-    // parle en réalité de ce mois l'année prochaine.
-    let anneeCible = anneeActuelle;
-    if (mois < moisReelActuel) {
-        anneeCible = anneeActuelle + 1;
-    }
-
-    const dateDeDeblocage = new Date(anneeCible, mois - 1, JOUR_DE_DEBLOCAGE);
-
-    const differenceEnMillisecondes = dateDeDeblocage - aujourdhui;
+    const differenceEnMillisecondes = dateDeDeblocage(mois) - new Date();
     const differenceEnJours = Math.ceil(differenceEnMillisecondes / (1000 * 60 * 60 * 24));
 
     return Math.max(differenceEnJours, 1);
