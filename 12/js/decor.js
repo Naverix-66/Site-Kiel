@@ -14,8 +14,9 @@
 
 const DECOR = (function () {
 
+    // #fond est facultatif : en décembre 3D, la neige est dans la scène.
     const fond = document.getElementById("fond");
-    const pinceauFond = fond.getContext("2d");
+    const pinceauFond = fond ? fond.getContext("2d") : null;
     const paillettes = document.getElementById("paillettes");
     const pinceauPaillettes = paillettes.getContext("2d");
 
@@ -59,13 +60,13 @@ const DECOR = (function () {
         densite = Math.min(window.devicePixelRatio || 1, 2);
         largeur = window.innerWidth;
         hauteur = window.innerHeight;
-        [fond, paillettes].forEach(function (canvas) {
+        [fond, paillettes].filter(Boolean).forEach(function (canvas) {
             canvas.width = Math.round(largeur * densite);
             canvas.height = Math.round(hauteur * densite);
             canvas.style.width = largeur + "px";
             canvas.style.height = hauteur + "px";
         });
-        pinceauFond.setTransform(densite, 0, 0, densite, 0, 0);
+        if (pinceauFond) pinceauFond.setTransform(densite, 0, 0, densite, 0, 0);
         pinceauPaillettes.setTransform(densite, 0, 0, densite, 0, 0);
     }
 
@@ -143,6 +144,13 @@ const DECOR = (function () {
         derniereImage = temps;
 
         // --- le fond ---
+        if (pinceauFond) dessinerFond(dt);
+
+        dessinerPaillettes(dt);
+        requestAnimationFrame(boucle);
+    }
+
+    function dessinerFond(dt) {
         pinceauFond.clearRect(0, 0, largeur, hauteur);
 
         halos.forEach(function (halo) {
@@ -173,8 +181,9 @@ const DECOR = (function () {
             pinceauFond.fill();
         });
         pinceauFond.globalAlpha = 1;
+    }
 
-        // --- les paillettes ---
+    function dessinerPaillettes(dt) {
         pinceauPaillettes.clearRect(0, 0, largeur, hauteur);
         if (eclats.length) {
             // « lighter » : les couleurs s'additionnent, ce qui fait briller
@@ -213,8 +222,6 @@ const DECOR = (function () {
             pinceauPaillettes.globalAlpha = 1;
             pinceauPaillettes.globalCompositeOperation = "source-over";
         }
-
-        requestAnimationFrame(boucle);
     }
 
     return {

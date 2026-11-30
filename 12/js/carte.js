@@ -429,9 +429,6 @@ const CARTE = (function () {
                 if (evenement.target === voile) fermer();
             };
 
-            envol.finished.then(function () {
-                carte.querySelector(".carte__refermer").focus({ preventScroll: true });
-            }).catch(function () {});
         });
     }
 

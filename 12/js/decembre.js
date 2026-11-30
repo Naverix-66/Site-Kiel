@@ -86,7 +86,7 @@ function mettreAJourMessage() {
             if (!ETAT.estOuverte(jour)) enAttente.push(jour);
         }
         if (enAttente.indexOf(dernier) !== -1) {
-            texte = dernier === 24 ? "La dernière case t'attend, tout en haut" : "La case " + dernier + " t'attend";
+            texte = dernier === 24 ? "La dernière case t'attend, dans la couronne" : "La case " + dernier + " t'attend, cherche-la";
         } else if (enAttente.length === 1) {
             texte = "Tu as oublié la case " + enAttente[0];
         } else if (enAttente.length > 1) {
@@ -278,23 +278,33 @@ if (window.navigator.standalone) {
     document.body.classList.add("autonome");
 }
 
-DECOR.demarrer();
-COFFRET.construire({
-    refus: refuser,
-    portesOuvertes: function () {
-        mettreAJourMessage();
-    },
-    carteFermee: function () {
-        dessinerPerles();
-        mettreAJourMessage();
-        mettreAJourDecompte();
-    },
-});
-dessinerPerles();
-afficherSon();
-tictac();
-setInterval(tictac, 1000);
+// Le coffret 3D (js/coffret3d.js) est un module : il se charge APRÈS
+// ce fichier, et appelle lancerDecembre() quand la scène est prête.
+function lancerDecembre() {
+    DECOR.demarrer();
+    COFFRET.construire({
+        refus: refuser,
+        portesOuvertes: function () {
+            mettreAJourMessage();
+            // la première fois : on lui apprend qu'il y a des cases partout
+            if (!ETAT.estOuverte(1) && ETAT.nombreOuvertes() === 0) {
+                setTimeout(function () {
+                    montrerBulle("Fais tourner le coffret du doigt : il y a des cases tout autour ✦");
+                }, 600);
+            }
+        },
+        carteFermee: function () {
+            dessinerPerles();
+            mettreAJourMessage();
+            mettreAJourDecompte();
+        },
+    });
+    dessinerPerles();
+    afficherSon();
+    tictac();
+    setInterval(tictac, 1000);
 
-if (DEV) {
-    installerPanneauDev();
+    if (DEV) {
+        installerPanneauDev();
+    }
 }

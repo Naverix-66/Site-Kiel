@@ -1,9 +1,13 @@
 # Notes de dev — décembre
 
-**L'Avent de Klara** : un coffret en forme de maison, en 3D CSS. On dénoue
-le ruban, les portes s'ouvrent comme une armoire, et 24 tiroirs attendent.
-Chaque tiroir glisse vers soi, et une carte en sort, vole au centre et se
-retourne. Aucune dépendance, comme les autres mois.
+**L'Avent de Klara** : un coffret en forme de maison, en vraie 3D
+(**Three.js**, WebGL). On le fait tourner à 360° au doigt. On dénoue le
+ruban, les portes s'ouvrent comme une armoire. Les 24 tiroirs sont partout :
+8 derrière les portes, 7 au dos, 4 sur chaque côté, et la 24 dans la
+couronne du toit. Il faut chercher la case du jour.
+
+Seule dépendance : Three.js 0.160, chargé depuis cdn.jsdelivr.net (il faut
+donc une connexion internet, comme pour les polices).
 
 ---
 
@@ -45,28 +49,37 @@ pas ouvrir la case 24 en tapant `?jour=24`.
 
 ```
 decembre.html     la coquille : le coffret, les portes, le ruban
-decembre.css      TOUT le style, en 15 sections numérotées
+decembre.css      le style du texte, des cartes, du panneau dev
 js/
   config.js       année, heure d'ouverture, prénom, téléphone, mode dev
   contenus.js     LES 24 CASES (le seul fichier à remplir)
   sauvegarde.js   ce dont la page se souvient (localStorage)
   icones.js       les petites icônes au trait
   sons.js         les sons, synthétisés (aucun fichier audio)
-  decor.js        la neige, les lumières, les paillettes (canvas)
+  decor.js        les paillettes (canvas)
   coffret.js      le toit en SVG, les tiroirs, les gestes
   carte.js        la carte qui sort du tiroir, ses 5 types
   decembre.js     les perles, le compte à rebours, le panneau dev
 ```
 
-### La 3D, en trois idées
+### La 3D (js/coffret3d.js)
 
-- `.scene` a une `perspective` : c'est la distance de l'œil.
-- Chaque parent a `transform-style: preserve-3d`, sinon tout s'aplatit.
-  ⚠️ Un `overflow: hidden`, un `filter` ou une `opacity` sur un parent 3D
-  l'aplatit aussi : il n'y en a nulle part dans la chaîne du coffret.
-- Un tiroir est une vraie boîte : une façade + 4 côtés tournés de 90° qui
-  partent vers l'arrière. Au repos, les côtés sont cachés derrière le mur.
-  `translateZ(3.4em)` fait sortir la boîte, et les côtés apparaissent.
+- Tout est construit en code : des boîtes arrondies, un triangle extrudé
+  pour le toit, des centaines de perles de glaçage en `InstancedMesh`
+  (une seule forme dessinée à 600 endroits, bien plus rapide).
+- Les matières sont « physiques » (`MeshPhysicalMaterial`) : laque vernie
+  (`clearcoat`), or (`metalness`), satin et velours (`sheen`). Elles
+  reflètent une pièce virtuelle (`RoomEnvironment`), sinon l'or aurait
+  l'air de plastique jaune.
+- Le halo (`UnrealBloomPass`) fait briller ce qui dépasse un seuil de
+  lumière : les cases à ouvrir (leur étiquette « s'allume ») et l'étoile.
+- `OrbitControls` fait tourner la caméra autour du coffret. Pour savoir si
+  on a TOUCHÉ un tiroir (et pas glissé), on regarde si le doigt a bougé.
+  Puis un rayon (`Raycaster`) part du doigt et dit quel objet il traverse
+  en premier. Le corps et le toit « bloquent » le rayon : on ne peut pas
+  ouvrir un tiroir du dos à travers la maison.
+- Les numéros sont dessinés dans un `<canvas>` qui sert de texture.
+- La disposition des tiroirs est dans `FACADES`, en haut du fichier.
 
 ### La carte qui vole (« FLIP »)
 
@@ -94,7 +107,7 @@ maintenant de vraies dates : avant, « le 30 novembre » était vu comme
 
 ## Reste à faire
 
-- [ ] tester sur iPhone (Safari est plus capricieux que Chrome en 3D CSS)
+- [ ] tester sur iPhone (fluidité de la 3D, surtout le halo)
 - [ ] une icône d'écran d'accueil (PNG 180 × 180, puis décommenter la ligne
       `apple-touch-icon` dans `decembre.html`)
 - [ ] les contenus définitifs, les liens, les photos, le numéro

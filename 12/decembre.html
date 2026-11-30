@@ -33,8 +33,10 @@
 </head>
 <body>
 
-    <!-- Le fond animé : neige et lumières floues (dessiné par js/decor.js) -->
-    <canvas id="fond" aria-hidden="true"></canvas>
+    <!-- Le rendu 3D (Three.js) : il remplit tout l'écran, derrière le texte.
+         On le fait tourner au doigt. -->
+    <canvas id="rendu" aria-label="Le coffret de l'Avent, à faire tourner du doigt"></canvas>
+    <p class="chargement" id="chargement">Le coffret arrive…</p>
 
 
     <!-- ============================================================
@@ -55,73 +57,8 @@
     </header>
 
 
-    <!-- ============================================================
-         LA SCÈNE 3D
-         ============================================================
-         .scene    porte la perspective (la « distance » de l'œil)
-         .camera   s'avance vers un tiroir quand on l'ouvre
-         .coffret  se balance doucement, c'est l'objet lui-même
-         ============================================================ -->
-    <main class="scene" id="scene">
-        <div class="camera" id="camera">
-
-            <div class="coffret" id="coffret">
-
-                <!-- Le toit : dessiné en SVG par js/coffret.js.
-                     La case 24 est la fenêtre ronde au milieu de la couronne. -->
-                <div class="toit" id="toit"></div>
-
-                <div class="corps" id="corps">
-                    <!-- l'épaisseur de la boîte, visible quand elle se balance -->
-                    <div class="corps__cote corps__cote--g"></div>
-                    <div class="corps__cote corps__cote--d"></div>
-
-                    <!-- le mur de tiroirs (les tiroirs sont créés en JS) -->
-                    <div class="interieur" id="interieur">
-                        <div class="interieur__lumiere"></div>
-                    </div>
-
-                    <!-- les deux portes -->
-                    <div class="porte porte--gauche">
-                        <div class="porte__face">
-                            <div class="panneau panneau--haut"><span class="panneau__motif"></span></div>
-                            <div class="panneau panneau--bas"><span class="panneau__motif"></span></div>
-                            <span class="poignee"></span>
-                        </div>
-                        <div class="porte__dos"></div>
-                        <div class="porte__tranche"></div>
-                    </div>
-                    <div class="porte porte--droite">
-                        <div class="porte__face">
-                            <div class="panneau panneau--haut"><span class="panneau__motif"></span></div>
-                            <div class="panneau panneau--bas"><span class="panneau__motif"></span></div>
-                            <span class="poignee"></span>
-                        </div>
-                        <div class="porte__dos"></div>
-                        <div class="porte__tranche"></div>
-                    </div>
-
-                    <!-- le ruban qui ferme le coffret la toute première fois -->
-                    <div class="ruban" id="ruban">
-                        <div class="ruban__bande"></div>
-                        <div class="noeud" id="noeud"></div>
-                    </div>
-
-                    <!-- le fermoir doré, les fois suivantes -->
-                    <div class="fermoir" id="fermoir"></div>
-                </div>
-
-                <div class="socle">
-                    <div class="socle__cote socle__cote--g"></div>
-                    <div class="socle__cote socle__cote--d"></div>
-                    <span class="plaque" id="plaque">pour Klara</span>
-                </div>
-
-            </div>
-
-            <div class="ombre"></div>
-        </div>
-    </main>
+    <!-- l'espace libre au milieu : on y voit le coffret (canvas ci-dessus) -->
+    <main class="scene" aria-hidden="true"></main>
 
 
     <!-- ============================================================
@@ -153,8 +90,21 @@
     <script src="js/icones.js"></script>
     <script src="js/sons.js"></script>
     <script src="js/decor.js"></script>
-    <script src="js/coffret.js"></script>
     <script src="js/carte.js"></script>
     <script src="js/decembre.js"></script>
+
+    <!-- Three.js, chargé depuis un CDN. La « carte d'import » dit au
+         navigateur où trouver « three » quand un module écrit
+         import … from "three". Version figée : elle ne changera pas
+         sous nos pieds. -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="js/coffret3d.js"></script>
 </body>
 </html>
