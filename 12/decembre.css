@@ -484,6 +484,13 @@ body.pret .chargement {
     text-transform: uppercase;
 }
 
+/* La face visible est choisie par carte.js (suivreLesFaces) :
+   on cache franchement l'autre, sans compter sur backface-visibility. */
+.carte--montre-dos .carte__face--avant,
+.carte:not(.carte--montre-dos) .carte__face--dos {
+    visibility: hidden;
+}
+
 .carte__croix {
     position: absolute;
     top: 12px;

@@ -352,6 +352,31 @@ const CARTE = (function () {
         };
     }
 
+    /* Quelle face voit-on ?
+       ⚠️ Piège rencontré : on animait aussi l'opacité de la carte. Or une
+       opacité sur un élément 3D l'« aplatit » : la carte perdait sa
+       profondeur et le recto s'affichait des deux côtés. On n'anime donc
+       JAMAIS l'opacité de .carte (seulement sa transformation).
+       Par sécurité, on vérifie en plus nous-mêmes, à chaque image :
+       dans la matrice 3D de la carte, la case n° 10 (m33) est la
+       composante « vers l'écran » de la carte. Négative = on voit le dos. */
+    function suivreLesFaces(carte, animation) {
+        function verifier() {
+            const matrice = getComputedStyle(carte).transform;
+            let dos = false;
+            if (matrice.indexOf("matrix3d(") === 0) {
+                const valeurs = matrice.slice(9, -1).split(",").map(Number);
+                dos = valeurs[10] < 0;
+            }
+            carte.classList.toggle("carte--montre-dos", dos);
+            if (animation.playState === "running" || animation.playState === "pending") {
+                requestAnimationFrame(verifier);
+            }
+        }
+        requestAnimationFrame(verifier);
+        animation.finished.then(verifier).catch(function () {});
+    }
+
     function montrer(jour, faceTiroir, premiereFois) {
         return new Promise(function (resoudre) {
             const contenu = contenuDuJour(jour) || { type: "mot", titre: "Bientôt…", texte: "Cette case attend encore son secret." };
@@ -382,12 +407,14 @@ const CARTE = (function () {
             });
 
             const envol = carte.animate([
-                { transform: depart, opacity: 0, offset: 0 },
-                { transform: depart, opacity: 1, offset: 0.06, easing: "cubic-bezier(.3,.7,.4,1)" },
-                { transform: sortie, opacity: 1, offset: 0.3, easing: "cubic-bezier(.55,0,.2,1)" },
-                { transform: presque, opacity: 1, offset: 0.84, easing: "ease-out" },
-                { transform: arrivee, opacity: 1, offset: 1 },
+                { transform: depart, offset: 0 },
+                { transform: depart, offset: 0.06, easing: "cubic-bezier(.3,.7,.4,1)" },
+                { transform: sortie, offset: 0.3, easing: "cubic-bezier(.55,0,.2,1)" },
+                { transform: presque, offset: 0.84, easing: "ease-out" },
+                { transform: arrivee, offset: 1 },
             ], { duration: duree, fill: "both" });
+            carte.classList.add("carte--montre-dos");     // elle sort du tiroir de dos
+            suivreLesFaces(carte, envol);
 
             // Le moment où la carte « se pose » : paillettes et carillon.
             setTimeout(function () {
@@ -406,11 +433,12 @@ const CARTE = (function () {
                 const retour = ecartAvec(faceTiroir, centre, cadre.width);
                 voile.classList.remove("voile--actif");
                 const rangement = carte.animate([
-                    { transform: arrivee, opacity: 1 },
-                    { transform: transformation(0, -18, 1.03, 0, 0), opacity: 1, offset: 0.15 },
-                    { transform: transformation(retour.dx, retour.dy - 40, retour.echelle * 1.3, -18, 180), opacity: 1, offset: 0.78 },
-                    { transform: transformation(retour.dx, retour.dy, retour.echelle * 0.85, 0, 180), opacity: 0 },
+                    { transform: arrivee },
+                    { transform: transformation(0, -18, 1.03, 0, 0), offset: 0.15 },
+                    { transform: transformation(retour.dx, retour.dy - 40, retour.echelle * 1.3, -18, 180), offset: 0.78 },
+                    { transform: transformation(retour.dx, retour.dy, retour.echelle * 0.85, 0, 180) },
                 ], { duration: MOUVEMENT_REDUIT ? 1 : 850, easing: "cubic-bezier(.5,0,.3,1)", fill: "forwards" });
+                suivreLesFaces(carte, rangement);
                 await rangement.finished;
 
                 voile.hidden = true;
