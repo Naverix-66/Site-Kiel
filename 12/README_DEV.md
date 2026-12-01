@@ -58,7 +58,8 @@ js/
   sons.js         les sons, synthétisés (aucun fichier audio)
   decor.js        les paillettes (canvas)
   coffret.js      le toit en SVG, les tiroirs, les gestes
-  carte.js        la carte qui sort du tiroir, ses 5 types
+  carte.js        la carte qui sort du tiroir, ses types
+  coloriage.js    le coloriage magique (crayon, superpixels, peinture au doigt)
   decembre.js     les perles, le compte à rebours, le panneau dev
 ```
 

@@ -406,10 +406,7 @@ const CARTE = (function () {
 
             brancherBon(carte, jour, contenu);
             brancherGrattage(carte, jour);
-            const coloriage = carte.querySelector(".coloriage");
-            if (coloriage) {
-                COLORIAGE.installer(coloriage, contenu, jour);
-            }
+
 
             const depart = transformation(ecart.dx, ecart.dy, ecart.echelle * 0.9, 0, 180);
             const sortie = transformation(ecart.dx, ecart.dy - Math.max(46, ecart.hauteurTiroir * 1.3), ecart.echelle * 1.5, -24, 180);
@@ -430,6 +427,12 @@ const CARTE = (function () {
                 { transform: arrivee, offset: 1 },
             ], { duration: duree, fill: "both" });
             carte.classList.add("carte--montre-dos");     // elle sort du tiroir de dos
+
+            // le coloriage ne se calcule qu'une fois la carte posée (sinon l'envol saccade)
+            const coloriage = carte.querySelector(".coloriage");
+            if (coloriage) {
+                COLORIAGE.installer(coloriage, contenu, jour, envol.finished.catch(function () {}));
+            }
             suivreLesFaces(carte, envol);
 
             // Le moment où la carte « se pose » : paillettes et carillon.

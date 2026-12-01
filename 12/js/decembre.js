@@ -122,20 +122,13 @@ function mettreAJourDecompte() {
    ============================================================ */
 let minuteurBulle = null;
 
-function montrerBulle(texte, indice) {
-    bulle.innerHTML = "";
-    bulle.appendChild(document.createTextNode(texte));
-    if (indice) {
-        const ligne = document.createElement("span");
-        ligne.className = "bulle__indice";
-        ligne.textContent = "Indice : " + indice;
-        bulle.appendChild(ligne);
-    }
+function montrerBulle(texte) {
+    bulle.textContent = texte;
     bulle.classList.add("bulle--visible");
     clearTimeout(minuteurBulle);
     minuteurBulle = setTimeout(function () {
         bulle.classList.remove("bulle--visible");
-    }, indice ? 4200 : 2600);
+    }, 2600);
 }
 
 function refuser(jour) {
@@ -149,10 +142,7 @@ function refuser(jour) {
         const jours = Math.ceil(restant / 86400000);
         texte = "Encore " + jours + " dodo" + (jours > 1 ? "s" : "") + " avant la case " + jour;
     }
-    // L'indice n'est donné que pour la PROCHAINE case : de quoi attendre demain.
-    const contenu = contenuDuJour(jour);
-    const indice = contenu && contenu.indice && jour === dernierJourOuvrable() + 1 ? contenu.indice : null;
-    montrerBulle(texte, indice);
+    montrerBulle(texte);
 }
 
 

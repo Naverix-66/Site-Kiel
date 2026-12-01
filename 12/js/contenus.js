@@ -20,9 +20,11 @@
                 "mot"       un petit mot écrit à la main
                 "photo"     un polaroid qui se développe
                 "lien"      un bouton vers une playlist, une vidéo…
-                "coloriage" un coloriage magique : la photo (image) est
-                            découpée en zones numérotées ; « fin » = le
-                            petit mot qui apparaît quand c'est terminé
+                "coloriage" un coloriage magique : la photo (image) devient
+                            une page de coloriage au crayon, découpée en
+                            zones numérotées qu'on peint au doigt ;
+                            « fin » = le mot qui apparaît à la fin ;
+                            « zones » (facultatif) = combien de zones (60)
    titre      la phrase principale (courte !)
    texte      une ou deux phrases, pas plus
 
@@ -40,8 +42,6 @@
    bouton     { texte: "Écouter", lien: "https://…" }
               ou { texte: "Répondre", sms: true } (ouvre Messages
               vers CONFIG.telephone)
-   indice     une phrase visible LA VEILLE quand elle touche le
-              tiroir encore fermé : de quoi la faire attendre
    pourEvan   ton pense-bête : n'apparaît QUE dans le planning dev
    ============================================================ */
 
@@ -67,7 +67,6 @@ const CONTENUS = [
         texte: "Choisis une couleur, puis touche les cases qui portent son numéro.",
         fin: "Toi et moi ♡",
         pourEvan: "Déposer une photo de vous dans 12/assets/coloriage.jpg (carrée de préférence, visages au centre).",
-        indice: "Demain, sors tes crayons (enfin, ton doigt).",
     },
 
     {
@@ -104,7 +103,6 @@ const CONTENUS = [
         titre: "Nikolaus est passé",
         texte: "C'est la Saint-Nicolas. Il a laissé quelque chose pour toi : guette ta porte aujourd'hui.",
         pourEvan: "Faire livrer des chocolats le 6 (commander vers le 2–3).",
-        indice: "Demain, laisse tes bottes bien en vue.",
     },
 
     {
@@ -159,7 +157,6 @@ const CONTENUS = [
         titre: "Regarde ta boîte aux lettres",
         texte: "Une vraie lettre, avec un vrai timbre. Il paraît que ça existe encore.",
         pourEvan: "Poster une carte vers le 7–8 pour qu'elle arrive le 12.",
-        indice: "Demain, quelque chose voyage jusqu'à toi.",
     },
 
     {
@@ -233,7 +230,6 @@ const CONTENUS = [
         titre: "Un colis arrive",
         texte: "Guette le facteur aujourd'hui : il a quelque chose pour toi.",
         pourEvan: "Commander un petit cadeau livré le 20.",
-        indice: "Demain, reste près de ta porte.",
     },
 
     {
@@ -260,7 +256,6 @@ const CONTENUS = [
         type: "mot",
         titre: "Demain…",
         texte: "Plus qu'une case. La plus belle, tout en haut. Dors bien.",
-        indice: "La dernière case est celle de la couronne.",
     },
 
     {
