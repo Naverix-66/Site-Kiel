@@ -923,6 +923,128 @@ body.pret .chargement {
 }
 
 
+/* --- le coloriage magique --- */
+.coloriage {
+    margin-top: 6px;
+}
+
+.coloriage__consigne {
+    margin: 4px 0 10px;
+    font-size: 0.85rem;
+    font-weight: 300;
+    line-height: 1.4;
+    color: #5E4740;
+}
+
+.coloriage__toile {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    background: #FFFAF4;
+    box-shadow: 0 6px 16px rgba(60, 25, 20, 0.18), 0 0 0 1px rgba(216, 176, 106, 0.4);
+    touch-action: manipulation;     /* pas de zoom au double-tap */
+    cursor: pointer;
+}
+
+.coloriage__vide {
+    display: none;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--rose-fonce);
+    background: linear-gradient(160deg, #FBE6EB, #F3D0D9);
+    font-family: var(--police-main);
+    font-size: 1.3rem;
+}
+
+.coloriage__vide .icone {
+    width: 34px;
+    height: 34px;
+}
+
+.coloriage--sans-photo .coloriage__toile,
+.coloriage--sans-photo .coloriage__bas {
+    display: none;
+}
+
+.coloriage--sans-photo .coloriage__vide {
+    display: flex;
+}
+
+.coloriage__bas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.coloriage__palette {
+    display: flex;
+    gap: 8px;
+}
+
+.coloriage__couleur {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #4A2F2A;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.7), 0 2px 6px rgba(60, 25, 20, 0.25);
+    transition: transform 0.2s var(--ressort), box-shadow 0.2s;
+}
+
+.coloriage__couleur--sombre {
+    color: #FFF8F1;
+}
+
+.coloriage__couleur--choisie {
+    transform: scale(1.15);
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.9), 0 0 0 3px var(--rose-fonce), 0 4px 10px rgba(60, 25, 20, 0.3);
+}
+
+.coloriage__progression {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--encre-douce);
+    font-variant-numeric: tabular-nums;
+}
+
+.coloriage__fin {
+    display: none;
+    margin: 14px 0 0;
+    font-family: var(--police-main);
+    font-size: 1.7rem;
+    color: var(--rose-fonce);
+    animation: apparait 0.8s var(--sortie);
+}
+
+.coloriage--fini .coloriage__bas,
+.coloriage--fini .coloriage__consigne {
+    display: none;
+}
+
+.coloriage--fini .coloriage__fin {
+    display: block;
+}
+
+.coloriage__toile.secoue,
+.coloriage__palette.secoue {
+    animation: coloriage-non 0.35s ease-in-out;
+}
+
+@keyframes coloriage-non {
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-3px); }
+}
+
+
 /* ============================================================
    14. LE PANNEAU DE DÉVELOPPEMENT (?dev)
    ============================================================ */

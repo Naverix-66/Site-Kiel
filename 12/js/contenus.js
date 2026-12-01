@@ -20,6 +20,9 @@
                 "mot"       un petit mot écrit à la main
                 "photo"     un polaroid qui se développe
                 "lien"      un bouton vers une playlist, une vidéo…
+                "coloriage" un coloriage magique : la photo (image) est
+                            découpée en zones numérotées ; « fin » = le
+                            petit mot qui apparaît quand c'est terminé
    titre      la phrase principale (courte !)
    texte      une ou deux phrases, pas plus
 
@@ -58,12 +61,13 @@ const CONTENUS = [
 
     {
         jour: 2,
-        type: "bon",
-        icone: "film",
-        titre: "Un film ce soir, en appel",
-        texte: "Tu choisis le film, on lance au même moment, et je ne dis rien. Même si c'est le troisième visionnage.",
-        validite: "Valable tout l'hiver",
-        indice: "Prévois une couverture pour demain soir.",
+        type: "coloriage",
+        image: "assets/coloriage.jpg",
+        titre: "Un coloriage magique",
+        texte: "Choisis une couleur, puis touche les cases qui portent son numéro.",
+        fin: "Toi et moi ♡",
+        pourEvan: "Déposer une photo de vous dans 12/assets/coloriage.jpg (carrée de préférence, visages au centre).",
+        indice: "Demain, sors tes crayons (enfin, ton doigt).",
     },
 
     {

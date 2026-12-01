@@ -28,6 +28,7 @@ const CARTE = (function () {
         mot: "Un mot",
         photo: "Un souvenir",
         lien: "Pour toi",
+        coloriage: "Un petit jeu",
     };
 
     // Le contenu vient de contenus.js : on le « nettoie » avant de
@@ -100,6 +101,17 @@ const CARTE = (function () {
                     '<figcaption class="polaroid__legende">' + echapper(contenu.legende || contenu.titre) + "</figcaption>" +
                     "</figure>" +
                     '<h2 class="carte__titre carte__titre--petit">' + titre + "</h2>";
+
+            case "coloriage":
+                return '<h2 class="carte__titre carte__titre--petit">' + titre + "</h2>" +
+                    '<div class="coloriage">' +
+                    '<p class="coloriage__consigne">' + texte + "</p>" +
+                    '<canvas class="coloriage__toile" aria-label="Le coloriage"></canvas>' +
+                    '<div class="coloriage__vide">' + icone("coeur") + "<span>photo à venir</span></div>" +
+                    '<div class="coloriage__bas"><div class="coloriage__palette"></div>' +
+                    '<span class="coloriage__progression"></span></div>' +
+                    '<p class="coloriage__fin">' + echapper(contenu.fin || "♡") + "</p>" +
+                    "</div>";
 
             case "lien":
             case "surprise":
@@ -394,6 +406,10 @@ const CARTE = (function () {
 
             brancherBon(carte, jour, contenu);
             brancherGrattage(carte, jour);
+            const coloriage = carte.querySelector(".coloriage");
+            if (coloriage) {
+                COLORIAGE.installer(coloriage, contenu, jour);
+            }
 
             const depart = transformation(ecart.dx, ecart.dy, ecart.echelle * 0.9, 0, 180);
             const sortie = transformation(ecart.dx, ecart.dy - Math.max(46, ecart.hauteurTiroir * 1.3), ecart.echelle * 1.5, -24, 180);
