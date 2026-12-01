@@ -65,7 +65,7 @@ const CONTENUS = [
         image: "assets/coloriage.jpg",
         titre: "Un coloriage magique",
         texte: "Choisis une couleur, puis touche les cases qui portent son numéro.",
-        fin: "Toi et moi ♡",
+        fin: "Toi et moi, tu te souviens… ❤️",
         pourEvan: "Déposer une photo de vous dans 12/assets/coloriage.jpg (carrée de préférence, visages au centre).",
     },
 
