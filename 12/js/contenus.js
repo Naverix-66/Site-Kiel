@@ -49,11 +49,11 @@ const CONTENUS = [
     {
         jour: 1,
         type: "surprise",
-        icone: "tasse",
+        icone: "soleil",
         grattage: true,
-        titre: "Le goûter est pour moi",
-        texte: "Regarde ton compte : de quoi t'offrir un chocolat chaud et la plus belle part de gâteau de la vitrine.",
-        pourEvan: "Le 1er avant midi : virement « goûter » (≈ 6 €).",
+        titre: "Pour bien commencer la journée",
+        texte: "Regarde ton compte : 7 € rien que pour toi. Un petit soin chez Rossmann, un café, ou une raclette : c'est toi qui choisis. (Et montre-moi !)",
+        pourEvan: "Le 1er au matin : virement de 7 €.",
     },
 
     {
