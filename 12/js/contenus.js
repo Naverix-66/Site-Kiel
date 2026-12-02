@@ -74,7 +74,7 @@ const CONTENUS = [
         type: "lien",
         icone: "fleur",
         titre: "Un bouquet rien qu'à toi",
-        texte: "Je ne peux pas te les apporter, alors je les ai cueillies pour toi. Ouvre-le.",
+        texte: "Je ne peux pas te les apporter, alors je les ai cueillies. Ouvre-le !",
         bouton: { texte: "Voir mon bouquet", lien: "https://digibouquet.app/b/bouquet-mx6rmn65-7e05bd" },
     },
 
