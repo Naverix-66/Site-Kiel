@@ -31,7 +31,7 @@
    (facultatifs)
    icone      voir la liste dans icones.js : tasse, film, musique,
               coeur, telephone, botte, etoile, enveloppe, couronne,
-              bulle, couverts, sapin, cadeau, lune, soleil, photo,
+              bulle, couverts, sapin, cadeau, lune, soleil, photo, fleur,
               flocon, bougie
    grattage   true → elle doit gratter la carte pour découvrir
               (marche avec "surprise")
@@ -72,11 +72,10 @@ const CONTENUS = [
     {
         jour: 3,
         type: "lien",
-        icone: "musique",
-        titre: "Une playlist rien qu'à toi",
-        texte: "Douze chansons qui me font penser à toi. Dans l'ordre, si possible.",
-        bouton: { texte: "Écouter", lien: "" },
-        pourEvan: "Créer la playlist et coller son lien dans bouton.lien.",
+        icone: "fleur",
+        titre: "Un bouquet rien qu'à toi",
+        texte: "Je ne peux pas te les apporter, alors je les ai cueillies pour toi. Ouvre-le.",
+        bouton: { texte: "Voir mon bouquet", lien: "https://digibouquet.app/b/bouquet-mx6rmn65-7e05bd" },
     },
 
     {
