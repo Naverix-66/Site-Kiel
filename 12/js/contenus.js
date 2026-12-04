@@ -31,7 +31,7 @@
    (facultatifs)
    icone      voir la liste dans icones.js : tasse, film, musique,
               coeur, telephone, botte, etoile, enveloppe, couronne,
-              bulle, couverts, sapin, cadeau, lune, soleil, photo, fleur,
+              bulle, couverts, sapin, cadeau, lune, soleil, photo, fleur, verre,
               flocon, bougie
    grattage   true → elle doit gratter la carte pour découvrir
               (marche avec "surprise")
@@ -80,10 +80,12 @@ const CONTENUS = [
 
     {
         jour: 4,
-        type: "mot",
-        titre: "Pour ton réveil",
-        texte: "Je ne suis pas là ce matin, alors voilà : bonjour, tu es belle, et tu vas tout réussir aujourd'hui.",
-        pourEvan: "À réécrire avec tes mots.",
+        type: "surprise",
+        icone: "verre",
+        grattage: true,
+        titre: "Cadeau : un verre offert ce soir !",
+        texte: "(Virement de 5 € fait !)",
+        pourEvan: "Virement de 5 € le 4.",
     },
 
     {
