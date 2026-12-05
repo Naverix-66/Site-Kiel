@@ -91,10 +91,11 @@ const CONTENUS = [
     {
         jour: 5,
         type: "surprise",
-        icone: "telephone",
-        titre: "Ce soir, 21 h",
-        texte: "Garde ton téléphone près de toi : je t'appelle, et j'ai une question très importante. (Elle ne l'est pas du tout.)",
-        pourEvan: "L'appeler à 21 h pile.",
+        icone: "soleil",
+        grattage: true,
+        titre: "Un super réveil !",
+        texte: "Garde un œil sur ta porte ce matin…",
+        pourEvan: "Faire livrer un café le matin du 5.",
     },
 
     {
