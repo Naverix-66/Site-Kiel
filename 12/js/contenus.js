@@ -102,9 +102,10 @@ const CONTENUS = [
         jour: 6,
         type: "surprise",
         icone: "botte",
-        titre: "Nikolaus est passé",
-        texte: "C'est la Saint-Nicolas. Il a laissé quelque chose pour toi : guette ta porte aujourd'hui.",
-        pourEvan: "Faire livrer des chocolats le 6 (commander vers le 2–3).",
+        grattage: true,
+        titre: "Joyeux Nikolaus !",
+        texte: "Je ne peux pas glisser de chocolat dans tes chaussures… mais tu peux piocher un petit paquet de bonbons. Régale-toi !",
+        pourEvan: "Les bonbons livrés : elle pioche un sachet.",
     },
 
     {
