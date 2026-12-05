@@ -101,10 +101,10 @@ const CONTENUS = [
     {
         jour: 6,
         type: "surprise",
-        icone: "cadeau",
+        icone: "botte",
         grattage: true,
-        titre: "Bonbons !",
-        texte: "Choisis un petit paquet et régale-toi !",
+        titre: "Joyeux Nikolaus !",
+        texte: "Je ne peux pas glisser de chocolat dans tes chaussures… mais tu peux piocher un petit paquet de bonbons. Régale-toi !",
         pourEvan: "Les bonbons livrés : elle pioche un sachet.",
     },
 
