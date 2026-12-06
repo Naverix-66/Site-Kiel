@@ -34,7 +34,7 @@ const memoire = {
 
 function sauvegarder() {
     try {
-        localStorage.setItem(CLE_SAUVEGARDE, JSON.stringify(memoire));
+        localStorage.setItem(cleDeSauvegarde(), JSON.stringify(memoire));
     } catch (erreur) {
         // Pas grave : on perd la reprise, pas la partie en cours.
     }
@@ -59,7 +59,7 @@ function sauvegarder() {
    ------------------------------------------------------------ */
 function recommencer() {
     try {
-        localStorage.removeItem(CLE_SAUVEGARDE);
+        localStorage.removeItem(cleDeSauvegarde());
     } catch (erreur) {
         // tant pis, on recharge quand même
     }
@@ -86,7 +86,7 @@ function charger() {
     }
 
     try {
-        const brut = localStorage.getItem(CLE_SAUVEGARDE);
+        const brut = localStorage.getItem(cleDeSauvegarde());
         if (!brut) return;
 
         const lu = JSON.parse(brut);
@@ -297,7 +297,12 @@ function creerPeluche(cle, tuileX, tuileY) {
 
     const perso = PERSONNAGES[cle];
     const taille = perso.taille || 1;
-    const dessinee = PELUCHES_DESSINEES.indexOf(cle) >= 0;
+    /* « bob » n'est pas dans PELUCHES_DESSINEES : en octobre il est
+       le joueur, jamais un PNJ, et sa planche est chargée à part
+       (moteur.js). Au chapitre 2 les rôles s'échangent — on incarne
+       Rosy, et c'est Bob qui dort sur le tapis. Sans ce « ou », il
+       serait une pastille de couleur au milieu du salon. */
+    const dessinee = PELUCHES_DESSINEES.indexOf(cle) >= 0 || cle === "bob";
 
     // La hauteur du personnage dans le monde. Elle place son nom,
     // sa bulle « ! », et rien d'autre : la planche est déjà
@@ -562,6 +567,16 @@ function installerStudio() {
     preparerInteractions();
     inventaire.aDroite = false;
     preparerInventaire();
+
+    /* LE CHAPITRE 2 rejoue lui aussi cette scène : c'est la MÊME
+       nuit, le même appartement, la même Klara endormie — on la
+       regarde simplement depuis Rosy. Il passe avant l'épilogue
+       parce que le chapitre est un choix explicite du joueur
+       (chapitres.js), là où l'épilogue se déduit d'un drapeau. */
+    if (typeof CHAPITRE !== "undefined" && CHAPITRE.courant === 2) {
+        installerChapitre2();
+        return;
+    }
 
     // L'ÉPILOGUE rejoue cette même scène avec un autre casting et
     // d'autres dialogues (epilogue.js). Le décor, Bob, la nuit, la

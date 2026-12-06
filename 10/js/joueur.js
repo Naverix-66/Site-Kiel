@@ -17,8 +17,13 @@ function creerBob(tuileX, tuileY) {
     const x = tuileX * TAILLE_TUILE + TAILLE_TUILE / 2;
     const y = tuileY * TAILLE_TUILE + TAILLE_TUILE;
 
+    // ⚠️ La planche vient du CHAPITRE, elle n'est plus écrite en dur :
+    // on incarne Bob en octobre, Rosy au chapitre 2 (chapitres.js).
+    // La balise "bob" plus bas, elle, ne change JAMAIS : une dizaine
+    // d'endroits récupèrent le joueur par get("bob")[0], et dans tout
+    // le code « bob » veut dire « le personnage qu'on pilote ».
     const bob = add([
-        sprite("bob"),
+        sprite(typeof plancheDuJoueur === "function" ? plancheDuJoueur() : "bob"),
         pos(x, y),
 
         // anchor("bot") = la position désigne le BAS du sprite.
@@ -113,9 +118,17 @@ function deplacerBob(bob) {
     // se lit mieux que celle de face.
     if (Math.abs(direction.x) > Math.abs(direction.y)) {
         bob.direction = "cote";
-        // Une seule animation de profil pour les deux côtés :
-        // on la retourne quand il va à gauche.
-        bob.flipX = direction.x < 0;
+        /* Une seule animation de profil pour les deux côtés : on la
+           retourne pour l'autre.
+
+           ⚠️ Mais tous les personnages ne sont pas dessinés tournés du
+           même côté. Bob marche vers la DROITE sur sa planche, Rosy
+           vers la GAUCHE sur la sienne. En appliquant la règle de Bob
+           à Rosy, elle marche à reculons — le bug qu'Evan avait vu
+           dans le nid en octobre, sauf qu'ici elle est à l'écran tout
+           le temps. « sens » vaut -1 chez elle (chapitres.js). */
+        const sens = typeof sensDeLaPlanche === "function" ? sensDeLaPlanche() : 1;
+        bob.flipX = direction.x * sens < 0;
     } else if (direction.y < 0) {
         bob.direction = "haut";
     } else {

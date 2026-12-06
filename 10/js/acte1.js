@@ -188,6 +188,13 @@ const MANCHES_BLUEY = ["bluey_1", "bluey_2", "bluey_3"];
    ============================================================ */
 function objectifCourant() {
 
+    // Le chapitre 2 est une autre nuit racontée : il a ses propres
+    // drapeaux, et « ouverture » n'y est jamais noté. Il passe donc
+    // tout en haut, avant même ce test.
+    if (typeof chapitreDeuxEnCours === "function" && chapitreDeuxEnCours()) {
+        return objectifChapitre2();                   // chapitre2.js
+    }
+
     if (!saitQue("ouverture")) return "";
     // Les actes suivants passent AVANT : le plus récent d'abord, sinon
     // la ligne du haut resterait bloquée sur l'acte I.

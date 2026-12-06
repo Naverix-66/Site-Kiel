@@ -110,12 +110,27 @@ const CONTENUS = [
 
     {
         jour: 7,
+        type: "lien",
+        icone: "etoile",
+        titre: "La suite du jeu de Bob",
+        texte: "Tu te souviens de la nuit du 8 octobre ? Il y avait une autre histoire en même temps, de l'autre côté de l'appartement. C'est celle de Rosy.",
+        bouton: { texte: "Ouvrir le chapitre 2", lien: "../10/octobre.html" },
+        pourEvan: "Rien à faire : le lien ouvre l'écran d'accueil du jeu, "
+            + "avec le chapitre 1 (octobre) et le chapitre 2 (la nuit de Rosy).",
+    },
+
+    /* Le bon « massage » était ici avant que le 7 devienne le jeu.
+       Je ne l'efface pas : repose-le le jour que tu veux.
+
+    {
+        jour: 7,
         type: "bon",
         icone: "coeur",
         titre: "Vingt minutes de massage",
         texte: "Dos, épaules ou pieds : tu choisis. Je compte large.",
         validite: RETROUVAILLES,
     },
+    */
 
     {
         jour: 8,

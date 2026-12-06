@@ -2,20 +2,29 @@
    OCTOBRE — point d'entrée
    ============================================================
    Le tout dernier fichier chargé. Il ne fait qu'une chose :
-   dire par quelle scène le jeu commence.
+   dire par où le jeu commence.
 
-   Il faut lire la sauvegarde AVANT de choisir : une partie
-   rangée à l'acte III ne recommence pas dans l'appartement.
-   charger() est appelé une deuxième fois par installerStudio(),
-   ce qui ne coûte rien et garde les scènes indépendantes.
+   Depuis qu'il y a DEUX chapitres (chapitres.js), on n'arrive
+   plus directement dans l'appartement : on arrive sur l'écran
+   d'accueil, et c'est lui qui lance le chapitre choisi.
 
-   ⚠️ Les raccourcis d'adresse passent AVANT la sauvegarde :
-   ?neuf et ?acte2 doivent rouvrir l'appartement même si la
-   partie enregistrée est déjà dehors, sur la façade.
+   ⚠️ SAUF si l'adresse demande un raccourci. Evan teste avec
+   ?acte4, ?corde, ?fin… : ceux-là doivent tomber directement
+   dans le chapitre 1, sans passer par l'accueil, sinon il ne
+   peut plus rien vérifier en deux secondes.
+
+   Il faut aussi lire la sauvegarde AVANT de choisir la scène :
+   une partie rangée à l'acte III ne recommence pas dans
+   l'appartement. charger() est appelé une deuxième fois par
+   installerStudio(), ce qui ne coûte rien et garde les scènes
+   indépendantes.
 
    ------------------------------------------------------------
    TOUS LES RACCOURCIS, DANS L'ORDRE DE L'HISTOIRE
 
+       ?accueil    l'écran d'accueil (c'est déjà le défaut)
+
+       — chapitre 1, la nuit de Bob —
        ?neuf       une partie neuve
        ?acte2      l'appartement, l'équipement prêt
        ?acte3      la façade, en haut de la corde
@@ -26,19 +35,27 @@
        ?corde      le retour, et la corde à attraper
        ?epilogue   l'appartement à l'aube
        ?fin        le mot de la fin
+
+       — chapitre 2, la nuit de Rosy —
+       ?c2         le début du chapitre 2
+       ?crepe      directement le feu, la poêle et la pâte
    ============================================================ */
 
-if (typeof raccourciEpilogue === "function" && raccourciEpilogue()) {
-    // rien : le raccourci a déjà tout préparé
-} else if (typeof raccourciActeIV === "function" && raccourciActeIV()) {
-    // rien
-} else if (typeof raccourciActeIII !== "function" || !raccourciActeIII()) {
-    charger();
+
+const RACCOURCIS_DU_CHAPITRE_1 =
+    /[?&](neuf|acte2|acte3|acte4|phare|ausol|nid|corde|epilogue|fin)\b/;
+
+const RACCOURCIS_DU_CHAPITRE_2 = /[?&](c2|crepe)\b/;
+
+
+function adresseDemande(motif) {
+    return typeof location !== "undefined" && motif.test(location.search);
 }
+
 
 function sceneDeDepart() {
 
-    if (typeof location !== "undefined" && /[?&](neuf|acte2)\b/.test(location.search)) {
+    if (adresseDemande(/[?&](neuf|acte2)\b/)) {
         return "appartement";
     }
 
@@ -57,6 +74,39 @@ function sceneDeDepart() {
     return "appartement";
 }
 
-const depart = sceneDeDepart();
-if (depart === "appartement") go("appartement", "studio");
-else go(depart);
+
+/* ------------------------------------------------------------
+   LE DÉMARRAGE
+   ------------------------------------------------------------ */
+(function demarrer() {
+
+    // ---- Le chapitre 2, en direct ----
+    if (adresseDemande(RACCOURCIS_DU_CHAPITRE_2)) {
+        choisirChapitre(2);
+        charger();
+        go("appartement", "studio");
+        return;
+    }
+
+    // ---- Le chapitre 1, en direct ----
+    if (adresseDemande(RACCOURCIS_DU_CHAPITRE_1)) {
+
+        choisirChapitre(1);
+
+        if (typeof raccourciEpilogue === "function" && raccourciEpilogue()) {
+            // rien : le raccourci a déjà tout préparé
+        } else if (typeof raccourciActeIV === "function" && raccourciActeIV()) {
+            // rien
+        } else if (typeof raccourciActeIII !== "function" || !raccourciActeIII()) {
+            charger();
+        }
+
+        const depart = sceneDeDepart();
+        if (depart === "appartement") go("appartement", "studio");
+        else go(depart);
+        return;
+    }
+
+    // ---- Le cas normal : on choisit son chapitre ----
+    go("accueil");
+})();
