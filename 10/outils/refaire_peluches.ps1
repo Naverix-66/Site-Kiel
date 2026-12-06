@@ -305,6 +305,18 @@ PlancheHD $lampeBlanc $lampe $CASE_ICONE $veilleuse @("-Grille", "1", "-ChaqueCa
 [OutilsPeluches]::CollerCase((Join-Path $dossierUi "objets.png"), 3, 0, 0, $veilleuse)
 "   veilleuse (lampe.png) -> case 0"
 
+#  La planche de la cuisine (chapitre 2), sur fond magenta :
+#  farine, oeuf, lait | pâte, crêpe, assiette | louche, sucre, poêle
+#  (= ICONES_CUISINE, jsmoteur.js). Deux tailles : 64 px pour
+#  l'inventaire, 128 px pour le petit jeu de la crêpe. Son « aperçu »
+#  n'est pas un remove.bg : c'est le magenta rendu transparent.
+#  ATTENTION : si on refait cuisine_hd.png, remesurer CUISINE dans jeu_crepe.js.
+$jpgCuisine = Join-Path $dossierPeluches "cuisine_planche_2d.jpg"
+$apercuCuisine = Join-Path $dossierPeluches "cuisine_planche_2d-apercu.png"
+PlancheHD $jpgCuisine $apercuCuisine $CASE_ICONE (Join-Path $dossierUi "objets_cuisine.png") @("-Grille", "3", "-ChaqueCase") | Out-Null
+PlancheHD $jpgCuisine $apercuCuisine ($CASE_ICONE * 2) (Join-Path $dossierUi "cuisine_hd.png") @("-Grille", "3", "-ChaqueCase") | Out-Null
+"   objets_cuisine.png ($CASE_ICONE px) et cuisine_hd.png ($($CASE_ICONE * 2) px)"
+
 
 # ---- 4. LA MOUETTE -------------------------------------------
 #  Elle n'est pas dans $CASTING : ce n'est pas une peluche, elle n'a

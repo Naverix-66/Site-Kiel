@@ -27,13 +27,11 @@
    QUI ON INCARNE. Le joueur était codé en dur sur la planche de
    Bob. Il est maintenant donné par le chapitre.
 
-   ⚠️ LE SENS DE LA PLANCHE. Il n'y a qu'UNE animation de profil
-   par personnage, retournée pour l'autre côté. Mais Bob marche
-   vers la DROITE sur sa planche, et Rosy vers la GAUCHE sur la
-   sienne. Avec la règle de Bob appliquée telle quelle, Rosy
-   marche à reculons — c'est exactement le bug qu'Evan avait
-   attrapé en octobre quand elle suivait Bob dans le nid. D'où
-   « sens », qui vaut -1 chez elle.
+   LE SENS DE LA PLANCHE. Une seule animation de profil par
+   personnage, retournée pour l'autre côté. Les planches de Bob
+   et de Rosy regardent du même côté : même règle pour les deux,
+   sens = 1. Voir nid.js:1365, où c'est déjà tranché.
+   « sens » n'existe que si un jour une planche part à l'envers.
    ============================================================ */
 
 const CHAPITRES = [
@@ -42,8 +40,8 @@ const CHAPITRES = [
         id: 1,
         titre: "La Nuit du 8",
         sousTitre: "Rosy a disparu. La fenêtre est entrouverte.",
-        resume: "Bob interroge tout le monde, s'équipe de bric et de broc, "
-            + "et descend la façade d'un immeuble de Kiel.",
+        resume: "Bob interroge tout le monde "
+            + "et descend la façade de l'immeuble affronter celui qui a volé Rosy.",
         joueur: "bob",
         sens: 1,
         cle: "bob-octobre-sauvegarde",
@@ -52,12 +50,12 @@ const CHAPITRES = [
 
     {
         id: 2,
-        titre: "Ce qu'elle n'a pas lâché",
+        titre: "Du coté de Rosy",
         sousTitre: "La même nuit, de l'autre côté.",
         resume: "Minuit passé. Rosy a quelque chose à finir avant "
-            + "le 8, et personne ne doit la voir.",
+            + "le 8, et personne ne doit la voir, mais tout ne vas pas se passer comme prévu.",
         joueur: "rosy",
-        sens: -1,
+        sens: 1,
         cle: "bob-chapitre2-sauvegarde",
         duree: "15 min",
     },

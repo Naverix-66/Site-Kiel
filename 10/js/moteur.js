@@ -284,6 +284,23 @@ const ICONES_OBJETS = {
     pyjama: 8,
 };
 
+// La deuxième planche, celle de la cuisine (chapitre 2). Même format.
+// Les cases 5 à 8 (assiette, louche, sucre, poêle) servent surtout au
+// petit jeu de la crêpe, en plus grand (cuisine_hd.png, jeu_crepe.js).
+loadSprite("icones_cuisine", "assets/ui/objets_cuisine.png", { sliceX: 3, sliceY: 3 });
+
+const ICONES_CUISINE = {
+    farine: 0,
+    oeuf: 1,
+    lait: 2,
+    pate: 3,
+    crepe: 4,
+    assiette: 5,
+    louche: 6,
+    sucre: 7,
+    poele: 8,
+};
+
 
 /* ------------------------------------------------------------
    OUTIL : calculerZoom()

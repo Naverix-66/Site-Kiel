@@ -37,15 +37,17 @@
        ?fin        le mot de la fin
 
        — chapitre 2, la nuit de Rosy —
-       ?c2         le début du chapitre 2
+       ?c2         le chapitre 2 depuis le tout début (efface la
+                   partie du chapitre 2, pas celle du chapitre 1)
        ?crepe      directement le feu, la poêle et la pâte
+       ?envol      la crêpe faite, droit à la mouette
    ============================================================ */
 
 
 const RACCOURCIS_DU_CHAPITRE_1 =
     /[?&](neuf|acte2|acte3|acte4|phare|ausol|nid|corde|epilogue|fin)\b/;
 
-const RACCOURCIS_DU_CHAPITRE_2 = /[?&](c2|crepe)\b/;
+const RACCOURCIS_DU_CHAPITRE_2 = /[?&](c2|crepe|envol)\b/;
 
 
 function adresseDemande(motif) {
@@ -83,6 +85,10 @@ function sceneDeDepart() {
     // ---- Le chapitre 2, en direct ----
     if (adresseDemande(RACCOURCIS_DU_CHAPITRE_2)) {
         choisirChapitre(2);
+        // Les raccourcis du chapitre 2 repartent toujours d'une nuit
+        // vierge : un reste de test (c2_fini, une crêpe en poche…) ne
+        // doit rien fausser. La clé est celle du chapitre 2 seulement.
+        try { localStorage.removeItem(cleDeSauvegarde()); } catch (e) { /* tant pis */ }
         charger();
         go("appartement", "studio");
         return;

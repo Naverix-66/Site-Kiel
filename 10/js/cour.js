@@ -110,7 +110,7 @@ const COUL_COUR = {
 /* ============================================================
    LA PEINTURE
    ============================================================ */
-function peindreLaCour() {
+function peindreLaCour(options) {
 
     const t = nouvelleToile(COUR.L, COUR.H);
     const ctx = t.ctx;
@@ -119,7 +119,7 @@ function peindreLaCour() {
     peindreLeCiel(ctx, alea);
     peindreLeFond(ctx, alea);
     peindreLaPelouse(ctx, alea);
-    peindreLaFacadeDeLoin(ctx);
+    peindreLaFacadeDeLoin(ctx, options && options.sansCorde);
     peindreLeChemin(ctx, alea);
     peindreLArbre(ctx, alea);
     peindreLesChoses(ctx, alea);
@@ -237,7 +237,7 @@ function peindreLaPelouse(ctx, alea) {
    endroit du jeu où on lisse quelque chose, et c'est voulu : un
    mur à vingt mètres n'a pas des arêtes nettes.
    ------------------------------------------------------------ */
-function peindreLaFacadeDeLoin(ctx) {
+function peindreLaFacadeDeLoin(ctx, sansCorde) {
 
     if (typeof TOILE_FACADE === "undefined") return;
 
@@ -262,6 +262,8 @@ function peindreLaFacadeDeLoin(ctx) {
     // Le bout du pyjama de Samsam, qui pend contre le mur. Il est
     // dessiné ICI, dans le décor, parce que c'est ce qu'il est
     // pendant tout l'acte : du décor. Jusqu'à la dernière minute.
+    // (Le chapitre 2 se passe AVANT que Bob la noue : pas de corde.)
+    if (sansCorde) return;
     const cx = COUR.corde.x;
     for (let y = COUR.corde.haut; y < COUR.corde.bout; y += 6) {
         const clair = Math.floor(y / 6) % 2 === 0;
@@ -514,6 +516,10 @@ function peindreLePremierPlan(ctx, alea) {
 
 
 loadSprite("cour_fond", peindreLaCour());
+
+// La même cour, une heure plus tôt : la corde en pyjama n'existe pas
+// encore. C'est le décor de l'envol de Rosy (jeu_envol.js).
+loadSprite("cour_sans_corde", peindreLaCour({ sansCorde: true }));
 
 
 /* ============================================================

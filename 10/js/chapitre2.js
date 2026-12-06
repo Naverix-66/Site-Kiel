@@ -133,6 +133,11 @@ function installerChapitre2() {
        que le chapitre 1 place debout à cette heure-là. */
     coucherLesDormeurs();
 
+    // ⚠️ La fenêtre est FERMÉE au début de la nuit : c'est Rosy qui
+    // l'ouvre. preparerLesSons() la croit toujours ouverte (c'est vrai
+    // en octobre), et le vent soufflait dans une pièce close.
+    if (typeof son !== "undefined") son.fenetreFermee = !saitQue("c2_fenetre");
+
     // Rosy ne démarre pas à la place de Bob : elle dormait contre
     // lui, et elle vient de se lever. Deux tuiles sur le côté.
     const rosy = get("bob")[0];
@@ -184,7 +189,7 @@ function chapitreDeuxEnCours() {
 function objectifChapitre2() {
 
     if (!saitQue("c2_commence")) return "";
-    if (saitQue("c2_fini")) return "";
+    if (saitQue("c2_fini") || saitQue("c2_enlevee")) return "";
 
     if (saitQue("c2_crepe_faite")) return "Refermer la fenêtre.";
     if (saitQue("c2_pate")) return "Faire la crêpe.";
@@ -213,9 +218,28 @@ function demarrerChapitre2() {
        prépare la partie au lieu de la sauter. */
     if (typeof location !== "undefined" && /[?&]crepe\b/.test(location.search)) {
         ["c2_commence", "c2_recette", "c2_fenetre", "c2_pate"].forEach(noter);
+        if (typeof son !== "undefined") son.fenetreFermee = false;
         prendreObjet("pate");
         rafraichirObjectif();
         console.log("%cChapitre 2 : la poêle est prête (?crepe).", "color:#c9a876;font-weight:bold");
+        return;
+    }
+
+    /* ?envol : la crêpe est faite, on part tout de suite à la
+       fenêtre — pour vérifier la fin sans refaire la crêpe. */
+    if (typeof location !== "undefined" && /[?&]envol\b/.test(location.search)) {
+        ["c2_commence", "c2_recette", "c2_fenetre", "c2_pate", "c2_crepe_faite"].forEach(noter);
+        if (typeof son !== "undefined") son.fenetreFermee = false;
+        prendreObjet("crepe");
+        rafraichirObjectif();
+        wait(0.6, finDuChapitre2);
+        console.log("%cChapitre 2 : direction la fenêtre (?envol).", "color:#c9a876;font-weight:bold");
+        return;
+    }
+
+    // Rechargée pendant la toute fin : Rosy est déjà partie.
+    if (saitQue("c2_enlevee") && !saitQue("c2_fini")) {
+        wait(0.6, leTapisBlanc);
         return;
     }
 
@@ -228,13 +252,10 @@ function demarrerChapitre2() {
 
     lancerDialogue([
         { texte: "Minuit passé. L'appartement ne fait plus un bruit, à part le frigo." },
-        { texte: "Rosy ouvre les yeux. Elle ne s'était pas vraiment endormie." },
-        { qui: "rosy", texte: "C'est aujourd'hui." },
-        { qui: "rosy", texte: "Enfin — c'était hier. Il est minuit passé, donc c'est aujourd'hui." },
-        { qui: "rosy", texte: "Le 8." },
-        { texte: "À côté d'elle, Bob dort sur le dos, les deux pattes en l'air, comme toujours." },
-        { qui: "rosy", texte: "Il ne doit pas se réveiller. Pas avant que ce soit prêt." },
-        { qui: "rosy", texte: "Et pas après non plus, parce que ça refroidit. Donc… pas maintenant." },
+        { texte: "Rosy ouvre les yeux. Elle ne dormait pas vraiment." },
+        { qui: "rosy", texte: "Minuit. Ça y est, on est le 8." },
+        { texte: "À côté d'elle, Bob dort les pattes en l'air, comme toujours." },
+        { qui: "rosy", texte: "Surtout, tu ne te réveilles pas. Pas avant que ce soit prêt." },
     ], function () {
         rafraichirObjectif();
     });
@@ -260,38 +281,34 @@ function regarderBobDormir() {
     if (saitQue("c2_crepe_faite")) {
         lancerDialogue([
             { texte: "Il dort toujours. La crêpe est encore tiède." },
-            { qui: "rosy", texte: "Voilà. C'est fait." },
-            { qui: "rosy", texte: "Je te réveille à sept heures. Pas avant." },
+            { qui: "rosy", texte: "C'est fait. Je te réveille à sept heures." },
             { qui: "rosy", texte: "…Six heures et demie." },
         ]);
         return;
     }
 
     lancerDialogue([
-        { texte: "Bob dort sur le tapis blanc, les pattes en l'air. Il a repoussé sa couverture jusqu'aux pieds." },
-        { qui: "rosy", texte: "Tu vas avoir froid." },
-        { texte: "Elle remonte la couverture. Il ne se réveille pas." },
-        { qui: "rosy", texte: "Quatre ans, Bob." },
-        { qui: "rosy", texte: "Enfin, pas nous. Eux. Mais nous aussi, un peu." },
+        { texte: "Bob dort les pattes en l'air. Sa couverture est tombée au pied du tapis." },
+        { qui: "rosy", texte: "Tu vas avoir froid, toi." },
+        { texte: "Elle la remonte. Il ne bouge pas." },
+        { qui: "rosy", texte: "Quatre ans demain. Eux, pas nous. Nous un peu quand même." },
     ]);
 }
 
 
 function regarderSamsamDormir() {
     lancerDialogue([
-        { texte: "Samsam dort sous la fenêtre, là où il dort toujours. Il occupe à lui seul tout le dessous du rideau." },
-        { qui: "rosy", texte: "Tu as froid, toi aussi. Je le sais." },
-        { qui: "rosy", texte: "Tu ne le diras jamais, mais je le sais." },
-        { texte: "Elle ne le réveille pas. Si elle le réveillait, il se lèverait pour l'aider — et il ne devrait pas." },
+        { texte: "Samsam dort sous le rideau. Il prend toute la largeur de la fenêtre à lui seul." },
+        { qui: "rosy", texte: "Si je te réveille, tu te lèves pour m'aider. Je te connais." },
+        { qui: "rosy", texte: "Dors. Celle-là, je la fais toute seule." },
     ]);
 }
 
 
 function regarderBlueyDormir() {
     lancerDialogue([
-        { texte: "Bluey dort la tête tournée vers la fenêtre. Il dort toujours tourné vers quelque chose." },
-        { qui: "bluey", texte: "…pas un pigeon…" },
-        { qui: "rosy", texte: "Chut." },
+        { texte: "Bluey dort la tête tournée vers la fenêtre." },
+        { qui: "bluey", texte: "…ça c'est pas un pigeon…" },
         { qui: "rosy", texte: "Rendors-toi, mon grand." },
     ]);
 }
@@ -299,10 +316,9 @@ function regarderBlueyDormir() {
 
 function regarderDoudouDormir() {
     lancerDialogue([
-        { texte: "Doudou dort assis, le dos contre le mur. Il paraît qu'il dort comme ça depuis le train de Sylt." },
-        { qui: "rosy", texte: "Toi, tu saurais me dire si c'est une bonne idée." },
-        { qui: "rosy", texte: "Et tu me dirais sûrement que non." },
-        { texte: "Elle le laisse dormir." },
+        { texte: "Doudou dort assis, le dos contre le mur." },
+        { qui: "doudou", texte: "…le train de Sylt… il y avait du sable dans le wagon…" },
+        { qui: "rosy", texte: "Dors, Doudou." },
     ]);
 }
 
@@ -319,36 +335,33 @@ function parlerACakeyC2() {
     if (saitQue("c2_crepe_faite")) {
         lancerDialogue([
             { qui: "cakey", texte: "Alors ?" },
-            { qui: "rosy", texte: "Elle est un peu de travers." },
-            { qui: "cakey", texte: "Elles sont toujours de travers, Rosy. C'est à ça qu'on les reconnaît." },
-            { qui: "cakey", texte: "Va la poser avant qu'elle refroidisse. Et ferme cette fenêtre, il fait un froid de canard." },
+            { qui: "rosy", texte: "Un peu de travers." },
+            { qui: "cakey", texte: "Elles le sont toutes. C'est à ça qu'on les reconnaît." },
+            { qui: "cakey", texte: "Pose-la, et ferme cette fenêtre. Il fait un froid de canard." },
         ]);
         return;
     }
 
     if (saitQue("c2_recette")) {
         lancerDialogue([
-            { qui: "cakey", texte: "De la farine, un œuf, du lait. Dans cet ordre, et pas dans un autre." },
-            { qui: "cakey", texte: "Le sucre, c'est pour la fin. Et le sucre, c'est à moi." },
-            { qui: "cakey", texte: "…Pour ça, d'accord." },
+            { qui: "cakey", texte: "Farine, œuf, lait. Dans cet ordre." },
+            { qui: "cakey", texte: "Et ne touche pas à mon gâteau." },
         ]);
         return;
     }
 
     lancerDialogue([
-        { texte: "Cakey est debout dans la cuisine, son gâteau posé devant elle. Elle n'a pas l'air surprise de voir quelqu'un à cette heure-ci." },
+        { texte: "Cakey est debout dans la cuisine, son gâteau devant elle. Elle n'a pas l'air surprise." },
         { qui: "cakey", texte: "Tiens. Toi." },
         { qui: "rosy", texte: "Je—" },
-        { qui: "cakey", texte: "Non non. Ne me dis rien." },
-        { qui: "cakey", texte: "Si tu me le dis, je le saurai, et si je le sais je vais le dire. Je me connais." },
+        { qui: "cakey", texte: "Ne me dis rien. Si je le sais, je le dis. Je me connais." },
         { qui: "rosy", texte: "Je n'ai rien dit." },
         { qui: "cakey", texte: "Parfait. Donc je ne sais rien." },
         { texte: "Elle pousse son gâteau de trois centimètres. Vers elle." },
-        { qui: "cakey", texte: "Bon. Quelqu'un, cette nuit, pourrait avoir envie de faire quelque chose qui se mange." },
-        { qui: "cakey", texte: "Ce quelqu'un aurait besoin de farine, d'un œuf et de lait." },
-        { qui: "cakey", texte: "Et de ne réveiller personne. Surtout pas celui qui dort sur le tapis." },
+        { qui: "cakey", texte: "Mais si quelqu'un voulait faire une crêpe cette nuit : farine, œuf, lait. Dans cet ordre." },
+        { qui: "cakey", texte: "Et sans réveiller celui qui dort sur le tapis." },
         { qui: "rosy", texte: "Et le sucre ?" },
-        { qui: "cakey", texte: "Le sucre, on verra à la fin." },
+        { qui: "cakey", texte: "Le sucre est à moi. On verra à la fin." },
     ], function () {
         noter("c2_recette");
         rafraichirObjectif();
@@ -375,14 +388,12 @@ function croiserFraisy() {
     }
 
     lancerDialogue([
-        { texte: "Fraisy est assise par terre dans la cuisine, à moitié endormie, une tomate entière dans les pattes." },
+        { texte: "Fraisy est assise par terre, à moitié endormie, une tomate entière dans les pattes." },
         { qui: "fraisy", texte: "…y a quelqu'un ?" },
-        { texte: "Rosy ne bouge plus. Elle est de dos, dans le noir, entre le frigo et le mur." },
-        { qui: "fraisy", texte: "Y a quelqu'un qui marche sur la pointe des pattes." },
-        { qui: "fraisy", texte: "Je dis ça, je dis rien. Mais y a quelqu'un." },
-        { texte: "Elle ne se lève pas. Elle repose sa joue sur la tomate." },
-        { qui: "fraisy", texte: "…si c'est toi, Bob, t'as intérêt à m'en garder." },
-        { texte: "Rosy attend. Fraisy ronfle." },
+        { texte: "Rosy ne bouge plus. Il fait noir, entre le frigo et le mur." },
+        { qui: "fraisy", texte: "Y a quelqu'un qui marche sur la pointe des pattes. Je dis ça, je dis rien." },
+        { qui: "fraisy", texte: "Si c'est toi Bob, t'as intérêt à m'en garder." },
+        { texte: "Elle repose sa joue sur la tomate, et ronfle." },
         { qui: "rosy", texte: "Pardon, Fraisy." },
     ], function () {
         noter("c2_fraisy");
@@ -440,24 +451,31 @@ function laFenetreC2() {
 
     if (saitQue("c2_fenetre")) {
         lancerDialogue([
-            { texte: "Le battant est entrouvert de deux doigts. L'air de la cour entre, froid, et sent la pluie de la veille." },
-            { qui: "rosy", texte: "Voilà. Comme ça l'odeur part dehors." },
-            { qui: "rosy", texte: "Et il ne devinera rien." },
+            { texte: "Le battant est entrouvert de deux doigts. L'air de la cour sent la pluie." },
+            { qui: "rosy", texte: "Comme ça l'odeur part dehors, et il ne devine rien." },
         ]);
         return;
     }
 
     lancerDialogue([
-        { texte: "La fenêtre est fermée. Derrière, la cour, et de l'autre côté de la cour, le mur d'en face." },
-        { qui: "rosy", texte: "Si je fais cuire quelque chose ici, dans dix minutes tout l'appartement sent la crêpe." },
-        { qui: "rosy", texte: "Et il a le nez d'un ours. Il va se lever, il va venir voir, et ce ne sera plus une surprise." },
-        { texte: "Elle pousse le battant. Il cède sans un bruit, de deux doigts." },
-        { qui: "rosy", texte: "Deux doigts. Pas plus. Il fait froid pour Samsam." },
+        { texte: "La fenêtre est fermée. Derrière, la cour, et le mur d'en face." },
+        { qui: "rosy", texte: "Si je fais cuire ça ici, dans dix minutes tout l'appartement sent la crêpe." },
+        { qui: "rosy", texte: "Et il a le nez d'un ours. Il se lève, il vient voir, et c'est fini." },
+        { texte: "Elle pousse le battant. Il grince.", quand: ouvrirLaFenetreC2 },
+        { texte: "Elle se fige. Personne ne bouge." },
+        { qui: "rosy", texte: "Deux doigts. Pas plus, il fait froid pour Samsam." },
     ], function () {
         noter("c2_fenetre");
-        if (typeof son !== "undefined") son.fenetreFermee = false;
         rafraichirObjectif();
     });
+}
+
+
+/* Le grincement, puis le vent qui entre : il est coupé depuis le
+   début du chapitre (installerChapitre2), et c'est ici qu'il revient. */
+function ouvrirLaFenetreC2() {
+    if (typeof son !== "undefined") son.fenetreFermee = false;
+    if (typeof jouerSon === "function") jouerSon("fenetreOuvre");
 }
 
 
@@ -474,7 +492,7 @@ function leFrigoC2() {
 
     if (!saitQue("c2_recette")) {
         lancerDialogue([
-            { texte: "Le frigo ronronne dans le noir. C'est le seul bruit de tout l'appartement." },
+            { texte: "Le frigo ronronne. C'est le seul bruit de l'appartement." },
             { qui: "rosy", texte: "Pas encore. Je ne sais même pas ce qu'il me faut." },
         ]);
         return;
@@ -482,7 +500,7 @@ function leFrigoC2() {
 
     if (aObjet("oeuf") && aObjet("lait")) {
         lancerDialogue([
-            { texte: "Il reste de la bolognaise, trois yaourts, et une bouteille de jus de mangue tout au fond." },
+            { texte: "Il reste de la bolognaise, trois yaourts, et un jus de mangue tout au fond." },
             { qui: "rosy", texte: "J'ai ce qu'il me faut." },
         ]);
         return;
@@ -490,16 +508,16 @@ function leFrigoC2() {
 
     lancerDialogue([
         { texte: "La poignée est à deux fois sa hauteur. Elle s'y suspend des deux pattes, et tire." },
-        { texte: "Le joint cède d'un coup. La lumière du frigo tombe en travers de la cuisine, blanche, énorme." },
-        { qui: "rosy", texte: "Oh non. Non non non." },
-        { texte: "Elle se glisse devant pour faire écran de son dos. Dans le salon, personne ne bouge." },
-        { qui: "rosy", texte: "…d'accord." },
-        { texte: "Un œuf dans la porte, et un fond de lait. Elle prend les deux, et referme en retenant le battant avec tout son poids." },
+        // La porte s'ouvre pour de vrai (animes.js), comme en octobre.
+        { texte: "Le joint cède d'un coup. La lumière du frigo traverse toute la cuisine.", quand: ouvrirLeFrigo },
+        { texte: "Sur la porte, Moin se balance.", quand: sonner("moin") },
+        { qui: "rosy", texte: "Chut, Moin !" },
+        { texte: "Dans le salon, personne ne bouge." },
+        { texte: "Un œuf dans la porte, un fond de lait. Elle referme en retenant le battant de tout son poids.", quand: fermerLeFrigo },
         { qui: "rosy", texte: "Je remettrai la bouteille avant qu'elle se lève. Promis." },
     ], function () {
         prendreObjet("oeuf");
         prendreObjet("lait");
-        if (typeof jouerSon === "function") jouerSon("frigoFerme");
         rafraichirObjectif();
     });
 }
@@ -525,7 +543,7 @@ function lePlanC2() {
 
     if (saitQue("c2_crepe_faite")) {
         lancerDialogue([
-            { texte: "La poêle refroidit dans l'évier. Le paquet de farine est remis exactement où il était, l'ouverture tournée vers le mur." },
+            { texte: "La poêle refroidit dans l'évier. La farine est remise exactement où elle était." },
             { qui: "rosy", texte: "Personne ne saura que je suis passée par là." },
         ]);
         return;
@@ -535,28 +553,22 @@ function lePlanC2() {
     if (saitQue("c2_pate")) {
         if (!saitQue("c2_fenetre")) {
             lancerDialogue([
-                { qui: "rosy", texte: "Non. Pas tant que c'est fermé ici." },
-                { qui: "rosy", texte: "L'odeur va monter droit jusqu'à son nez." },
+                { qui: "rosy", texte: "Pas tant que c'est fermé. L'odeur monterait droit à son nez." },
             ]);
             return;
         }
-        if (typeof jeuDeLaCrepe === "function") {
-            jeuDeLaCrepe({
-                puis: function (rate) { apresLaCrepe(rate); },
-            });
-        }
+        if (typeof jeuDeLaCrepe === "function") faireLaCrepe();
         return;
     }
 
     // 2) mélanger
     if (aObjet("farine") && aObjet("oeuf") && aObjet("lait")) {
         lancerDialogue([
-            { texte: "Elle casse l'œuf sur le bord du saladier. Du premier coup, ce qui ne lui arrive jamais." },
+            { texte: "Elle casse l'œuf du premier coup, ce qui ne lui arrive jamais." },
             { qui: "rosy", texte: "Bon. Ça commence bien." },
-            { texte: "La farine, puis le lait, petit à petit, en tournant. Le fouet est plus grand qu'elle : elle le tient à deux pattes, comme une rame." },
-            { qui: "rosy", texte: "Il y a des grumeaux. Il ne faut pas qu'il y ait de grumeaux." },
-            { qui: "rosy", texte: "…Il ne verra pas les grumeaux." },
-            { texte: "La pâte est prête. Elle est un peu trop liquide, et personne ne le saura jamais." },
+            { texte: "La farine, le lait petit à petit. Le fouet est plus grand qu'elle : elle le tient à deux pattes, comme une rame." },
+            { qui: "rosy", texte: "Des grumeaux. Il ne verra pas les grumeaux." },
+            { texte: "La pâte est un peu trop liquide. Personne ne le saura jamais." },
         ], function () {
             donnerObjet("farine");
             donnerObjet("oeuf");
@@ -578,10 +590,9 @@ function lePlanC2() {
             return;
         }
         lancerDialogue([
-            { texte: "Le paquet de farine est tout en haut, couché sur le côté. Elle grimpe par le tiroir entrouvert, puis par la poignée du four." },
+            { texte: "Le paquet est tout en haut. Elle grimpe par le tiroir entrouvert, puis par la poignée du four." },
             { qui: "rosy", texte: "Ne pas regarder en bas. Ne pas regarder en bas." },
-            { texte: "Le paquet est presque vide. Il en reste un fond — juste assez." },
-            { qui: "rosy", texte: "Juste assez, c'est déjà beaucoup." },
+            { texte: "Il en reste un fond. Juste assez." },
         ], function () {
             prendreObjet("farine");
             rafraichirObjectif();
@@ -596,32 +607,59 @@ function lePlanC2() {
 
 
 /* ============================================================
-   APRÈS LA CRÊPE
+   LA CRÊPE, JUSQU'À CE QU'ELLE SOIT PARFAITE
    ============================================================
-   « rate » est le nombre de maladresses du petit jeu. Elle ne
-   perd jamais : la crêpe est plus ou moins belle, c'est tout.
+   Un seul raté et elle recommence. Elle ne perd jamais pour
+   autant : chaque essai raté élargit les zones dorées (voir
+   bandeCrepe dans jeu_crepe.js), la parfaite finit toujours
+   par venir.
    ============================================================ */
-function apresLaCrepe(rate) {
+let crepesRatees = 0;
+
+function faireLaCrepe() {
+    jeuDeLaCrepe({
+        essai: crepesRatees,
+        puis: function (rate) {
+            if (rate > 0) {
+                crepesRatees++;
+                crepeRatee();
+            } else {
+                apresLaCrepe();
+            }
+        },
+    });
+}
+
+
+function crepeRatee() {
+    let repliques;
+    if (crepesRatees === 1) {
+        repliques = [
+            { qui: "rosy", texte: "La première est toujours ratée. Tout le monde sait ça." },
+            { texte: "Elle la mange en trois bouchées. Il reste de la pâte." },
+        ];
+    } else if (crepesRatees === 2) {
+        repliques = [{ qui: "rosy", texte: "Celle-là, c'était pour m'entraîner." }];
+    } else {
+        repliques = [{ qui: "rosy", texte: "Encore une. Il aura une crêpe parfaite, c'est tout." }];
+    }
+    // Un petit temps : le clic qui ferme le dialogue ne doit pas
+    // se mettre à verser tout seul.
+    lancerDialogue(repliques, function () { wait(0.3, faireLaCrepe); });
+}
+
+
+function apresLaCrepe() {
 
     const repliques = [
-        { texte: "Elle la fait glisser de la poêle sur la petite assiette bleue, celle que Klara préfère." },
+        { texte: "Elle la fait glisser sur l'assiette blanche, celle avec la myrtille au milieu." },
+        crepesRatees === 0
+            ? { qui: "rosy", texte: "Parfaitement ronde. Je ne referai jamais ça de ma vie." }
+            : { qui: "rosy", texte: "Parfaitement ronde. Il ne saura jamais combien il y en a eu avant." },
     ];
-
-    if (rate <= 0) {
-        repliques.push({ qui: "rosy", texte: "Elle est… parfaitement ronde." });
-        repliques.push({ qui: "rosy", texte: "Je ne referai jamais ça de ma vie." });
-    } else if (rate === 1) {
-        repliques.push({ qui: "rosy", texte: "Elle est un peu de travers d'un côté." });
-        repliques.push({ qui: "rosy", texte: "Du côté qu'il ne verra pas." });
-    } else {
-        repliques.push({ qui: "rosy", texte: "Bon. Elle est… abstraite." });
-        repliques.push({ qui: "rosy", texte: "C'est l'intention qui compte. C'est ce qu'on dit, non ? C'est ce qu'on dit." });
-    }
-
-    repliques.push({ texte: "Il reste le sucre. Cakey en a posé un tout petit tas sur le coin du plan de travail, sans rien dire, et elle est retournée se coucher." });
+    repliques.push({ texte: "Sur le coin du plan de travail, un petit tas de sucre. Cakey est retournée se coucher sans rien dire." });
     repliques.push({ qui: "rosy", texte: "Merci, Cakey." });
-    repliques.push({ texte: "Elle en met partout. Beaucoup trop. C'est très bien." });
-    repliques.push({ qui: "rosy", texte: "Une crêpe au sucre. Pour le 8." });
+    repliques.push({ qui: "rosy", texte: "Une crêpe au sucre, et beaucoup trop de sucre. Pour le 8." });
 
     lancerDialogue(repliques, function () {
         donnerObjet("pate");
@@ -638,28 +676,25 @@ function apresLaCrepe(rate) {
 function lEvierC2() {
     lancerDialogue([
         { texte: "La pile de vaisselle de mardi tient toujours debout. Tout au fond, une chose qu'on ne peut plus identifier." },
-        { qui: "rosy", texte: "Un jour, quelqu'un rangera ça." },
-        { qui: "rosy", texte: "Pas cette nuit." },
+        { qui: "rosy", texte: "Un jour, quelqu'un rangera ça. Pas cette nuit." },
     ]);
 }
 
 
 function leLitC2() {
     lancerDialogue([
-        { texte: "Klara dort sur le côté, une main sortie de la couette. Elle respire lentement." },
-        { qui: "rosy", texte: "Toi non plus, tu ne te réveilles pas." },
-        { texte: "Rosy reste là un moment, sans bouger." },
+        { texte: "Klara dort sur le côté, une main sortie de la couette." },
         { qui: "rosy", texte: "Il arrive bientôt, tu sais. Celui que tu attends." },
-        { qui: "rosy", texte: "Nous, on compte les jours à ta place. On est six, ça va plus vite." },
+        { qui: "rosy", texte: "On compte les jours à ta place. On est six, ça va plus vite." },
     ]);
 }
 
 
 function laTableDeNuitC2() {
     lancerDialogue([
-        { texte: "La veilleuse jaune est éteinte. À côté, un verre d'eau à moitié vide, et le bouquet qui perd ses pétales." },
-        { qui: "rosy", texte: "Il en tombe une par jour, à peu près." },
-        { qui: "rosy", texte: "Et le matin, il y en a toujours une posée là, bien à plat. Je me suis toujours demandé qui faisait ça." },
+        { texte: "La veilleuse jaune est éteinte. À côté, un verre d'eau et le bouquet qui perd ses pétales." },
+        { qui: "rosy", texte: "Il en tombe une par jour." },
+        { qui: "rosy", texte: "Et le matin, il y en a toujours une posée bien à plat sur la table. Je n'ai jamais su qui faisait ça." },
     ]);
 }
 
@@ -683,11 +718,10 @@ function laTableDeNuitC2() {
 function finDuChapitre2() {
 
     lancerDialogue([
-        { texte: "Elle pose l'assiette bleue sur le rebord, le temps de tirer le battant." },
+        { texte: "Elle pose l'assiette sur le rebord, le temps de tirer le battant." },
         { qui: "rosy", texte: "Et voilà. Personne n'aura rien vu." },
-        { texte: "Dehors, la cour est noire. Le mur d'en face est noir. Tout est noir, sauf une chose, très haut, qui tourne." },
-        { qui: "rosy", texte: "…" },
-        { texte: "L'odeur de sucre chaud sort par les deux doigts d'ouverture et monte droit dans l'air froid." },
+        { texte: "L'odeur de sucre chaud sort par les deux doigts d'ouverture et monte dans l'air froid." },
+        { texte: "Très haut au-dessus de la cour, quelque chose tourne." },
         { qui: "rosy", texte: "Oh non." },
         { texte: "Ça descend vite. Beaucoup plus vite qu'on ne croit." },
     ], function () {
@@ -697,169 +731,8 @@ function finDuChapitre2() {
 }
 
 
-/* ------------------------------------------------------------
-   LE DERNIER GESTE
-   ------------------------------------------------------------ */
-const PRISE = {
-    duree: 7.0,          // combien de temps elle tient, en tout
-    repriseAuto: 0.45,   // délai avant qu'elle se raccroche seule
-};
-
-
-function laPriseDeLaMouette() {
-
-    const etat = {
-        debut: 0,
-        tenu: 0,            // le temps réellement tenu par le joueur
-        laches: 0,          // combien de fois il a relâché
-        relacheDepuis: null,
-        fini: false,
-        depuis: 0,
-        secousse: 0,
-    };
-
-    commencerJeu(null);
-
-    const page = ouvrirPage({
-        titre: "Ne lâche pas",
-        consigne: "Le bec s'est refermé sur la crêpe. Elle la tient des deux pattes.",
-        aide: "Tiens le doigt (ou la souris, ou Espace). Ne relâche pas.",
-        couleurVue: [22, 22, 34],
-        dessiner: function (g) { dessinerLaPrise(g, etat); },
-    });
-
-    etat.debut = time();
-    direDansLaPage(page, "TIENS.", 2);
-
-    const boucle = boucleDeJeu(function () {
-
-        if (jeu.verrou > 0) jeu.verrou -= dt();
-        const g = placerPage(page);
-        // ⚠️ Pas de surveillerLeSommeil() ici : à ce moment précis,
-        // tout l'appartement se réveille, et c'est l'histoire qui le
-        // veut. Une jauge de discrétion n'aurait plus aucun sens.
-
-        etat.secousse = Math.max(0, etat.secousse - dt() * 2);
-
-        if (etat.fini) {
-            if (time() - etat.depuis > 2.0) {
-                boucle.cancel();
-                finirJeu();
-                leTapisBlanc();
-            }
-            return;
-        }
-
-        const tenu = !!pointeurTenu() || isKeyDown("space") || isKeyDown("enter") || isKeyDown("e");
-
-        if (tenu) {
-            if (etat.relacheDepuis !== null) etat.relacheDepuis = null;
-            etat.tenu += dt();
-        } else if (etat.tenu > 0.3) {
-            // Il a relâché. Elle, non.
-            if (etat.relacheDepuis === null) {
-                etat.relacheDepuis = time();
-                etat.laches++;
-                etat.secousse = 1;
-                direDansLaPage(page, "Elle se raccroche.", 1.6, COULEUR_ACCENT);
-                if (typeof sonSynthe === "function") sonSynthe("grince", 0.5);
-            } else if (time() - etat.relacheDepuis > PRISE.repriseAuto) {
-                // Elle a repris toute seule : le temps repart.
-                etat.relacheDepuis = null;
-                etat.tenu += dt();
-            }
-        }
-
-        if (etat.tenu >= PRISE.duree) {
-            etat.fini = true;
-            etat.depuis = time();
-            direDansLaPage(page, "Et la fenêtre s'éloigne.", 2.4, COULEUR_OR);
-            if (typeof jouerSon === "function") jouerSon("mouette", { volume: 0.5 });
-        }
-    });
-}
-
-
-function dessinerLaPrise(g, etat) {
-
-    const v = g.vue;
-    const cx = v.x + v.l / 2;
-    const cy = v.y + v.h / 2;
-    const s = Math.min(v.l, v.h);
-
-    const p = Math.min(1, etat.tenu / PRISE.duree);
-    const tremble = etat.secousse * 6;
-    const dx = Math.sin(time() * 34) * (2 + tremble);
-
-    // La fenêtre qui s'éloigne, en bas : le seul repère qui dit
-    // qu'on monte. Elle rétrécit à mesure qu'on tient.
-    const wl = s * 0.3 * (1 - p * 0.72);
-    drawRect({
-        pos: vec2(cx - wl / 2, cy + s * (0.26 + p * 0.22)),
-        width: wl, height: wl * 0.62, radius: 3,
-        color: rgb(255, 214, 150), opacity: 0.5 * (1 - p * 0.6),
-    });
-
-    // La mouette, tout en haut, qui grandit.
-    const m = s * (0.16 + p * 0.1);
-    drawEllipse({
-        pos: vec2(cx + dx * 0.6, cy - s * 0.3),
-        radiusX: m, radiusY: m * 0.42,
-        color: rgb(236, 236, 240),
-    });
-    drawEllipse({
-        pos: vec2(cx + dx * 0.6 - m * 0.75, cy - s * 0.3 + m * 0.1),
-        radiusX: m * 0.34, radiusY: m * 0.26,
-        color: rgb(248, 248, 250),
-    });
-
-    // La crêpe, entre les deux.
-    drawEllipse({
-        pos: vec2(cx + dx * 0.3, cy - s * 0.12),
-        radiusX: s * 0.1, radiusY: s * 0.042,
-        color: rgb(214, 176, 112),
-    });
-
-    // Rosy, accrochée dessous. Blanche, minuscule, et elle tient.
-    drawEllipse({
-        pos: vec2(cx + dx, cy + s * 0.02),
-        radiusX: s * 0.052, radiusY: s * 0.072,
-        color: rgb(248, 246, 244),
-    });
-    // ses deux oreilles, qui partent vers le bas
-    drawEllipse({
-        pos: vec2(cx + dx - s * 0.045, cy + s * 0.085),
-        radiusX: s * 0.018, radiusY: s * 0.05,
-        color: rgb(240, 238, 236), angle: 16,
-    });
-    drawEllipse({
-        pos: vec2(cx + dx + s * 0.045, cy + s * 0.085),
-        radiusX: s * 0.018, radiusY: s * 0.05,
-        color: rgb(240, 238, 236), angle: -16,
-    });
-    // la rose, qu'elle n'a pas lâchée non plus
-    drawEllipse({
-        pos: vec2(cx + dx + s * 0.03, cy + s * 0.0),
-        radiusX: s * 0.016, radiusY: s * 0.012,
-        color: rgb(168, 52, 62),
-    });
-
-    // La barre : combien de temps elle tient encore.
-    const bl = Math.min(v.l * 0.66, 380);
-    const bh = Math.max(12, Math.round(g.t * 0.7));
-    const bx = v.x + (v.l - bl) / 2;
-    const by = v.y + v.h - bh - Math.max(16, v.h * 0.08);
-
-    drawRect({ pos: vec2(bx, by), width: bl, height: bh, radius: bh / 2, color: rgb(20, 20, 28) });
-    drawRect({
-        pos: vec2(bx, by), width: bl * p, height: bh, radius: bh / 2,
-        color: rgb(...COULEUR_ACCENT),
-    });
-    drawRect({
-        pos: vec2(bx, by), width: bl, height: bh, radius: bh / 2,
-        fill: false, outline: { width: 2, color: rgb(...COULEUR_CREME) }, opacity: 0.4,
-    });
-}
+/* Le dernier geste (la mouette, la prise, la traversée de la cour)
+   est dans jeu_envol.js : laPriseDeLaMouette(). */
 
 
 /* ------------------------------------------------------------
@@ -872,22 +745,35 @@ function dessinerLaPrise(g, etat) {
    ------------------------------------------------------------ */
 function leTapisBlanc() {
 
+    // Elle est partie avec la mouette : plus de Rosy dans
+    // l'appartement, ni d'ombre, ni de crêpe dans les poches.
+    const rosy = get("bob")[0];
+    if (rosy) {
+        rosy.hidden = true;
+        if (rosy.ombre) rosy.ombre.hidden = true;
+    }
+    donnerObjet("crepe");
+    noter("c2_enlevee");
+    rafraichirObjectif();
+
     reveillerSamsam();
 
     lancerDialogue([
-        { texte: "Dans l'appartement, quelqu'un se lève d'un coup sous la fenêtre." },
+        { texte: "Sous la fenêtre, quelqu'un se lève d'un coup." },
         { qui: "samsam", texte: "ROSY ?" },
-        { qui: "bluey", texte: "J'AI VU UN OISEAU GÉANT !! IL AVAIT UN TRUC BLANC QUI BOUGEAIT DANS LE BEC !!" },
-        { texte: "Personne ne l'écoute. Tout le monde cherche, partout, et personne ne pense à regarder en l'air." },
-        { texte: "Sur le tapis blanc, deux choses sont tombées." },
-        { texte: "Une pétale de rose. Et une plume blanche." },
-        { texte: "Bob dort encore. Il lui reste une heure." },
+        { qui: "bluey", texte: "J'AI VU UN OISEAU GÉANT !! IL AVAIT UN TRUC BLANC DANS LE BEC !!" },
+        { texte: "Bluey crie encore un moment, puis tout le monde se rendort." },
+        { texte: "Sauf Samsam, sous la fenêtre ouverte." },
+        { texte: "Sur le tapis blanc, il reste un pétale de rose. Dans le cadre de la fenêtre, une plume." },
+        { texte: "Bob dort toujours. Dans une heure, il aura froid d'un seul côté." },
+        { texte: "La suite, tu la connais." },
+        { texte: "C'est le chapitre 1." },
     ], function () {
         noter("c2_fini");
         sauvegarder();
         afficherCarton(
             "Fin du chapitre 2",
-            "La suite, c'est la nuit de Bob.",
+            "Bob se réveille à 2 h 14.",
             function () { go("accueil"); }
         );
     });

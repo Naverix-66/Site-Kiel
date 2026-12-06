@@ -61,6 +61,9 @@ const SONS = {
     porteOuvre:     { fichier: "openning_door.mp3", debut: 0.25, duree: 0.7, volume: 0.45 },
     porteFerme:     { fichier: "closed_door.mp3", debut: 0, duree: 0.5, volume: 0.4 },
     porteBloquee:   { fichier: "closed_door.mp3", debut: 0, duree: 0.5, volume: 0.6, vitesse: 1.3 },
+    // Chapitre 2 : Rosy entrouvre la fenêtre. Le grincement de la
+    // porte, plus court, plus aigu, plus bas : un battant, pas une porte.
+    fenetreOuvre:   { fichier: "openning_door.mp3", debut: 0.25, duree: 0.45, volume: 0.32, vitesse: 1.35 },
     frigoOuvre:     { fichier: "open_and_close_fridge.mp3", debut: 0.75, duree: 0.9, volume: 0.6 },
     frigoFerme:     { fichier: "open_and_close_fridge.mp3", debut: 5.3, duree: 0.8, volume: 0.6 },
     frigoRonron:    { fichier: "buzz_fridge.mp3", volume: 0.22 },
@@ -209,8 +212,9 @@ function preparerLesSons() {
             volumeDeBoucle("vent", 0.08 + 0.92 * proche);
         }
 
-        // Une mouette au loin, de temps en temps.
-        if (time() > prochaineMouette) {
+        // Une mouette au loin, de temps en temps. Pas à travers une
+        // fenêtre fermée (chapitre 2 avant que Rosy l'ouvre, épilogue).
+        if (time() > prochaineMouette && !son.fenetreFermee) {
             prochaineMouette = time() + 50 + Math.random() * 60;
             jouerSon("mouette", { volume: 0.35 });
         }

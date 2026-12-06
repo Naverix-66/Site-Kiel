@@ -207,12 +207,18 @@ function redessinerInventaire() {
         // L'icône, carrée, à la hauteur de la pastille.
         let xTexte = INVENTAIRE_MARGE + 10;
         let image = null;
-        const icone = typeof ICONES_OBJETS !== "undefined" ? ICONES_OBJETS[id] : undefined;
+        // Deux planches : celle d'octobre, puis celle de la cuisine.
+        let planche = "icones_objets";
+        let icone = typeof ICONES_OBJETS !== "undefined" ? ICONES_OBJETS[id] : undefined;
+        if (typeof icone !== "number" && typeof ICONES_CUISINE !== "undefined") {
+            planche = "icones_cuisine";
+            icone = ICONES_CUISINE[id];
+        }
 
         if (typeof icone === "number") {
             const coteIcone = hauteurLigne - 6;
             image = add([
-                sprite("icones_objets", { frame: icone }),
+                sprite(planche, { frame: icone }),
                 pos(INVENTAIRE_MARGE + 5, INVENTAIRE_MARGE + 3),
                 scale(1),
                 fixed(),
