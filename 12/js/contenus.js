@@ -134,7 +134,7 @@ const CONTENUS = [
     {
         jour: 8,
         type: "surprise",
-        icone: "fleur",
+        icone: "cadeau",
         titre: "Aujourd'hui, SURPRISE !!",
         texte: "4 ans et 2 mois, toi et moi. Quelque chose devrait arriver dans la journée… ❤️",
         pourEvan: "Le bouquet livré le 8 (4 ans et 2 mois).",
