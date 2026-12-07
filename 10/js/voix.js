@@ -32,6 +32,7 @@ const voix = {
     tampons: {},      // empreinte -> AudioBuffer décodé
     enCours: {},      // empreinte -> true pendant le téléchargement
     lecture: null,    // la voix qui joue
+    attente: null,    // { cle, puis } : une réplique affichée dont la voix arrive
 };
 
 function fichierDeVoix(replique) {
@@ -50,7 +51,15 @@ function prechargerVoix(repliques) {
         fetch("assets/voix/" + fichier)
             .then(function (rep) { return rep.arrayBuffer(); })
             .then(function (b) { return son.ctx.decodeAudioData(b); })
-            .then(function (tampon) { voix.tampons[cle] = tampon; })
+            .then(function (tampon) {
+                voix.tampons[cle] = tampon;
+                // La réplique est déjà à l'écran : sa voix part maintenant.
+                if (voix.attente && voix.attente.cle === cle) {
+                    const puis = voix.attente.puis;
+                    voix.attente = null;
+                    puis();
+                }
+            })
             .catch(function () { console.warn("Voix illisible : " + fichier); })
             .finally(function () { delete voix.enCours[cle]; });
     });
@@ -74,7 +83,44 @@ function jouerVoix(replique) {
     return true;
 }
 
+// Un cri (actes III et IV) : pas de boîte de dialogue, juste la voix.
+// Renvoie true s'il est doublé ; sinon on le télécharge pour la
+// prochaine fois, et l'appelant garde son babillage.
+function crierAvecSaVoix(qui, texte) {
+    if (!qui || typeof jouerVoix !== "function") return false;
+    const r = { qui: qui, texte: texte };
+    if (jouerVoix(r)) return true;
+    prechargerVoix([r]);
+    return false;
+}
+
+// Au début d'une scène : tous ses cris, pour qu'ils soient prêts.
+function prechargerLesCris(fichier) {
+    if (typeof VOIX_CRIS === "undefined" || !VOIX_CRIS[fichier]) return;
+    prechargerVoix(VOIX_CRIS[fichier].map(function (c) { return { qui: c[0], texte: c[1] }; }));
+}
+
+
+// La première réplique d'un dialogue s'affiche avant que sa voix soit
+// téléchargée (et avant le premier toucher, le son n'existe même pas
+// encore). On la demande tout de suite, et « puis » la lancera dès
+// qu'elle arrive. Renvoie false si cette réplique n'a pas de voix.
+function attendreLaVoix(replique, puis) {
+    if (!fichierDeVoix(replique) || !son.ctx) return false;
+    voix.attente = { cle: empreinteVoix(replique.qui, replique.texte), puis: puis };
+    prechargerVoix([replique]);
+    return true;
+}
+
+
+// La durée de la voix qui joue, en secondes (0 si aucune).
+function dureeVoix() {
+    return voix.lecture ? voix.lecture.source.buffer.duration : 0;
+}
+
+
 function arreterVoix() {
+    voix.attente = null;
     if (!voix.lecture) return;
     const v = voix.lecture;
     voix.lecture = null;

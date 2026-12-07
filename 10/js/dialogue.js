@@ -438,8 +438,38 @@ function repliqueSuivante() {
     // babillage de celui qui parle pendant que le texte s'écrit.
     if (typeof jouerSon === "function" && dialogue.index > 0) jouerSon("clic");
     // Une réplique doublée (voix.js) remplace le babillage.
+    dialogue.vitesse = DIALOGUE_VITESSE_TEXTE;
     const doublee = typeof jouerVoix === "function" && jouerVoix(replique);
-    if (!doublee && typeof demarrerBavardage === "function") demarrerBavardage(replique.qui);
+    if (doublee) {
+        caleLeTexteSurLaVoix();
+        return;
+    }
+
+    // Sa voix n'est pas encore arrivée (souvent la première réplique
+    // d'un dialogue) : babillage en attendant, puis la voix dès
+    // qu'elle est là — tant qu'on est encore sur cette réplique.
+    const index = dialogue.index;
+    if (typeof attendreLaVoix === "function") {
+        attendreLaVoix(replique, function () {
+            if (!dialogue.actif || dialogue.index !== index) return;
+            if (typeof arreterBavardage === "function") arreterBavardage();
+            if (jouerVoix(replique)) caleLeTexteSurLaVoix();
+        });
+    }
+    if (typeof demarrerBavardage === "function") demarrerBavardage(replique.qui);
+}
+
+
+/* Doublée, la réplique s'écrit au rythme de la voix : le texte finit
+   (et la flèche apparaît) quand la peluche a fini de parler. Sinon on
+   lisait la fin, on appuyait, et on lui coupait la parole. Toucher
+   pendant l'écriture affiche tout SANS couper la voix. */
+function caleLeTexteSurLaVoix() {
+    if (dialogue.fini || typeof dureeVoix !== "function" || dureeVoix() <= 0.3) return;
+    const reste = dialogue.texteComplet.length - Math.floor(dialogue.reveles);
+    if (reste <= 0) return;
+    const auRythme = reste / (dureeVoix() * 0.95);
+    dialogue.vitesse = Math.max(8, Math.min(DIALOGUE_VITESSE_TEXTE, auRythme));
 }
 
 
@@ -462,7 +492,7 @@ function majDialogue() {
 
     // ---- la machine à écrire ----
     if (!dialogue.fini) {
-        dialogue.reveles += DIALOGUE_VITESSE_TEXTE * dt();
+        dialogue.reveles += (dialogue.vitesse || DIALOGUE_VITESSE_TEXTE) * dt();
 
         const n = Math.min(Math.floor(dialogue.reveles), dialogue.texteComplet.length);
         dialogue.ui.corps.text = dialogue.texteComplet.slice(0, n);

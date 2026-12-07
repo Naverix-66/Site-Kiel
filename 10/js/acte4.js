@@ -228,6 +228,7 @@ scene("cour", function () {
 
     oublierLeDialogue();
     charger();
+    if (typeof prechargerLesCris === "function") prechargerLesCris("acte4.js");
 
     // Samsam est sans pyjama depuis la fin de l'acte I : son pyjama
     // est la corde, et elle pend sur le mur, dans le décor.
@@ -2239,6 +2240,7 @@ function laRemontee() {
 function crierDeLaFenetre(qui, texte) {
     combat.voix.push({ qui: qui, texte: texte, jusqua: time() + 3.6 });
     if (combat.voix.length > 3) combat.voix.shift();
+    if (typeof crierAvecSaVoix === "function" && crierAvecSaVoix(qui, texte)) return;
     if (typeof demarrerBavardage === "function" && qui && qui !== "bob") {
         demarrerBavardage(qui);
         wait(0.3, arreterBavardage);

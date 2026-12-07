@@ -3,9 +3,9 @@
 Généré par `node outils/voix.js` — ne pas modifier à la main.
 
 Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3` conseillé ; `.ogg`, `.wav`, `.m4a` acceptés), puis on relance le script.
-534 / 534 faites. ✅ = fichier déjà présent.
+944 / 944 faites. ✅ = fichier déjà présent.
 
-## bluey (111 répliques)
+## bluey (124 répliques)
 
 **Voix :** Tout petit ourson bleu, garçon. Voix très aiguë d'enfant de 5 ans, surexcitée, parle vite, crie souvent. Débit rapide.
 
@@ -81,6 +81,7 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `0f5138ae` — BOB !!! TU L'AS TUÉE !!!
 - ✅ `ffd1586a` — ELLE MARCHE QUE BRANCHÉE !! JE LE SAIS !! JE L'AI JAMAIS DÉBRANCHÉE !! ENFIN, UNE FOIS !! J'AI EU TRÈS PEUR !!
 - ✅ `ed34165f` — LE SERPENT BLANC !! SOUS LE BUREAU !! IL EST TRÈS LONG !! C'EST UNE RALLONGE !! C'EST UN SERPENT !!
+- ✅ `1a72b04b` — TROIS !!
 - ✅ `f246250e` — UN !! DEUX !! TROIS !!
 - ✅ `7a806db6` — C'EST UN PHARE !! ON A UN PHARE !! C'EST MOI QUI AI EU L'IDÉE !!
 - ✅ `659e78c0` — C'EST CAKEY QUI A EU L'IDÉE !! MAIS C'EST MOI QUI AI CRIÉ !!
@@ -98,6 +99,14 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `724dde35` — ...elle est petite ?!
 - ✅ `8ccda29b` — ELLE EST TOUTE PETITE !! BOB !! ELLE EST PLUS PETITE QUE TOI !!
 - ✅ `234f5652` — je la vois plus. je vois plus Bob.
+- ✅ `222c0ed9` — ELLE ARRIVE !!
+- ✅ `4c6048a5` — BOB !! ELLE DESCEND !!
+- ✅ `49ce7120` — ATTENTION !! ATTENTION !!
+- ✅ `7761bfe1` — ELLE REDESCEND ENCORE !!
+- ✅ `cae9b7e4` — ENCORE !! REFAIS-LE !!
+- ✅ `6c156ad8` — IL L'A TOUCHÉE !! IL L'A TOUCHÉE !!
+- ✅ `a3a6aed7` — …ça c'est pas un pigeon…
+- ✅ `bfdb4db2` — J'AI VU UN OISEAU GÉANT !! IL AVAIT UN TRUC BLANC DANS LE BEC !!
 - ✅ `02b7efca` — J'AI VU UN OISEAU GÉANT !!
 - ✅ `63fceec9` — ILS SONT LÀ !!! ILS SONT LÀ ILS SONT LÀ ILS SONT LÀ !!
 - ✅ `25f47d34` — JE M'EN FICHE DE MES OREILLES !!
@@ -105,7 +114,9 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `03d360e7` — JOYEUX 8 OCTOBRE !!!
 - ✅ `c798ca4b` — ...c'est quoi ?
 - ✅ `8f887bc0` — ELLE A DIT MERCI ?!
+- ✅ `acfb6841` — QUATORZE ?!
 - ✅ `515693fc` — POURQUOI JE ME TOURNE ?!
+- ✅ `1d1483eb` — ...d'accord.
 - ✅ `2b8a24e9` — C'ÉTAIT QUOI CE BRUIT ?!
 - ✅ `36c26bf4` — LE GÂTEAU FAIT PAS CE BRUIT-LÀ !!
 - ✅ `43f85884` — ...un train qui roule sur la MER ?!
@@ -117,11 +128,301 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `e561e3a2` — J'AI TOUT VU !! J'AI CRIÉ TOUTE LA NUIT !!
 - ✅ `c5414ce2` — j'ai plus de voix.
 - ✅ `8e2b8536` — ÇA S'ENTEND PAS !!
+- ✅ `acddcd3f` — Bob.
 - ✅ `343d084d` — ...quand j'ai crié « elle arrive », tu m'as entendu ?
+- ✅ `38331ce1` — D'ACCORD !!
 - ✅ `4d9d7185` — ON A FAIT LES MORTS !! TOUS ENSEMBLE !! C'EST LE MEILLEUR JEU DE LA NUIT !!
 - ✅ `9c3da0ea` — ENCORE !! ENFIN NON !! ENFIN SI !! ENFIN NON !!
 
-## cakey (136 répliques)
+## bob (283 répliques)
+
+**Voix :** Grand ours brun, le héros, garçon. Voix masculine jeune et chaude, assurée, phrases courtes et franches, jamais ironique. Calme même dans le danger ; bafouille seulement quand il parle de Rosy.
+
+- ✅ `76eaa627` — Le chauffage.
+- ✅ `2158df2b` — Bon.
+- ✅ `13d1c3dc` — Il me faut quelqu'un.
+- ✅ `70ba40f0` — Voilà.
+- ✅ `c9454cca` — Vers l'extérieur.
+- ✅ `cd558545` — On est deux.
+- ✅ `ed1d4121` — Ça va aller.
+- ✅ `cc80f307` — J'y vais.
+- ✅ `8f9126c0` — Bluey. Le loquet est coincé. Tu es petit, tu peux passer par-dessus.
+- ✅ `01acc7bd` — Il fait froid, c'est tout.
+- ✅ `17b61df3` — Un oiseau.
+- ✅ `33ed4339` — D'accord.
+- ✅ `cc8dc50b` — Quoi ?
+- ✅ `361dffa9` — Bluey—
+- ✅ `e5e736c4` — Tu dépassais.
+- ✅ `9d4f7900` — Tu m'as dit coucou.
+- ✅ `53989804` — Trois fois.
+- ✅ `c7c58409` — Moi si.
+- ✅ `c73edea6` — Je— non. Je regardais… le mur. Derrière elle. Le mur.
+- ✅ `3cd1b500` — Deux tours ?
+- ✅ `2f6a12e1` — Un oiseau qui se cogne dans un miroir, Bluey, ça arrive.
+- ✅ `4d920425` — Samsam dort.
+- ✅ `8032da9f` — Oui.
+- ✅ `847baa41` — Bluey. L'oiseau, dans le miroir.
+- ✅ `a64157b5` — Samsam dit qu'on ne tape pas deux fois dans un miroir pour se regarder soi.
+- ✅ `6984ece8` — Pourquoi il ferait ça.
+- ✅ `109af1cb` — Où est Rosy.
+- ✅ `4a368fd0` — Tu pouvais pas savoir.
+- ✅ `9ee09c93` — Je sais.
+- ✅ `ed243cea` — Et tu avais raison à chaque fois.
+- ✅ `e871d4bd` — Deux fois.
+- ✅ `091f3cc2` — Il ne mentait pas.
+- ✅ `04bc2891` — Il va bien ?
+- ✅ `cbb09292` — Samsam a entendu des choses, cette nuit.
+- ✅ `e66f1a85` — Samsam était sous le rideau. Sous la fenêtre ouverte.
+- ✅ `10dcc2c3` — Fraisy dit que Samsam est sous le rideau.
+- ✅ `bcc6073d` — Cakey. Le loquet de la fenêtre est tordu. J'ai besoin d'aide.
+- ✅ `3b137272` — Pose ton gâteau.
+- ✅ `d739e6df` — Je vais fermer la fenêtre. Il fait froid.
+- ✅ `57f165b2` — Cakey. Il est deux heures du matin.
+- ✅ `5fa73c9b` — Joyeux 8, Cakey.
+- ✅ `1d235812` — Cakey. Samsam n'est pas dans le lit.
+- ✅ `e4793804` — Tu l'as vu partir ?
+- ✅ `6a42f5a2` — Plus tard, Cakey.
+- ✅ `5a9b419c` — Une surprise ?
+- ✅ `b99ee2de` — Cakey. Tu as vu Rosy, cette nuit ?
+- ✅ `27ee0ce3` — Cakey.
+- ✅ `cda85ed2` — La surprise. C'était la crêpe.
+- ✅ `8890e8b0` — Quelle phrase ?
+- ✅ `42e1938d` — Tout le monde le savait ? Pour elle et moi ?
+- ✅ `35f1ada4` — Elles sont pas nulles.
+- ✅ `f84570db` — Je— c'était pour— ah.
+- ✅ `60a0a4fc` — Pourquoi personne n'a rien dit ?
+- ✅ `ef33fa4c` — Elle ne l'a pas lâchée, Cakey. La crêpe.
+- ✅ `2072badf` — Samsam ?
+- ✅ `2fdb79b5` — Bienvenue.
+- ✅ `c9ded71f` — Je cherche.
+- ✅ `b49722af` — Plus tard, Fraisy.
+- ✅ `2adbd589` — Fraisy. Samsam n'est pas dans le lit.
+- ✅ `8b0f103b` — « Ah oui ça » ?
+- ✅ `80be2d76` — Il traversait.
+- ✅ `0893d2bd` — Fraisy. Une heure et quart.
+- ✅ `05dc6a32` — Tu lui as demandé où il allait ?
+- ✅ `75e3a05c` — Et ?
+- ✅ `0d72254c` — Il est où, maintenant.
+- ✅ `d1e8184a` — Il y a un frigo entier.
+- ✅ `e6649479` — Celle du milieu.
+- ✅ `8ad79012` — Le rideau par terre.
+- ✅ `8050d054` — …Qui ça, « elle » ?
+- ✅ `edec73de` — Et tu lui as répondu quoi ?
+- ✅ `32d5712d` — …C'est vrai que je la préfère au sucre.
+- ✅ `debe57d9` — ...Samsam ?
+- ✅ `6955468f` — Qu'est-ce que tu fais là.
+- ✅ `582f2f94` — Tu arrives où ?
+- ✅ `926a2bbe` — Je réfléchis.
+- ✅ `0a3199bd` — Samsam. Fraisy dit que tu traversais.
+- ✅ `1bfe4b30` — Samsam.
+- ✅ `0df9fa00` — Tu as froid ?
+- ✅ `0c6c0481` — Bouge pas. Je reviens.
+- ✅ `062190ac` — Bluey veut savoir ce que tu as entendu pendant qu'il criait.
+- ✅ `03ea3a48` — Qui c'était.
+- ✅ `8eaffea5` — Fraisy dit que tu traversais.
+- ✅ `90f50446` — Pourquoi.
+- ✅ `550d95a5` — Qui.
+- ✅ `872e8b6a` — Rosy ?
+- ✅ `8bb2440b` — Je— elle— ah. Bon. D'accord. Ah.
+- ✅ `4328522b` — Combien.
+- ✅ `ac9d188b` — Alors tu t'es arrêté.
+- ✅ `5284097c` — Tu continuais vers quoi, Samsam.
+- ✅ `0d5931c5` — Samsam. Tu ne peux pas descendre.
+- ✅ `9688f2eb` — Ce n'est pas ta faute.
+- ✅ `781dd5ee` — Bluey ?
+- ✅ `bde1cd9e` — Il se regardait, non ?
+- ✅ `fecf46e9` — Doudou, il faut que je—
+- ✅ `66057c24` — Je n'ai pas le temps.
+- ✅ `04a30f25` — Comment tu sais ça ?
+- ✅ `fc80871d` — Une mouette. Dans l'appartement.
+- ✅ `42c78fbd` — Cette nuit, Fraisy a vu quelqu'un prendre la dernière crêpe. Au sucre. Pour moi.
+- ✅ `e4b1fd58` — Et Cakey m'a dit que quelqu'un me préparait une surprise pour ce soir. Une surprise qui se mange.
+- ✅ `41ede10c` — C'était Rosy.
+- ✅ `9a366908` — Elle aurait dû la lâcher.
+- ✅ `8a78471b` — Où est-ce qu'elle l'a emmenée ?
+- ✅ `b2ca7111` — C'est deux étages plus bas.
+- ✅ `75481e40` — C'est le 8, ce soir.
+- ✅ `f8b20ae7` — Je vais la chercher.
+- ✅ `ff21e8cf` — Klara.
+- ✅ `15b5b1c1` — Des légumes partout, et de la bolognaise pour trois jours.
+- ✅ `c5ff42fd` — C'est tellement toi, ce frigo.
+- ✅ `73695cc7` — ...Celle du milieu.
+- ✅ `304a14d5` — C'est ce que je me disais.
+- ✅ `2d4650c3` — Moin.
+- ✅ `3524a480` — Est-ce que tu as vu quelque chose, cette nuit ?
+- ✅ `8e8f406d` — ...D'accord. Merci quand même.
+- ✅ `840c56c4` — Elle est passée par là.
+- ✅ `7a5eeca5` — Et j'ai dormi.
+- ✅ `a0da3f38` — Le bouquet en perd tout le temps.
+- ✅ `690811c9` — Je la poserai sur sa table de nuit avant qu'elle ouvre les yeux. Comme tous les matins.
+- ✅ `d687c51d` — Elle croit que c'est le bouquet qui les met là.
+- ✅ `53901eec` — C'est un peu le bouquet, aussi.
+- ✅ `26dde650` — Elle le finira.
+- ✅ `b2b8b012` — Elle finit toujours tout. Elle prend juste son temps.
+- ✅ `9a5fc351` — Pas maintenant.
+- ✅ `e978419d` — Je reviens.
+- ✅ `cb1b57fc` — Bouge pas.
+- ✅ `dc6f943f` — Trois.
+- ✅ `86dde11e` — Elle range tout avant de se coucher. Tous les soirs.
+- ✅ `3be964f6` — Et ça n'a rien cassé.
+- ✅ `9b5e0d16` — Elle fera ça demain.
+- ✅ `78bfcb04` — Franchement, c'est beau.
+- ✅ `98eec088` — Elle a travaillé tard. Encore.
+- ✅ `5eb06a06` — ...Il arrive bientôt.
+- ✅ `a0fce2e0` — Elle a regardé ce billet au moins dix fois cette semaine.
+- ✅ `429b097a` — Je sais pas comment elle fait.
+- ✅ `35d085ed` — Alors ça, c'est brillant.
+- ✅ `61bb0771` — Salut.
+- ✅ `2f9315f5` — De toute façon, je ne sors pas par là.
+- ✅ `30a2b9d0` — Personne n'est entré par là.
+- ✅ `9f5cba7b` — Samsam, qu'est-ce que tu fais.
+- ✅ `af8ee9a2` — C'est ton pyjama Miffy.
+- ✅ `b926bbcd` — Tu ne l'as jamais quitté. Pas une seule nuit. Jamais.
+- ✅ `0749be4c` — Elle est là.
+- ✅ `38f58a78` — Je n'ai pas le temps, Doudou.
+- ✅ `725e27db` — Où est-ce que je trouve tout ça, à deux heures du matin ?
+- ✅ `d308087d` — La veilleuse.
+- ✅ `13d0efde` — Il me faut une arme, Fraisy.
+- ✅ `4df31634` — Fraisy.
+- ✅ `0adec8cd` — Il en restait ?
+- ✅ `6b1215b3` — Une arme.
+- ✅ `5edd4371` — Si je tire trop vite, tout tombe.
+- ✅ `c65e0277` — Cette pile tient debout toute seule. C'est de l'architecture. Je ne serai pas celui qui la fait tomber.
+- ✅ `6db1fdff` — Une baguette. Une seule.
+- ✅ `8a160d30` — En garde.
+- ✅ `2825f7ba` — D'accord, Bluey.
+- ✅ `c5d2809a` — Il me faut un bouclier, Bluey.
+- ✅ `18d7c9ba` — Le quoi ?
+- ✅ `2eb20117` — Merci, Bluey. Vraiment.
+- ✅ `a914498f` — C'est une baguette.
+- ✅ `0eef3a98` — Le rond argenté. Bluey avait raison.
+- ✅ `44fb14f4` — Un bouclier.
+- ✅ `68271b37` — Samsam. Tu peux ouvrir ça ?
+- ✅ `0c2d93a0` — C'était parfait, Samsam.
+- ✅ `f17e48ff` — Il me faut un casque, Cakey.
+- ✅ `7f90d296` — Je ferai attention.
+- ✅ `a0eb740f` — Je le rapporte demain. Promis.
+- ✅ `82550b37` — Même ici, tout est rangé.
+- ✅ `c1693549` — Je ne dérange rien. Rien du tout.
+- ✅ `17968a53` — Elle l'aura demain soir. Promis.
+- ✅ `d7f2110a` — Une lumière.
+- ✅ `850eeea9` — Si je la prends maintenant, je n'y verrai plus rien pour chercher le reste.
+- ✅ `7e5a5c85` — Je l'ai débranchée.
+- ✅ `d10a78be` — Elle ne marche que branchée.
+- ✅ `018637f2` — Et en bas, dans la cour, il n'y a pas de prise.
+- ✅ `cff65522` — Cakey, il me faut une lumière.
+- ✅ `bbca0e90` — Le fil ne va pas jusqu'à la fenêtre.
+- ✅ `885ba9ee` — Tant mieux. Elle travaille dessus.
+- ✅ `7c96ee8d` — Pas les écrans. Elle travaille dessus.
+- ✅ `bc25f75c` — À rien.
+- ✅ `b87b9b92` — Elle va sur la table de nuit de Klara. Avant qu'elle se réveille.
+- ✅ `1448de6c` — Comme tous les matins.
+- ✅ `629abce9` — Tu descends avec moi, Samsam. Tu es la corde.
+- ✅ `6ec3253c` — Celui de la mouette et de la crêpe.
+- ✅ `e238e00a` — Merci, Doudou.
+- ✅ `b772ba1f` — Samsam. Tu es toujours là ?
+- ✅ `e0d19ac1` — Il manque un bout.
+- ✅ `16c8f432` — Pardon.
+- ✅ `16ce879f` — Rosy.
+- ✅ `e6696d70` — ...froid.
+- ✅ `f46c880f` — Le tuyau perd de l'eau, juste en dessous.
+- ✅ `3cc95248` — Bonsoir.
+- ✅ `8b90e6e2` — Alors il faut que je n'y sois plus.
+- ✅ `c4fb379e` — ...ça marche.
+- ✅ `3c600064` — Tant qu'elle est par terre, elle n'est nulle part ailleurs.
+- ✅ `45488cfb` — Elle est trop haut, Doudou.
+- ✅ `4a4e846d` — Il est là-haut, maintenant.
+- ✅ `04e67f67` — Tout ce qu'elle me prend est là-haut.
+- ✅ `ec6468f2` — ...c'est là que je vais, de toute façon.
+- ✅ `6d527cb6` — Et je gagne comment ?
+- ✅ `1105c259` — Et si je lève le couvercle ?
+- ✅ `7ec6ff4c` — Bien.
+- ✅ `e1e9d43a` — Comme ça je saurai quand.
+- ✅ `e29b35e4` — Elle est encore allumée. Tu as tenu.
+- ✅ `505726a4` — Rosy est là-haut.
+- ✅ `250401be` — Et toi tu es là.
+- ✅ `bcc819c2` — Vas-y.
+- ✅ `372af6d6` — ...c'est ça.
+- ✅ `e45773c1` — C'est ça, le chemin.
+- ✅ `95849536` — Regarde le mur, Rosy. Pas en bas. Le mur.
+- ✅ `e686f14d` — Je sais, Samsam.
+- ✅ `2e21074b` — Je l'ai su tout du long.
+- ✅ `2b830a78` — Tu es sûr ?
+- ✅ `4e2f80de` — Elle n'a rien entendu ?
+- ✅ `b18b3a01` — Tu m'as tenu.
+- ✅ `fa529dda` — C'est pas comment ça marche, Cakey.
+- ✅ `16e7eb6d` — J'ai repris quelque chose chez elle. Cette nuit.
+- ✅ `82ecc870` — Je crois qu'on est à égalité.
+- ✅ `8cc98bc7` — Je suis descendu, oui.
+- ✅ `594243dd` — La deuxième, c'était pas moi qui conduisais.
+- ✅ `0c5bd066` — J'avais préparé.
+- ✅ `aacdf0ad` — Attends.
+- ✅ `e46f625d` — Ça fait trois semaines que je l'ai.
+- ✅ `8c6c2f8a` — Je l'ai demandé à Cakey. Je lui ai dit : un joli.
+- ✅ `636edbf0` — Je l'ai gardé pour aujourd'hui.
+- ✅ `aa285dd9` — Oui, mais c'était quand même aujourd'hui.
+- ✅ `b5d66e54` — Bonjour, Klara.
+- ✅ `63b174fa` — Il s'est rien passé cette nuit.
+- ✅ `656c240d` — Elle a travaillé hier. Elle travaille tous les jours.
+- ✅ `a33a01c9` — Elle a déménagé dans une ville où elle ne connaissait personne, et elle a monté ce lit toute seule.
+- ✅ `80fb37f8` — Je sais, j'étais dans le carton.
+- ✅ `abf03143` — ...elle est très forte.
+- ✅ `05007e7a` — Il faudra nettoyer avant qu'elle se lève.
+- ✅ `f3347283` — Fraisy, tu ne nettoies pas. Tu manges.
+- ✅ `7db73824` — Tu as tenu trois heures.
+- ✅ `19a6af14` — Tu avais quelque chose d'autre à faire, et tu ne l'as pas fait.
+- ✅ `a59f6d15` — Tu as tenu, à la place.
+- ✅ `16be38a1` — Il a fait toute la nuit dehors.
+- ✅ `baf7e12b` — Et maintenant ?
+- ✅ `1c65ca7f` — De tout en haut de l'arbre. Il y avait des grues.
+- ✅ `3f5f745a` — Elle avait peur ?
+- ✅ `6329612c` — C'est mieux.
+- ✅ `57d320d8` — Chaque fois.
+- ✅ `00955192` — ...merci, Fraisy.
+- ✅ `4648422b` — ...c'est la mer.
+- ✅ `e9b8e80f` — Un.
+- ✅ `951d88e0` — Deux.
+- ✅ `56d28848` — ...et tout le reste appartient à quelqu'un.
+- ✅ `c43984b1` — La boucle d'oreille, elle est toute seule.
+- ✅ `8449b468` — Ça veut dire qu'il y a quelqu'un, en bas, qui a l'autre.
+- ✅ `9dccbc79` — Elle ne les mange pas. Elle ne s'en sert pas.
+- ✅ `11a34de3` — Elle les garde.
+- ✅ `944e8461` — La fenêtre est fermée.
+- ✅ `79f77d2e` — Tout le monde va bien. Ils sont tous à la fenêtre et ils crient depuis trois heures.
+- ✅ `bf13e93e` — Tiens bon. Je te sors de là.
+- ✅ `7efe9bf8` — Il faudrait le couper.
+- ✅ `61be8258` — Et je n'ai plus rien qui coupe.
+- ✅ `06dfede2` — ...le morceau de verre.
+- ✅ `bc0af3d6` — Elle l'a gardé parce qu'il brille.
+- ✅ `2bebe521` — Moi je le garde parce qu'il coupe.
+- ✅ `2715c549` — Je l'ai cassée en te cherchant. C'est pas pareil.
+- ✅ `55608eab` — Enfin — si. C'est pareil.
+- ✅ `e5dc384d` — ...oui.
+- ✅ `4010a995` — Il y en a trois.
+- ✅ `235f47ba` — On ne descend pas.
+- ✅ `f04630a4` — Quelqu'un nous descend.
+- ✅ `bd475958` — Elle.
+- ✅ `83470407` — Il râle jamais.
+- ✅ `8112679d` — Tiens.
+- ✅ `a97b46c0` — Elle brille pas. Mais elle est douce, et tu n'en as pas.
+- ✅ `ce90d58b` — Viens.
+- ✅ `203772f3` — Tu en veux pas ?
+- ✅ `ed463969` — Elle brille pas. C'est ça ?
+- ✅ `7f7cec5e` — Merci.
+- ✅ `55db2016` — Elle n'est pas à moi.
+- ✅ `5637841c` — Klara en perd tout le temps. Son bouquet en laisse tomber une ou deux par nuit, sur le grand tapis blanc.
+- ✅ `b16ce25e` — Tous les matins je les ramasse, et j'en pose une sur sa table de nuit avant qu'elle ouvre les yeux.
+- ✅ `519f8da4` — Ça fait quatre ans.
+- ✅ `24164d59` — Je vais pas m'arrêter ce matin.
+- ✅ `836a464f` — Non.
+- ✅ `2130bcc0` — J'ai expliqué.
+- ✅ `612c051a` — Tu vois le carré jaune ?
+- ✅ `c7f50d3d` — C'est là qu'on habite.
+- ✅ `a0878030` — Tiens bon.
+- ✅ `2673766b` — C'est tout ce qu'il y a à faire. Doudou me l'a dit au début de la nuit et je l'ai pas compris avant maintenant.
+- ✅ `541811c2` — Pardon. Doucement, cette fois.
+
+## cakey (160 répliques)
 
 **Voix :** Grande peluche, fille, l'âme de la fête. Voix féminine chaleureuse et enjouée, malicieuse (elle garde des surprises).
 
@@ -195,6 +496,7 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `a5a2e524` — J'ai gardé les deux. Ce sont les plus beaux secrets qu'on m'ait jamais confiés.
 - ✅ `a5e227a6` — Parce que c'était à vous de le dire.
 - ✅ `7743b7fe` — Et parce que c'était joli à regarder.
+- ✅ `caa8750b` — Non.
 - ✅ `b7d75e08` — Et tu sais ce que ça veut dire ?
 - ✅ `a236a41a` — Qu'elle compte toujours te la donner.
 - ✅ `1b68d5ce` — Je garde le gâteau. Personne n'y touche. Pas même Fraisy.
@@ -232,8 +534,11 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `73af09c6` — Et la pétale, Bob ? Elle sert à quoi ?
 - ✅ `df920630` — comme tous les matins.
 - ✅ `454cefec` — Doucement, Bob !
+- ✅ `4b99ff30` — Oh !
 - ✅ `c33e1252` — On te voit, Bob !
 - ✅ `f894edd9` — Bob ! On te voit !
+- ✅ `1418d351` — Un fil à linge, Bob ! Il part du tuyau et il tient toute la gauche.
+- ✅ `df7732eb` — La fenêtre du dessous ! Ne bouge plus !
 - ✅ `57014571` — au dernier moment, Bob. tu l'as levé au tout dernier moment.
 - ✅ `499ea193` — on est là, Bob ! on voit tout !
 - ✅ `0b27f15d` — Bob. j'ai une idée.
@@ -242,27 +547,47 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `32647bff` — je sais.
 - ✅ `3f913734` — je sais que c'est sa lumière à elle. je sais qu'elle est allumée toutes les nuits depuis qu'on est là.
 - ✅ `138e84c5` — on la lui rendra allumée. c'est tout ce que je promets.
+- ✅ `36bad79f` — oh.
 - ✅ `ca48a4e9` — on te voit, Bob.
 - ✅ `0e934371` — on te voit très bien.
+- ✅ `6266ee1f` — elle a tapé dedans, Bob ! tiens bon !
+- ✅ `3e83a90c` — Alors ?
+- ✅ `a1016712` — Elles le sont toutes. C'est à ça qu'on les reconnaît.
+- ✅ `cf7944cc` — Pose-la, et ferme cette fenêtre. Il fait un froid de canard.
+- ✅ `350930db` — Farine, œuf, lait. Dans cet ordre.
+- ✅ `e63b94d8` — Et ne touche pas à mon gâteau.
+- ✅ `5df3ae99` — Tiens. Toi.
+- ✅ `67bcce3b` — Ne me dis rien. Si je le sais, je le dis. Je me connais.
+- ✅ `48cf104f` — Parfait. Donc je ne sais rien.
+- ✅ `8f5a6e50` — Mais si quelqu'un voulait faire une crêpe cette nuit : farine, œuf, lait. Dans cet ordre.
+- ✅ `ea80d230` — Et sans réveiller celui qui dort sur le tapis.
+- ✅ `40ce28af` — Le sucre est à moi. On verra à la fin.
 - ✅ `b63ee832` — rien du tout. pas une fois.
 - ✅ `cf01f1d3` — on a été très forts.
 - ✅ `e7753a83` — il en reste, Bob. il en restera toujours.
 - ✅ `4343be20` — c'est le principe d'un gâteau qu'on partage : il est plus grand après.
 - ✅ `7e7c76d3` — je sais. mais dis-le à personne.
+- ✅ `435f128f` — bon.
 - ✅ `6f739386` — Bluey. Fraisy. Doudou. Samsam. Rosy.
+- ✅ `a38231f3` — Bob.
+- ✅ `5faefd0e` — six.
 - ✅ `1e3e90cd` — j'ai du glaçage dans l'œil.
 - ✅ `8bb58471` — Samsam, tu peux te lever ?
+- ✅ `0d6bf077` — parfait.
 - ✅ `5fcbd582` — on coupe ici.
+- ✅ `389dfba6` — oui ?
 - ✅ `cd3265ae` — voilà. joyeux 8 octobre, tout le monde.
+- ✅ `d6efd49c` — voilà.
 - ✅ `0092a293` — maintenant c'est bien.
 - ✅ `963f93d8` — il m'a dit « un joli ».
 - ✅ `f1eea514` — je lui en ai trouvé quatorze.
 - ✅ `92b3d759` — il a mis vingt minutes à choisir. je l'ai laissé faire.
+- ✅ `25fbcce6` — pardon.
 - ✅ `adb1146a` — aujourd'hui, il fait tous les bruits qu'on veut.
 - ✅ `b77f6ce2` — Le gâteau n'a rien. Je l'ai tenu en l'air tout du long.
 - ✅ `97f84187` — Elle s'est rendormie en souriant. Elle devait rêver de quelque chose de joli.
 
-## doudou (122 répliques)
+## doudou (135 répliques)
 
 **Voix :** Très vieil ourson abîmé, le sage. Voix masculine âgée, grave et un peu éraillée, calme, parle lentement.
 
@@ -286,6 +611,7 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `0e20f851` — Klara a tellement ri qu'elle a dû se tenir à lui pour ne pas tomber.
 - ✅ `478ac065` — Ce jour-là, j'ai appris une chose : une mouette ne résiste jamais à une crêpe. Elle la sent de très loin, et elle vient la prendre.
 - ✅ `2c0ceafe` — Même à Kiel. Même par une fenêtre ouverte, au deuxième étage.
+- ✅ `9d28401c` — Oui.
 - ✅ `f5fc6ea7` — C'était Rosy, mon grand. Cette crêpe, c'était ta surprise.
 - ✅ `89b5525c` — La mouette l'a sentie. Elle est entrée par la fenêtre de gauche, et elle est allée droit à la cuisine. Samsam a entendu ses griffes sur le plan de travail.
 - ✅ `44248a92` — Rosy tenait la crêpe. La mouette a tiré. Rosy n'a pas lâché.
@@ -303,6 +629,7 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `5c9ed134` — Pour le reste, va voir Cakey. Elle sait tout ce qui se fête.
 - ✅ `1d130722` — Alors il te faudra une corde pour descendre, une lumière pour y voir, quelque chose pour te défendre, et quelque chose pour te protéger.
 - ✅ `214d82a0` — Et tu reviens. Tu m'entends, Bob ? Tu reviens.
+- ✅ `47a25408` — Bob.
 - ✅ `1696b0b2` — Tu vois cette couture, sur mon bras ? Et celle-là, sur mon oreille ?
 - ✅ `619cfcae` — Un jour, je suis sorti dehors sans rien. Je suis revenu avec elles.
 - ✅ `592e890d` — Tu as le temps de bien faire, mon grand. C'est le seul qui compte.
@@ -343,6 +670,8 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `a4e58267` — J'ai regardé mes pattes pendant vingt minutes.
 - ✅ `ae5d8583` — Et puis les rails sont revenus sur la terre, tout le monde est descendu, et elle riait déjà.
 - ✅ `127a86d6` — Ça se termine toujours, ces endroits-là. Celui-ci aussi.
+- ✅ `6b241226` — Les briques dépassent, juste en dessous de toi.
+- ✅ `3e5c8730` — La grande soucoupe grise, à droite. On passe à gauche d'elle, mon grand.
 - ✅ `bae73b2d` — Elle a déjà choisi, Bluey.
 - ✅ `6a96c52a` — À Sylt, elle avait choisi la dame qui venait en face bien avant de descendre. Nous, on l'a vue viser. On n'a rien dit. On a serré nos crêpes.
 - ✅ `226735a5` — Elle ne change jamais d'avis en route, mon grand. Elle tombe là où tu étais.
@@ -356,6 +685,7 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `5f24fa96` — Alors regarde bien, Bluey. Et dis-lui tout ce que tu vois.
 - ✅ `9b5a122b` — La dame qui venait en face, à Sylt. Elle avait ses lunettes de soleil posées sur les cheveux.
 - ✅ `3a445e13` — Elles brillaient. C'est là que la mouette a regardé en premier.
+- ✅ `a5ef7ba0` — Cakey.
 - ✅ `db599476` — Mon grand. Elle ira vers la lumière.
 - ✅ `f4c22656` — Alors ne sois pas dedans.
 - ✅ `c4a9cba0` — Tu ne gagnes pas.
@@ -368,7 +698,15 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `82f21a34` — Elle a une aile qui balaie, mon grand. Large, et basse.
 - ✅ `baa17846` — Elle crie avant. Elle crie toujours avant.
 - ✅ `3c7bbf54` — Ne recule pas jusqu'au mur. Passe derrière elle — elle met un temps fou à se retourner.
+- ✅ `23ec87b3` — Relève-toi, mon grand. Elle est déjà repartie.
+- ✅ `b0753b89` — Quand elle frappe dans le vide, elle perd l'équilibre. C'est là.
+- ✅ `b43462a9` — Laisse-la frapper, mon grand. Puis va la toucher pendant qu'elle se rattrape.
+- ✅ `40125e2c` — Elle vous ramène, mon grand. Regarde-la faire.
+- ✅ `3e671e95` — …le train de Sylt… il y avait du sable dans le wagon…
 - ✅ `c02c12b9` — Ferme la fenêtre, mon grand.
+- ✅ `8c99c807` — Voilà.
+- ✅ `70e5aedd` — Rien.
+- ✅ `b1186538` — Non.
 - ✅ `51318afd` — Le 8, c'est une fois par an. C'est même toute l'idée.
 - ✅ `09180495` — Non, Bluey.
 - ✅ `26e10462` — Elle a rendu.
@@ -389,7 +727,7 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `36d34340` — Moi, je n'ai pas couru. À mon âge, on fait le mort sur place. Personne ne voit la différence.
 - ✅ `8587deff` — Elle a le sommeil de ceux qui se sentent chez eux, mon grand. Mais ne tire pas trop sur la corde.
 
-## fraisy (71 répliques)
+## fraisy (80 répliques)
 
 **Voix :** Petite lapine, oreilles en fraise. Voix aiguë de petite fille, espiègle, gourmande, rieuse, un peu chaotique.
 
@@ -405,6 +743,7 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `0a8fd85d` — Non parce que ça aussi c'est un sujet.
 - ✅ `1b9063dd` — Et Cakey ne coupera pas son gâteau tant qu'il manque quelqu'un. Alors moi aussi, je compte. Toute la nuit. Et ça ne tombe jamais juste.
 - ✅ `1c546622` — Il va pas vite, tu sais bien.
+- ✅ `6cfece3a` — Oui.
 - ✅ `1694b4b4` — Il a pas répondu.
 - ✅ `9aa61919` — Il avait pas assez d'air pour répondre ET avancer. Alors il a choisi d'avancer.
 - ✅ `bce58bd5` — Écoute, je te dirais bien, mais là tout de suite j'ai un cerveau de décoration.
@@ -412,10 +751,12 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `55772cb5` — Alors vas-y. Décris-moi le frigo. Je t'écoute.
 - ✅ `14dd3020` — Celle du milieu.
 - ✅ `d6311d38` — Tu vois que c'était pas compliqué.
+- ✅ `488f2a82` — Bon.
 - ✅ `360a7f2b` — Samsam. Il est allé jusqu'à la fenêtre de gauche, et il s'est couché dessous. Le rideau lui est tombé dessus. Il n'a pas bougé depuis.
 - ✅ `2ff5d722` — C'est pas un rideau, Bob. Enfin si. Mais pas que.
 - ✅ `7cd2dc07` — Ah, et les crêpes ! Vers minuit, quelqu'un est venu prendre la dernière. Sur la pointe des pattes.
 - ✅ `9e09e305` — Elle m'a demandé si tu la préférais au sucre ou à la confiture.
+- ✅ `e5ebe804` — Mmmh.
 - ✅ `191c54a2` — Sucre. Évidemment. Je te connais.
 - ✅ `11996f97` — Demande à Samsam pourquoi il traversait. Moi il m'a pas répondu.
 - ✅ `9f48b230` — À toi il répondra. Il répond toujours à tout le monde, c'est sa maladie.
@@ -446,11 +787,17 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `40e2a3ea` — Mais si la crêpe est là aussi, ce serait bête de la laisser. Je dis ça.
 - ✅ `69d3a96a` — C'ÉTAIT DE LA TERRE ? IL Y AVAIT QUOI DEDANS ?
 - ✅ `c7f7dc46` — C'EST MOI QUI LA FAIS TOURNER ! enfin — c'est Cakey qui tient, mais c'est moi qui pousse. c'est presque pareil.
+- ✅ `233d5653` — OUI ! encore ! attends non — oui ! encore !
+- ✅ `45b644c3` — …y a quelqu'un ?
+- ✅ `ab03b684` — Y a quelqu'un qui marche sur la pointe des pattes. Je dis ça, je dis rien.
+- ✅ `9abfc7d9` — Si c'est toi Bob, t'as intérêt à m'en garder.
 - ✅ `1e4ecdd3` — ROSY ! t'as une odeur de brindille ! t'as une odeur de brindille et de— attends, tu sens la mer ?
 - ✅ `edaa8643` — elle pleure pas, Bluey, elle a du glaçage dans l'œil. c'est très fréquent.
 - ✅ `764ea531` — joyeux 8 octobre ! est-ce qu'on peut le refaire demain ?
 - ✅ `04a9b33e` — c'est rien. c'est le vent. c'est toujours le vent. sauf quand c'est pas le vent.
 - ✅ `c66ac187` — personne ne bouge. personne ne bouge, personne ne bouge, person—
+- ✅ `9ff9499c` — OH.
+- ✅ `912f40b9` — oh. oh oh oh.
 - ✅ `98b54ad9` — Bluey. BLUEY. tourne-toi.
 - ✅ `ec5fa5d9` — parce que ce moment-là, il est pas pour nous. il est pour eux deux.
 - ✅ `2cb768c5` — rien. c'était le gâteau.
@@ -465,27 +812,74 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `8ac67440` — J'ai fait la morte tellement bien que j'ai failli m'endormir pour de vrai.
 - ✅ `daab7d2d` — Si elle se réveille pour de bon, on lui propose un jus de mangue. Ça calme tout le monde.
 
-## rosy (28 répliques)
+## rosy (79 répliques)
 
 **Voix :** Lapine blanche avec une rose. Voix féminine douce, tendre, posée, un peu rêveuse.
 
 - ✅ `db01ab2a` — Bob— Bob, elle—
+- ✅ `6bbc0d1f` — Minuit. Ça y est, on est le 8.
+- ✅ `878fce1e` — Surtout, tu ne te réveilles pas. Pas avant que ce soit prêt.
+- ✅ `92bfa022` — C'est fait. Je te réveille à sept heures.
+- ✅ `8662fb15` — …Six heures et demie.
+- ✅ `52cce742` — Tu vas avoir froid, toi.
+- ✅ `2a5bb723` — Quatre ans demain. Eux, pas nous. Nous un peu quand même.
+- ✅ `a161645c` — Si je te réveille, tu te lèves pour m'aider. Je te connais.
+- ✅ `b848a388` — Dors. Celle-là, je la fais toute seule.
+- ✅ `edf7edaa` — Rendors-toi, mon grand.
+- ✅ `ca00358a` — Dors, Doudou.
+- ✅ `99fb5271` — Un peu de travers.
+- ✅ `fea07739` — Je—
+- ✅ `24d710df` — Je n'ai rien dit.
+- ✅ `39767c43` — Et le sucre ?
+- ✅ `26191648` — Bonne nuit, Fraisy.
+- ✅ `027c4d02` — Pardon, Fraisy.
+- ✅ `d4f4b2c3` — Comme ça l'odeur part dehors, et il ne devine rien.
+- ✅ `c2468f92` — Si je fais cuire ça ici, dans dix minutes tout l'appartement sent la crêpe.
+- ✅ `2b2f7c84` — Et il a le nez d'un ours. Il se lève, il vient voir, et c'est fini.
+- ✅ `66fb31d1` — Deux doigts. Pas plus, il fait froid pour Samsam.
+- ✅ `8bd65339` — Pas encore. Je ne sais même pas ce qu'il me faut.
+- ✅ `ed1a5541` — J'ai ce qu'il me faut.
+- ✅ `82933128` — Chut, Moin !
+- ✅ `5cf0617c` — Je remettrai la bouteille avant qu'elle se lève. Promis.
+- ✅ `588ba623` — Personne ne saura que je suis passée par là.
+- ✅ `669a7a93` — Pas tant que c'est fermé. L'odeur monterait droit à son nez.
+- ✅ `632ed70a` — Bon. Ça commence bien.
+- ✅ `fb339978` — Des grumeaux. Il ne verra pas les grumeaux.
+- ✅ `0ebf52f2` — Quelqu'un est monté là. Récemment.
+- ✅ `ebac9482` — Ne pas regarder en bas. Ne pas regarder en bas.
+- ✅ `4d81e436` — La première est toujours ratée. Tout le monde sait ça.
+- ✅ `f544f4d2` — Celle-là, c'était pour m'entraîner.
+- ✅ `6ca8360c` — Encore une. Il aura une crêpe parfaite, c'est tout.
+- ✅ `edd7ec44` — Parfaitement ronde. Je ne referai jamais ça de ma vie.
+- ✅ `5401727c` — Parfaitement ronde. Il ne saura jamais combien il y en a eu avant.
+- ✅ `510283bd` — Merci, Cakey.
+- ✅ `73b74a9c` — Une crêpe au sucre, et beaucoup trop de sucre. Pour le 8.
+- ✅ `7831e5d7` — Un jour, quelqu'un rangera ça. Pas cette nuit.
+- ✅ `8da1f77e` — Il arrive bientôt, tu sais. Celui que tu attends.
+- ✅ `a370d360` — On compte les jours à ta place. On est six, ça va plus vite.
+- ✅ `e4c85b94` — Il en tombe une par jour.
+- ✅ `43884389` — Et le matin, il y en a toujours une posée bien à plat sur la table. Je n'ai jamais su qui faisait ça.
+- ✅ `d84105c8` — Et voilà. Personne n'aura rien vu.
+- ✅ `f2f1cd58` — Oh non.
 - ✅ `1557cec7` — Est-ce que quelqu'un a froid ? Bluey, tu as les oreilles gelées.
 - ✅ `486af4b1` — Bob. C'est—
 - ✅ `77cdabe6` — Bob, tu devrais t'asseoir. Tu as descendu un mur.
 - ✅ `fb24e1f7` — Deux fois.
 - ✅ `c022b605` — Il me va ?
 - ✅ `3c5a45a1` — Tu as dit ça très vite.
+- ✅ `7f6a54a9` — Bob.
 - ✅ `d7671094` — Je t'ai fait quelque chose. Enfin — j'ai essayé. C'est dans la cuisine, et je ne sais pas si ça a tenu.
 - ✅ `9c84a63e` — C'est une crêpe.
 - ✅ `1d4e0079` — Je sais que c'est bête. Mais Doudou a raconté Sylt une fois, et tu as fait une tête, et—
 - ✅ `856c4f02` — Et je me suis dit que le 8, une crêpe, c'était—
 - ✅ `90a836ad` — Tu l'as gardé trois semaines.
 - ✅ `3152f454` — Bob, aujourd'hui tu as été enlevé par une mouette.
+- ✅ `aa7bf688` — Bob ?
 - ✅ `160b20ef` — Bob, tu es— qu'est-ce que tu fais ic—
 - ✅ `c9bd2343` — Est-ce que tout le monde va bien ? Est-ce que Bluey a dormi ? Il ne dort jamais quand il y a du bruit.
 - ✅ `3561bee4` — Et Samsam ? Il a froid sans son pyjama, il ne le dira pas mais il a froid.
 - ✅ `f1dba9e1` — Et la fenêtre. Bob. Est-ce que quelqu'un a pensé à fermer la fenêtre ?
+- ✅ `53803a49` — Oh.
 - ✅ `ae488538` — Alors ça va.
 - ✅ `ade2d458` — Aïe— non, ça va. Continue.
 - ✅ `64d2d3b0` — Continue, Bob.
@@ -493,19 +887,27 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `6b9a6037` — Tu l'as cassée pour venir ?
 - ✅ `0a0eb91e` — Tu as une marque de bec sur ton couvercle.
 - ✅ `3ad17b6e` — Bob. Comment est-ce qu'on descend ?
+- ✅ `37921f3d` — Elle ?
 - ✅ `39b9ab2c` — Tu as de la terre partout. Et de l'herbe dans le dos.
 - ✅ `9f92108f` — Doudou va te brosser. Il va râler, et il va te brosser quand même.
+- ✅ `8b740949` — Non.
+- ✅ `9538174b` — Bob—
 - ✅ `a2848b10` — C'était celle de ce matin.
 - ✅ `f30fb3fb` — Est-ce que tu viens de discuter avec une mouette ?
+- ✅ `a0201439` — Oui.
 
-## samsam (66 répliques)
+## samsam (83 répliques)
 
 **Voix :** Très gros ourson gris en pyjama, garçon. Voix grave, lente, gentille et rassurante, un peu timide.
 
+- ✅ `93d306c2` — ...Bob.
+- ✅ `1b2b253d` — J'arrive.
 - ✅ `c863e9a9` — Je vais y arriver.
 - ✅ `6e95083c` — Tu es encore là.
 - ✅ `83e60352` — Réfléchis à côté de moi, alors. J'aime bien.
 - ✅ `699b7391` — ...j'ai... la fenêtre est... il faut que...
+- ✅ `4d3ee6f6` — Non.
+- ✅ `c4840022` — D'accord.
 - ✅ `406e0657` — Elle est chaude.
 - ✅ `9cf5396b` — Je n'avais pas froid.
 - ✅ `09f04514` — Merci, Bob.
@@ -515,7 +917,9 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `cac72f97` — Puis un cri, dedans. Ce n'était pas Bluey.
 - ✅ `f7274c0a` — Et beaucoup plus tard, un deuxième cri. Dehors. Loin.
 - ✅ `5104510b` — Et pas dans la même direction que le premier.
+- ✅ `a955a572` — Oui.
 - ✅ `e6cafa8e` — Quelqu'un a crié mon nom.
+- ✅ `b07481ab` — Elle.
 - ✅ `d3ea6386` — Une fois.
 - ✅ `27be6d3d` — Tu sais qu'elle dort contre toi, Bob ? Tous les soirs. Elle attend que tu sois endormi, et elle se rapproche.
 - ✅ `877b4e27` — Elle croit que personne ne le voit.
@@ -525,6 +929,7 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `5fcfecd0` — Je ne sais pas. Longtemps.
 - ✅ `f613def6` — Quand je suis arrivé, le rideau était déjà par terre, et la fenêtre était déjà ouverte.
 - ✅ `120c8d71` — Je continuais.
+- ✅ `7ffa495a` — Dehors.
 - ✅ `7a05e5a5` — Mais j'y allais.
 - ✅ `93732369` — Je suis désolé, Bob.
 - ✅ `89efaca2` — Je sais.
@@ -533,6 +938,7 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `20a63b9f` — Il a VU. Moi j'ai seulement entendu.
 - ✅ `342260bd` — Et personne ne lui a jamais rien demandé.
 - ✅ `059b4e8a` — Demande-lui ce que l'oiseau regardait dans le miroir.
+- ✅ `0b457d6e` — Bob.
 - ✅ `3b3dd3e6` — On ne tape pas deux fois dans un miroir pour se regarder soi.
 - ✅ `c23fcfe3` — Tu y vas.
 - ✅ `26f381d0` — Il est grand. Il est très grand. Découpé en bandes, ça fait une corde.
@@ -548,19 +954,28 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `f2b90695` — Tu cherches.
 - ✅ `e97aa8a4` — Si tu as quelque chose de lourd à porter. Ou de dur à ouvrir.
 - ✅ `9e64da32` — Je ne bouge pas. Mais je suis là.
+- ✅ `9bef78e1` — Voilà.
 - ✅ `609ef4d6` — Pardon. C'était long.
 - ✅ `d99992ae` — Pardon. Je ne pouvais pas me lever.
+- ✅ `5760bb64` — Oh.
 - ✅ `6608ccdc` — Merci, Cakey.
 - ✅ `7150822d` — Pardon de ne pas pouvoir descendre avec toi.
 - ✅ `1210f661` — Je suis là. Tout du long.
+- ✅ `e0d17cc0` — Je te tiens.
 - ✅ `04b70f99` — Le rond dans l'herbe. Regarde-le, et pas elle.
 - ✅ `cd26588f` — Je tiens la rallonge, Bob.
 - ✅ `3fb16187` — Je ne peux pas descendre. Mais je peux tenir.
+- ✅ `be1bba19` — Pardon.
 - ✅ `7c7142db` — Pardon, j'ai tenu aussi fort que j'ai pu.
+- ✅ `6e1fc6ee` — BOB.
 - ✅ `47a865a7` — JE L'AI. JE LA TIENS DES DEUX PATTES.
 - ✅ `bcb72e0b` — QUAND TU PASSES, TU ATTRAPES.
 - ✅ `3b540cc0` — JE TE TIENS.
 - ✅ `6e2d530f` — BOB. JE TE TIENS.
+- ✅ `aeab6f71` — Encore une fois, Bob.
+- ✅ `7639c454` — Elle revient. Elle va repasser. Je ne lâche pas.
+- ✅ `e8240dd2` — Je ne lâche pas, Bob.
+- ✅ `db06d323` — ROSY ?
 - ✅ `b5754486` — Tu es rentré.
 - ✅ `41c0634f` — J'ai senti quand tu es arrivé au bout. La corde a fait un bruit différent.
 - ✅ `7496181c` — Je n'avais rien d'autre à faire.

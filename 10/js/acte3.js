@@ -205,6 +205,7 @@ scene("facade", function () {
 
     oublierLeDialogue();
     charger();
+    if (typeof prechargerLesCris === "function") prechargerLesCris("acte3.js");
 
     // Samsam a donné son pyjama à la fin de l'acte II : il est au
     // bout de la corde de Bob. Il ne peut donc pas l'avoir encore
@@ -1006,6 +1007,7 @@ function regarderVersLeHaut() {
 function crierDEnHaut(qui, texte) {
     descente.voix.push({ qui: qui, texte: texte, jusqua: time() + 3.6 });
     if (descente.voix.length > 3) descente.voix.shift();
+    if (typeof crierAvecSaVoix === "function" && crierAvecSaVoix(qui, texte)) return;
     if (typeof demarrerBavardage === "function" && qui !== "bob") {
         demarrerBavardage(qui);
         wait(0.35, arreterBavardage);

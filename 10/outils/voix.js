@@ -37,11 +37,13 @@ const path = require("path");
 
 const RACINE = path.join(__dirname, "..");
 const DOSSIER_VOIX = path.join(RACINE, "assets", "voix");
-const MUETS = ["bob"];
+// Bob parle aussi, depuis les voix ElevenLabs (avec Piper, il restait muet).
+const MUETS = [];
 const EXTENSIONS = [".mp3", ".ogg", ".wav", ".m4a"];
 
 // Ce qu'on décrit à l'outil de synthèse vocale, peluche par peluche.
 const PORTRAITS = {
+    bob:    "Grand ours brun, le héros, garçon. Voix masculine jeune et chaude, assurée, phrases courtes et franches, jamais ironique. Calme même dans le danger ; bafouille seulement quand il parle de Rosy.",
     bluey:  "Tout petit ourson bleu, garçon. Voix très aiguë d'enfant de 5 ans, surexcitée, parle vite, crie souvent. Débit rapide.",
     fraisy: "Petite lapine, oreilles en fraise. Voix aiguë de petite fille, espiègle, gourmande, rieuse, un peu chaotique.",
     cakey:  "Grande peluche, fille, l'âme de la fête. Voix féminine chaleureuse et enjouée, malicieuse (elle garde des surprises).",
@@ -130,20 +132,43 @@ const MOTIF = /qui:\s*"(\w+)"\s*,\s*texte:\s*"((?:[^"\\]|\\.)*)"/g;
 const repliques = {};   // qui -> [{ cle, texte, source }]
 const vues = new Set();
 
+// Les cris pendant la descente (acte III) et le combat (acte IV) :
+//   crierDEnHaut("cakey", "Doucement, Bob !")
+//   crierDeLaFenetre("bluey", ["ELLE ARRIVE !!", "ATTENTION !!", ...][n % 4])
+// Ils ne passent pas par une boîte de dialogue : le jeu les précharge
+// au début de la scène grâce à VOIX_CRIS (voir js/voix_dispo.js).
+const MOTIF_CRI = /crier(?:DEnHaut|DeLaFenetre)\(\s*"(\w+)"\s*,\s*("(?:[^"\\]|\\.)*"|\[[^\]]*\])/g;
+const CHAINE = /"((?:[^"\\]|\\.)*)"/g;
+const cris = {};        // fichier -> [[qui, texte]]
+
+// Avec ElevenLabs, même « Bon. » ou « Mmmh. » sonne bien : tout est
+// doublé (Evan : « absolument toutes les répliques »). Seuls les
+// silences (« ... », sans une lettre) restent sans voix.
+function relever(qui, brut, f, estCri) {
+    if (MUETS.includes(qui)) return;
+    const texte = JSON.parse('"' + brut.replace(/\\'/g, "'") + '"');
+    if (!/\p{L}/u.test(texte)) return;   // « ... » : un silence, rien à dire
+    const cle = empreinteVoix(qui, texte);
+    if (estCri) (cris[f] = cris[f] || []).push([qui, texte]);
+    if (vues.has(cle)) return;
+    vues.add(cle);
+    (repliques[qui] = repliques[qui] || []).push({ cle, texte, source: f });
+}
+
 fs.readdirSync(path.join(RACINE, "js")).filter(f => f.endsWith(".js")).sort().forEach(function (f) {
     const code = fs.readFileSync(path.join(RACINE, "js", f), "utf8");
     let m;
-    while ((m = MOTIF.exec(code))) {
-        const qui = m[1];
-        if (MUETS.includes(qui)) continue;
-        const texte = JSON.parse('"' + m[2].replace(/\\'/g, "'") + '"');
-        if (!/\p{L}/u.test(texte)) continue;   // « ... » : un silence, rien à dire
-        if (tropCourt(texte)) continue;          // gardera le babillage
-        const cle = empreinteVoix(qui, texte);
-        if (vues.has(cle)) continue;
-        vues.add(cle);
-        (repliques[qui] = repliques[qui] || []).push({ cle, texte, source: f });
+    while ((m = MOTIF.exec(code))) relever(m[1], m[2], f, false);
+    while ((m = MOTIF_CRI.exec(code))) {
+        let c;
+        while ((c = CHAINE.exec(m[2]))) relever(m[1], c[1], f, true);
     }
+});
+// Les répliques de REACTIONS (acte III) sont criées aussi.
+(repliques ? Object.keys(repliques) : []).forEach(function (qui) {
+    repliques[qui].filter(x => x.source === "acte3.js").forEach(function (x) {
+        (cris["acte3.js"] = cris["acte3.js"] || []).push([qui, x.texte]);
+    });
 });
 
 fs.mkdirSync(DOSSIER_VOIX, { recursive: true });
@@ -324,10 +349,136 @@ async function genererGemini() {
     }
 }
 
+/* ============================================================
+   ELEVENLABS
+   ============================================================
+   Les voix sont créées par Evan dans ElevenLabs (Voice Design). Le
+   script les retrouve tout seul par leur NOM : une voix dont le nom
+   contient « bluey » sert à Bluey, etc. (Cakey : « cakey » ou
+   « cackey »). Les peluches sans voix ElevenLabs gardent Piper.
+
+   La clé ne s'écrit jamais dans un fichier. Dans PowerShell :
+       $env:ELEVENLABS_API_KEY = "sa_clé"
+
+   ESSAYER (ne touche pas au jeu) :
+       node outils/voix.js --echantillon --moteur elevenlabs
+     -> 3 répliques par peluche dans outils/essais_voix/, et la page
+        outils/essais_voix/ecouter.html pour comparer avec Piper.
+
+   TOUT GÉNÉRER (remplace les voix Piper dans le jeu) :
+       node outils/voix.js --generer --moteur elevenlabs
+     Reprend où il s'est arrêté si le quota est atteint
+     (assets/voix/elevenlabs.json garde la liste de ce qui est fait).
+
+   Le modèle : ELEVEN_MODELE (défaut eleven_multilingual_v2).
+   ============================================================ */
+const DOSSIER_ESSAIS = path.join(RACINE, "outils", "essais_voix");
+const FAITS_ELEVEN = path.join(DOSSIER_VOIX, "elevenlabs.json");
+
+// Ce qu'ElevenLabs prononce : il comprend les MAJUSCULES (il appuie),
+// on enlève seulement ce qui le fait bafouiller.
+function texteEleven(texte) {
+    return texte
+        .replace(/^[\s.…—-]+/, "")
+        .replace(/\s*[—–]\s*$/, "...")
+        // « Je— elle— ah. » : un tiret collé au mot, c'est qu'il bafouille.
+        // Les points de suspension le font hésiter, la virgule non.
+        .replace(/(\S)[—–]\s*/g, "$1... ")
+        .replace(/\s+[—–]\s+/g, ", ")
+        .replace(/([!?])[!?]+/g, "$1");
+}
+
+async function voixEleven(cle) {
+    const rep = await fetch("https://api.elevenlabs.io/v1/voices", { headers: { "xi-api-key": cle } });
+    if (!rep.ok) { console.error("ElevenLabs refuse la clé (" + rep.status + ") : " + await rep.text()); process.exit(1); }
+    const toutes = (await rep.json()).voices || [];
+    const trouvees = {};
+    Object.keys(repliques).forEach(function (qui) {
+        const motif = qui === "cakey" ? /cac?key/i : new RegExp(qui, "i");
+        const v = toutes.find(v => motif.test(v.name));
+        if (v) trouvees[qui] = v.voice_id;
+    });
+    return trouvees;
+}
+
+async function appelEleven(cle, voix, modele, texte) {
+    const corps = { text: texte, model_id: modele };
+    if (/_v2_5$/.test(modele)) corps.language_code = "fr";
+    const rep = await fetch("https://api.elevenlabs.io/v1/text-to-speech/" + voix + "?output_format=mp3_44100_128", {
+        method: "POST",
+        headers: { "xi-api-key": cle, "Content-Type": "application/json" },
+        body: JSON.stringify(corps),
+    });
+    if (rep.ok) return Buffer.from(await rep.arrayBuffer());
+    const detail = await rep.text();
+    if (/quota|credits/i.test(detail) || rep.status === 401 || rep.status === 429) {
+        console.error("\nElevenLabs refuse (quota ?) : " + detail.slice(0, 400));
+        return null;
+    }
+    throw new Error("ElevenLabs " + rep.status + " : " + detail);
+}
+
+async function genererElevenLabs() {
+    const cle = process.env.ELEVENLABS_API_KEY;
+    if (!cle) { console.error('Il manque la clé. Dans PowerShell : $env:ELEVENLABS_API_KEY = "ta_clé"'); process.exit(1); }
+    const modele = process.env.ELEVEN_MODELE || "eleven_multilingual_v2";
+    const voix = await voixEleven(cle);
+    if (!Object.keys(voix).length) { console.error("Aucune voix nommée bluey, fraisy, cakey… dans ton compte ElevenLabs."); process.exit(1); }
+    console.log("Voix trouvées : " + Object.keys(voix).join(", ") + "   (modèle " + modele + ")");
+
+    const faits = fs.existsSync(FAITS_ELEVEN) ? JSON.parse(fs.readFileSync(FAITS_ELEVEN, "utf8")) : {};
+    if (ECHANTILLON) fs.mkdirSync(path.join(DOSSIER_ESSAIS, modele), { recursive: true });
+    const essais = [];
+    let caracteres = 0;
+
+    for (const qui of Object.keys(voix).sort()) {
+        // Tout est doublé, même « Bon. » (seuls les silences sont exclus, au relevé).
+        let liste = repliques[qui].slice();
+        liste = ECHANTILLON ? liste.slice(0, 3) : liste.filter(x => !faits[x.cle]);
+        for (let i = 0; i < liste.length; i++) {
+            const x = liste[i];
+            process.stdout.write("\r" + qui + " " + (i + 1) + "/" + liste.length + "   ");
+            const texte = texteEleven(x.texte);
+            const mp3 = await appelEleven(cle, voix[qui], modele, texte);
+            if (!mp3) {
+                console.log("Ce qui est fait est gardé : relance quand le quota sera revenu.");
+                fs.writeFileSync(FAITS_ELEVEN, JSON.stringify(faits, null, 1));
+                return;
+            }
+            caracteres += texte.length;
+            if (ECHANTILLON) {
+                fs.writeFileSync(path.join(DOSSIER_ESSAIS, modele, x.cle + ".mp3"), mp3);
+                essais.push({ qui: qui, cle: x.cle, texte: x.texte });
+            } else {
+                fs.writeFileSync(path.join(DOSSIER_VOIX, x.cle + ".mp3"), mp3);
+                presents[x.cle] = x.cle + ".mp3";
+                faits[x.cle] = true;
+                fs.writeFileSync(FAITS_ELEVEN, JSON.stringify(faits, null, 1));
+            }
+        }
+        if (liste.length) console.log("");
+    }
+    console.log(caracteres + " caractères envoyés.");
+
+    if (ECHANTILLON) {
+        const lignes = essais.map(e =>
+            "<tr><td><b>" + e.qui + "</b></td><td>" + e.texte.replace(/</g, "&lt;") + "</td>" +
+            "<td>ElevenLabs<br><audio controls src=\"" + e.cle + ".mp3\"></audio></td>" +
+            "<td>Piper (avant)<br><audio controls src=\"../../../assets/voix/" + e.cle + ".mp3\"></audio></td></tr>").join("\n");
+        fs.writeFileSync(path.join(DOSSIER_ESSAIS, modele, "ecouter.html"),
+            "<!doctype html><meta charset=utf-8><title>Essais de voix</title>" +
+            "<style>body{font-family:sans-serif;background:#1d1b26;color:#eee;padding:20px}td{padding:8px;border-bottom:1px solid #444;vertical-align:middle}</style>" +
+            "<h1>Essais ElevenLabs</h1><table>" + lignes + "</table>");
+        console.log("Écoute : outils/essais_voix/" + modele + "/ecouter.html");
+    }
+}
+
+
 async function principal() {
         if (ECHANTILLON || process.argv.includes("--generer")) {
             if (MOTEUR === "piper") await genererPiper();
             else if (MOTEUR === "gemini") await genererGemini();
+            else if (MOTEUR === "elevenlabs") await genererElevenLabs();
             else { console.error("Moteur inconnu : " + MOTEUR); process.exit(1); }
         }
 
@@ -355,7 +506,9 @@ async function principal() {
     vues.forEach(function (cle) { if (presents[cle]) dispo[cle] = presents[cle]; });
     fs.writeFileSync(path.join(RACINE, "js", "voix_dispo.js"),
         "// Écrit par outils/voix.js — ne pas modifier à la main.\n" +
-        "const VOIX_DISPO = " + JSON.stringify(dispo, null, 1) + ";\n");
+        "const VOIX_DISPO = " + JSON.stringify(dispo, null, 1) + ";\n" +
+        "\n// Les cris des actes III et IV, préchargés au début de la scène.\n" +
+        "const VOIX_CRIS = " + JSON.stringify(cris) + ";\n");
 
     console.log(total + " répliques, " + faits + " déjà enregistrées.");
 }
