@@ -154,10 +154,10 @@ const CONTENUS = [
     {
         jour: 9,
         type: "surprise",
-        icone: "tasse",
-        titre: "Ton café est payé",
-        texte: "Regarde ton compte, et prends-le grand. Avec la mousse.",
-        pourEvan: "Virement café (≈ 4 €) avant 8 h.",
+        icone: "cadeau",
+        titre: "Encore des bonbons !",
+        texte: "Retourne piocher un petit paquet dans le colis Haribo. Régale-toi !",
+        pourEvan: "Rien à faire : les bonbons sont déjà chez elle.",
     },
 
     {
