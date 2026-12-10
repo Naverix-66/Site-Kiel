@@ -1080,7 +1080,8 @@ body.mode-secours .scene {
     display: none;
     margin: 14px 0 0;
     font-family: var(--police-main);
-    font-size: 1.7rem;
+    font-size: 1.4rem;
+    line-height: 1.25;
     color: var(--rose-fonce);
     animation: apparait 0.8s var(--sortie);
 }

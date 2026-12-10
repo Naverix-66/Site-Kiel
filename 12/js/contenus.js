@@ -162,11 +162,11 @@ const CONTENUS = [
 
     {
         jour: 10,
-        type: "bon",
-        icone: "etoile",
-        titre: "Joker : tu as raison",
-        texte: "À sortir au milieu de n'importe quel débat. Effet immédiat, sans appel.",
-        validite: "Une seule fois — choisis bien",
+        type: "coloriage",
+        image: "assets/coloriage_10.jpg",
+        titre: "Un coloriage magique",
+        texte: "Choisis une couleur, puis glisse ton doigt sur les zones qui portent son numéro.",
+        fin: "Je sais que t'as mille trucs à faire en ce moment, mais ensemble on va s'en sortir ! Tout va bien se passer, tu verras ❤️ Courage pour tes oraux aujourd'hui : tu vas tout déchirer, comme d'hab !",
     },
 
     {
