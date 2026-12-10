@@ -304,6 +304,56 @@ body.pret .chargement {
 }
 
 
+/* --- la version 2D de secours (si la 3D est impossible) --- */
+body.mode-secours #rendu {
+    display: none;
+}
+
+.secours {
+    pointer-events: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    width: min(92vw, 420px);
+    margin: auto;
+    padding: 16px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #8F604C, #6B3D2B);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 0 0 3px rgba(255, 246, 236, 0.6);
+}
+
+body.mode-secours .scene {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+}
+
+.secours__case {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-family: var(--police-titre);
+    font-weight: 600;
+    font-size: 1.7rem;
+    color: #9A7232;
+    box-shadow: inset 0 0 0 2px rgba(201, 160, 90, 0.7), 0 3px 8px rgba(40, 15, 10, 0.35);
+    transition: transform 0.2s;
+}
+
+.secours__case--rose { background: #F9DCE3; }
+.secours__case--ivoire { background: #FBF0E3; }
+.secours__case--bleu { background: #DFEAF4; }
+.secours__case--noel { grid-column: span 4; aspect-ratio: auto; padding: 10px; }
+
+.secours__case--dispo { box-shadow: inset 0 0 0 2px #D8B06A, 0 0 14px rgba(255, 214, 150, 0.7); }
+.secours__case--aujourdhui { animation: perle-respire 1.8s ease-in-out infinite; box-shadow: inset 0 0 0 3px #D8B06A, 0 0 20px rgba(255, 214, 150, 0.95); }
+.secours__case--deja { color: #C26F84; opacity: 0.8; }
+.secours__case:active { transform: scale(0.95); }
+.secours__case.secoue { animation: coloriage-non 0.35s ease-in-out; }
+
+
 /* ============================================================
    11. LE PIED DE PAGE ET LA BULLE
    ============================================================ */

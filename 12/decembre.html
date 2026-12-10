@@ -93,6 +93,7 @@
     <script src="js/coloriage.js"></script>
     <script src="js/carte.js"></script>
     <script src="js/decembre.js"></script>
+    <script src="js/secours.js"></script>
 
     <!-- Three.js, chargé depuis un CDN. La « carte d'import » dit au
          navigateur où trouver « three » quand un module écrit
@@ -106,6 +107,17 @@
         }
     }
     </script>
-    <script type="module" src="js/coffret3d.js"></script>
+    <!-- La 3D si le navigateur sait l'afficher, sinon la version 2D (js/secours.js). -->
+    <script>
+        if (webglDisponible()) {
+            const module3d = document.createElement("script");
+            module3d.type = "module";
+            module3d.src = "js/coffret3d.js";
+            module3d.onerror = lancerSecours;      // Three.js injoignable (pas d'internet…)
+            document.body.appendChild(module3d);
+        } else {
+            lancerSecours();
+        }
+    </script>
 </body>
 </html>

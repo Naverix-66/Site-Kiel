@@ -116,7 +116,15 @@ const HAUT = new THREE.Vector3(0, 1, 0);
    2. LE MOTEUR
    ============================================================ */
 const toile = document.getElementById("rendu");
-const rendu = new THREE.WebGLRenderer({ canvas: toile, antialias: true, powerPreference: "high-performance" });
+let rendu;
+try {
+    rendu = new THREE.WebGLRenderer({ canvas: toile, antialias: true, powerPreference: "high-performance" });
+} catch (erreur) {
+    // le test de secours.js est passé, mais la création échoue quand même :
+    // on bascule en 2D et on arrête ce module ici
+    window.lancerSecours();
+    throw erreur;
+}
 rendu.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 // « Tone mapping » : la façon dont les lumières très fortes sont ramenées
 // à l'écran. ACES imite la pellicule de cinéma : des couleurs riches,
