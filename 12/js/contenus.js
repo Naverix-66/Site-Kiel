@@ -174,7 +174,7 @@ const CONTENUS = [
         type: "surprise",
         icone: "soleil",
         titre: "De quoi t'aider avec ta journée",
-        texte: "5 € pour un petit snack ou un café ❤️",
+        texte: "5 € pour un petit snack, un café, ou des fruits ! ❤️",
         pourEvan: "Virement de 5 € le 11.",
     },
 
