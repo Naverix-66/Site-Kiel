@@ -302,3 +302,44 @@ function contenuDuJour(jour) {
         return contenu.jour === jour;
     });
 }
+
+
+/* ============================================================
+   LES CONTENUS EN LIGNE (sans redéployer le site)
+   ============================================================
+   Chaque déploiement Netlify coûte des crédits. Pour ajouter une
+   case sans redéployer, la page va lire le fichier contenus.json
+   directement sur GitHub, sur la branche « contenus » (que Netlify
+   ne publie pas). Tu modifies ce fichier sur GitHub, et c'est en
+   ligne en quelques minutes, sans aucun déploiement.
+
+   Si le fichier est injoignable ou mal écrit (une virgule oubliée…),
+   la page garde la liste CONTENUS ci-dessus : rien ne casse.
+   ============================================================ */
+const DEPOT_CONTENUS = "https://raw.githubusercontent.com/Naverix-66/Site-Kiel/contenus/12/";
+let SOURCE_CONTENUS = "intégrés au site";
+
+const CHARGEMENT_CONTENUS = (function () {
+    if (!window.fetch) return Promise.resolve();
+    const delai = new Promise(function (resoudre) { setTimeout(resoudre, 4000); });
+    // ?v=… : évite qu'un navigateur nous resserve une vieille copie
+    const lecture = fetch(DEPOT_CONTENUS + "contenus.json?v=" + Date.now(), { cache: "no-store" })
+        .then(function (reponse) {
+            if (!reponse.ok) throw new Error("contenus.json : " + reponse.status);
+            return reponse.json();
+        })
+        .then(function (liste) {
+            if (!Array.isArray(liste) || !liste.length) throw new Error("contenus.json vide");
+            // les images (« assets/… ») sont, elles aussi, prises sur GitHub
+            liste.forEach(function (c) {
+                if (c.image && !/^https?:/.test(c.image)) c.image = DEPOT_CONTENUS + c.image;
+            });
+            CONTENUS.length = 0;
+            Array.prototype.push.apply(CONTENUS, liste);
+            SOURCE_CONTENUS = "GitHub (branche contenus)";
+        })
+        .catch(function (erreur) {
+            console.warn("[Décembre] contenus en ligne indisponibles, on garde ceux du site :", erreur.message);
+        });
+    return Promise.race([lecture, delai]);
+})();

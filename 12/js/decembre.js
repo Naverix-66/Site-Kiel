@@ -226,6 +226,7 @@ function installerPanneauDev() {
         '<button class="dev__ouvrir" type="button">dev</button>' +
         '<div class="dev__contenu" hidden>' +
         "<p><strong>Mode développement</strong></p>" +
+        "<p>Contenus : " + SOURCE_CONTENUS + "</p>" +
         '<label>Faire comme si on était le <select class="dev__jour">' + options + "</select></label>" +
         '<label><input type="checkbox" class="dev__tout"> toutes les cases ouvrables</label>' +
         '<p><button type="button" class="dev__effacer">Effacer la progression</button></p>' +
@@ -270,7 +271,12 @@ if (window.navigator.standalone) {
 
 // Le coffret 3D (js/coffret3d.js) est un module : il se charge APRÈS
 // ce fichier, et appelle lancerDecembre() quand la scène est prête.
+// On attend d'abord les contenus en ligne (4 secondes au plus).
 function lancerDecembre() {
+    CHARGEMENT_CONTENUS.then(demarrerDecembre);
+}
+
+function demarrerDecembre() {
     DECOR.demarrer();
     COFFRET.construire({
         refus: refuser,

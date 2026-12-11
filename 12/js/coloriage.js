@@ -223,6 +223,9 @@ const COLORIAGE = (function () {
             image.onload = resoudre;
             image.onerror = rejeter;
         });
+        // image venue de GitHub : on l'annonce « anonyme », sinon le navigateur
+        // nous interdit de lire ses pixels (et le coloriage ne peut pas se calculer)
+        image.crossOrigin = "anonymous";
         image.src = contenu.image;
 
         // On calcule APRÈS l'envol de la carte : le calcul prend un dixième
