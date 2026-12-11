@@ -171,10 +171,11 @@ const CONTENUS = [
 
     {
         jour: 11,
-        type: "mot",
-        titre: "Ce que je préfère",
-        texte: "Ta façon de rire avant la fin de tes propres blagues. Ne change jamais ça.",
-        pourEvan: "À réécrire avec tes mots.",
+        type: "surprise",
+        icone: "soleil",
+        titre: "De quoi t'aider avec ta journée",
+        texte: "5 € pour un petit snack ou un café ❤️",
+        pourEvan: "Virement de 5 € le 11.",
     },
 
     {
