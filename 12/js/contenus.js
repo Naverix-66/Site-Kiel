@@ -189,11 +189,12 @@ const CONTENUS = [
 
     {
         jour: 13,
-        type: "bon",
-        icone: "couronne",
-        titre: "Une soirée où tu décides tout",
-        texte: "Le repas, le film, l'heure du coucher. Je dis oui à tout.",
-        validite: RETROUVAILLES,
+        type: "lien",
+        icone: "film",
+        titre: "Une petite vidéo pour toi",
+        texte: "Mets le son, installe-toi bien… et regarde jusqu'au bout ❤️",
+        bouton: { texte: "Regarder", lien: "" },
+        pourEvan: "Coller le lien de la vidéo dans bouton.lien.",
     },
 
     {
