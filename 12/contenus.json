@@ -110,11 +110,11 @@
     "jour": 13,
     "type": "lien",
     "icone": "film",
-    "titre": "Une petite vidéo pour toi",
+    "titre": "Une petite vidéo pour Nous",
     "texte": "Mets le son, installe-toi bien… et regarde jusqu'au bout ❤️",
     "bouton": {
       "texte": "Regarder",
-      "lien": ""
+      "lien": "https://youtube.com/shorts/ySkpo_Ws3ow?feature=share"
     },
     "pourEvan": "Coller le lien de la vidéo dans bouton.lien."
   },
