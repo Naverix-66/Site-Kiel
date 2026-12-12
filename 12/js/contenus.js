@@ -191,10 +191,10 @@ const CONTENUS = [
         jour: 13,
         type: "lien",
         icone: "film",
-        titre: "Une petite vidéo pour toi",
+        titre: "Une petite vidéo pour Nous",
         texte: "Mets le son, installe-toi bien… et regarde jusqu'au bout ❤️",
-        bouton: { texte: "Regarder", lien: "" },
-        pourEvan: "Coller le lien de la vidéo dans bouton.lien.",
+        bouton: { texte: "Regarder", lien: "https://youtube.com/shorts/ySkpo_Ws3ow?feature=share" },
+        pourEvan: "Rien à faire : la vidéo est en ligne.",
     },
 
     {
