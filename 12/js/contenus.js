@@ -181,10 +181,10 @@ const CONTENUS = [
     {
         jour: 12,
         type: "surprise",
-        icone: "enveloppe",
-        titre: "Regarde ta boîte aux lettres",
-        texte: "Une vraie lettre, avec un vrai timbre. Il paraît que ça existe encore.",
-        pourEvan: "Poster une carte vers le 7–8 pour qu'elle arrive le 12.",
+        icone: "cadeau",
+        titre: "Encore des bonbons !",
+        texte: "Va piocher un petit paquet dans le colis Haribo. Régale-toi ❤️",
+        pourEvan: "Rien à faire : les bonbons sont déjà chez elle.",
     },
 
     {
