@@ -41,6 +41,20 @@
                    partie du chapitre 2, pas celle du chapitre 1)
        ?crepe      directement le feu, la poêle et la pâte
        ?envol      la crêpe faite, droit à la mouette
+
+       — chapitre 3, le Noël des doudous (chacun efface la partie
+         du chapitre 3, et elle seule) —
+       ?c3         depuis le tout début
+       ?neige      la cour sous la neige
+       ?butte      la montée vers le sapin
+       ?luge       la descente sur le sapin
+       ?voisin     la remontée, et Bernard
+       ?samsam     la deuxième moitié, avec Samsam
+       ?sapin      toutes les décorations en poche : décorer
+       ?etoile     le sapin décoré : juste avant la pyramide
+       ?pyramide   la pyramide toute seule, tout de suite
+       ?lettres    le sapin allumé, Bernard arrivé : les lettres
+       ?matin      la fin : Klara ouvre les enveloppes
    ============================================================ */
 
 
@@ -48,6 +62,9 @@ const RACCOURCIS_DU_CHAPITRE_1 =
     /[?&](neuf|acte2|acte3|acte4|phare|ausol|nid|corde|epilogue|fin)\b/;
 
 const RACCOURCIS_DU_CHAPITRE_2 = /[?&](c2|crepe|envol)\b/;
+
+
+const RACCOURCIS_DU_CHAPITRE_3 = /[?&](c3|neige|butte|luge|voisin|samsam|sapin|etoile|pyramide|lettres|matin)\b/;
 
 
 function adresseDemande(motif) {
@@ -91,6 +108,21 @@ function sceneDeDepart() {
         try { localStorage.removeItem(cleDeSauvegarde()); } catch (e) { /* tant pis */ }
         charger();
         go("appartement", "studio");
+        return;
+    }
+
+    // ---- Le chapitre 3, en direct ----
+    if (adresseDemande(RACCOURCIS_DU_CHAPITRE_3)) {
+        choisirChapitre(3);
+        try { localStorage.removeItem(cleDeSauvegarde()); } catch (e) { /* tant pis */ }
+        charger();
+        const etape = location.search.match(RACCOURCIS_DU_CHAPITRE_3)[1];
+        preparerLeRaccourciC3(etape === "pyramide" ? "etoile" : etape);
+        if (etape === "luge") { go("luge_seule"); return; }
+        if (etape === "pyramide") { go("pyramide_seule"); return; }
+        const ou = sceneDuChapitre3();
+        if (ou === "appartement") go("appartement", "studio");
+        else go(ou);
         return;
     }
 

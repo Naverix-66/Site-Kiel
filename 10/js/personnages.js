@@ -152,4 +152,28 @@ const PERSONNAGES = {
         couleurPlaceholder: [196, 156, 222],
     },
 
+    barty: {
+        nom: "Barty",
+        role: "le tout petit",
+        description: "Le portrait craché de Cakey, mais sans chapeau, sans gâteau, "
+            + "et pas plus grand que Bluey. Toujours collé à elle.",
+        traits: ["très jeune", "très mignon", "admire Cakey", "découvre tout"],
+        voix: "Petites phrases simples, émerveillées. C'est son premier Noël : il pose "
+            + "les vraies questions. Ne crie pas, contrairement à Bluey.",
+        taille: 0.7,
+        couleurPlaceholder: [240, 176, 100],
+    },
+
+    bernard: {
+        nom: "Bernard",
+        role: "le petit nouveau",
+        description: "Petit chien en peluche. (Ne jamais préciser d'où il vient : Evan.) "
+            + "C'est lui, la silhouette à la fenêtre à la fin du chapitre 2.",
+        traits: ["un peu timide", "drôle sans le faire exprès", "très tranquille", "tout le monde l'aime bien"],
+        voix: "Petite voix posée. Parle simplement, tutoie, ne s'énerve jamais. "
+            + "Il dit des choses drôles sur un ton tout à fait normal.",
+        taille: 0.8,
+        couleurPlaceholder: [176, 128, 84],
+    },
+
 };

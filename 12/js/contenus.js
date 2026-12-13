@@ -198,12 +198,13 @@ const CONTENUS = [
 
     {
         jour: 14,
+        // L'idée d'avant, à remettre un jour si tu veux : « Notre chanson »
+        // (icone "musique", bouton vers le lien de la chanson).
         type: "lien",
-        icone: "musique",
-        titre: "Notre chanson",
-        texte: "Mets tes écouteurs et ferme les yeux trois minutes. Je suis là.",
-        bouton: { texte: "Écouter", lien: "" },
-        pourEvan: "Coller le lien de votre chanson dans bouton.lien.",
+        icone: "cadeau",
+        titre: "Les doudous préparent Noël",
+        texte: "Il neige sur Kiel, et il n'y a pas de sapin. Cette nuit, pendant que tu dors, Bob et toute la bande te préparent une surprise. Mets le son, et ouvre le chapitre 3.",
+        bouton: { texte: "Ouvrir le chapitre 3", lien: "../10/octobre.html" },
     },
 
     {

@@ -194,6 +194,9 @@ function objectifCourant() {
     if (typeof chapitreDeuxEnCours === "function" && chapitreDeuxEnCours()) {
         return objectifChapitre2();                   // chapitre2.js
     }
+    if (typeof chapitreTroisEnCours === "function" && chapitreTroisEnCours()) {
+        return objectifChapitre3();                   // chapitre3.js
+    }
 
     if (!saitQue("ouverture")) return "";
     // Les actes suivants passent AVANT : le plus récent d'abord, sinon
@@ -244,6 +247,10 @@ function rafraichirBulles() {
     if (typeof effacerToutesLesBulles !== "function") return;
     effacerToutesLesBulles();
 
+    if (typeof chapitreTroisEnCours === "function" && chapitreTroisEnCours()) {
+        bullesChapitre3();                             // chapitre3.js
+        return;
+    }
     if (typeof epilogueEnCours === "function" && epilogueEnCours()) {
         bullesEpilogue();                              // epilogue.js
         return;

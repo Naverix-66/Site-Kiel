@@ -50,6 +50,8 @@ const PORTRAITS = {
     rosy:   "Lapine blanche avec une rose. Voix féminine douce, tendre, posée, un peu rêveuse.",
     samsam: "Très gros ourson gris en pyjama, garçon. Voix grave, lente, gentille et rassurante, un peu timide.",
     doudou: "Très vieil ourson abîmé, le sage. Voix masculine âgée, grave et un peu éraillée, calme, parle lentement.",
+    barty: "Minuscule ourson, le sosie de Cakey en tout petit, garçon. Voix de tout petit enfant (3-4 ans), douce, émerveillée, un peu lente. Jamais criard (c'est Bluey qui crie).",
+    bernard: "Petit chien en peluche, garçon. Un peu timide, très tranquille, drôle sans le faire exprès. Petite voix posée et détendue, jamais pressée, pince-sans-rire.",
 };
 
 // Piper, peluche par peluche. À régler À L'OREILLE :

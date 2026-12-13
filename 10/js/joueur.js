@@ -111,7 +111,8 @@ function deplacerBob(bob) {
 
     // .move() applique déjà le temps écoulé entre deux images.
     // Ne JAMAIS multiplier par dt() en plus.
-    bob.move(direction.scale(VITESSE_BOB));
+    // « allure » : Samsam, au chapitre 3, marche plus lentement que Bob.
+    bob.move(direction.scale(VITESSE_BOB * (bob.allure || 1)));
 
     // Quelle animation jouer ? L'axe le plus incliné l'emporte.
     // En diagonale, on préfère donc l'animation de profil, qui

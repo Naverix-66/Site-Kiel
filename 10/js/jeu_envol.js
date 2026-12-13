@@ -453,11 +453,9 @@ function dessinerLeTemoin(P, etat, bec) {
     pavePx(P, x - 4, y - 9, 8, 1, sombre, o);
     pavePx(P, x - 4 + regard, y - 15, 8, 6, sombre, o); // la tête
     pavePx(P, x - 3 + regard, y - 16, 6, 1, sombre, o);
-    // les oreilles, pointues
-    pavePx(P, x - 4 + regard, y - 18, 2, 2, sombre, o);
-    pavePx(P, x - 4 + regard, y - 19, 1, 1, sombre, o);
-    pavePx(P, x + 2 + regard, y - 18, 2, 2, sombre, o);
-    pavePx(P, x + 3 + regard, y - 19, 1, 1, sombre, o);
+    // les oreilles, qui tombent (c'est Bernard, voir le chapitre 3)
+    pavePx(P, x - 6 + regard, y - 15, 2, 5, sombre, o);
+    pavePx(P, x + 4 + regard, y - 15, 2, 5, sombre, o);
     // deux yeux qui brillent
     pavePx(P, x - 2 + regard * 2, y - 13, 1, 1, [255, 240, 200], o);
     pavePx(P, x + 1 + regard * 2, y - 13, 1, 1, [255, 240, 200], o);

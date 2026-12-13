@@ -21,7 +21,9 @@
 # ============================================================
 
 param(
-    [string]$Racine = (Split-Path $PSScriptRoot -Parent)
+    [string]$Racine = (Split-Path $PSScriptRoot -Parent),
+    # -Seulement barty,bernard : ne refait que ces personnages-là.
+    [string[]]$Seulement = @()
 )
 
 $ErrorActionPreference = "Stop"
@@ -57,7 +59,11 @@ $CASTING = @(
     @{ cle = "samsam"; fichier = "samsam"; taille = 1.6; apercu = "samsam_planche_2d-removebg-preview.png" },
     # Samsam après avoir donné son pyjama (acte II) : une TENUE, pas un
     # personnage — voir TENUES dans js\moteur.js.
-    @{ cle = "samsam_sans_pyjama"; fichier = "samsamNoPyjama"; taille = 1.6; apercu = "samsamNoPyjama_planche_2d.png" }
+    @{ cle = "samsam_sans_pyjama"; fichier = "samsamNoPyjama"; taille = 1.6; apercu = "samsamNoPyjama_planche_2d.png" },
+    # Barty : tiré de la planche de Cakey par faire_barty.ps1.
+    @{ cle = "barty";  fichier = "barty";  taille = 0.7; apercu = "barty_planche_2d-apercu.png"; source = "barty_planche_2d.png" },
+    # Bernard : sa planche, detouree par detourer_bernard.ps1.
+    @{ cle = "bernard"; fichier = "bernard"; taille = 0.8; apercu = "bernard_planche_2d-apercu.png" }
 )
 
 # Les planches où l'IA a mis une image de PROFIL au bout d'une
@@ -67,6 +73,10 @@ $CASTING = @(
 #   ligne 1 = marche vers le bas, ligne 2 = marche vers le haut
 $REPARATIONS = @{
     "cakey" = @(
+        @{ ligne = 1; source = 1; cible = 3 },
+        @{ ligne = 2; source = 1; cible = 3 }
+    )
+    "barty" = @(
         @{ ligne = 1; source = 1; cible = 3 },
         @{ ligne = 2; source = 1; cible = 3 }
     )
@@ -254,10 +264,12 @@ $sujets = @(@{ cle = "bob"; jpg = $bobBlanc; apercu = $bobAnim; taille = 1.0 })
 foreach ($p in $CASTING) {
     $sujets += @{
         cle = $p.cle; taille = $p.taille
-        jpg = Join-Path $dossierPeluches "$($p.fichier)_planche_2d.jpg"
+        jpg = Join-Path $dossierPeluches $(if ($p.source) { $p.source } else { "$($p.fichier)_planche_2d.jpg" })
         apercu = Join-Path $dossierPeluches $p.apercu
     }
 }
+
+if ($Seulement.Count) { $sujets = @($sujets | Where-Object { $Seulement -contains $_.cle }) }
 
 
 # ---- 1. LES PLANCHES DE JEU ---------------------------------
@@ -284,6 +296,8 @@ foreach ($s in $sujets) {
     $taille = [OutilsPeluches]::Portrait($grande, $PART_PORTRAIT, (Join-Path $dossierPortraits "$($s.cle).png"))
     "   $($s.cle) : $taille"
 }
+
+if ($Seulement.Count) { "Terminé."; return }
 
 
 # ---- 3. LES ICÔNES -------------------------------------------

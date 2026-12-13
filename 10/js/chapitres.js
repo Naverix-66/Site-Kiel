@@ -50,13 +50,26 @@ const CHAPITRES = [
 
     {
         id: 2,
-        titre: "Du coté de Rosy",
+        titre: "Du côté de Rosy",
         sousTitre: "La même nuit, de l'autre côté.",
         resume: "Minuit passé. Rosy a quelque chose à finir avant "
-            + "le 8, et personne ne doit la voir, mais tout ne vas pas se passer comme prévu.",
+            + "le 8, et personne ne doit la voir, mais tout ne va pas se passer comme prévu.",
         joueur: "rosy",
         sens: 1,
         cle: "bob-chapitre2-sauvegarde",
+        duree: "15 min",
+    },
+
+    {
+        id: 3,
+        titre: "Le Noël des doudous",
+        sousTitre: "Il neige sur Kiel, et il n'y a pas de sapin.",
+        resume: "Klara dort. Cette nuit, toute la bande "
+            + "lui prépare Noël. Sans faire de bruit, si possible.",
+        // On commence avec Bob, on finit avec Samsam (plancheDuJoueur).
+        joueur: "bob",
+        sens: 1,
+        cle: "bob-chapitre3-sauvegarde",
         duree: "15 min",
     },
 
@@ -90,6 +103,8 @@ function cleDeSauvegarde() {
 
 /* La planche du personnage qu'on incarne. */
 function plancheDuJoueur() {
+    // Au chapitre 3, on passe la main à Samsam en cours de route.
+    if (CHAPITRE.courant === 3 && saitQue("c3_samsam")) return "samsam";
     return chapitreActuel().joueur;
 }
 
@@ -133,6 +148,11 @@ function etatDuChapitre(id) {
         if (acte >= 6) return "fini";
         // « ouverture » est noté dès la première réplique de la nuit.
         return drapeaux.ouverture ? "encours" : "neuf";
+    }
+
+    if (id === 3) {
+        if (drapeaux.c3_fini) return "fini";
+        return drapeaux.c3_commence ? "encours" : "neuf";
     }
 
     if (drapeaux.c2_fini) return "fini";

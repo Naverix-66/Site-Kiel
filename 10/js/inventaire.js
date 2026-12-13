@@ -214,6 +214,11 @@ function redessinerInventaire() {
             planche = "icones_cuisine";
             icone = ICONES_CUISINE[id];
         }
+        // ... et celle de Noël (chapitre 3, noel_decor.js).
+        if (typeof icone !== "number" && typeof ICONES_NOEL !== "undefined") {
+            planche = "icones_noel";
+            icone = ICONES_NOEL[id];
+        }
 
         if (typeof icone === "number") {
             const coteIcone = hauteurLigne - 6;

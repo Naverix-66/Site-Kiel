@@ -1,0 +1,154 @@
+/* ============================================================
+   L'ÉCRAN D'ACCUEIL — le choix du chapitre (js/accueil.js)
+   ============================================================
+   Une vraie page par-dessus le canvas : de vraies polices (celles
+   du site), et de la place pour lire. Derrière, kaplay dessine la
+   nuit et la neige.
+   ============================================================ */
+#accueil {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    overflow-y: auto;
+    touch-action: pan-y;                /* le jeu bloque le défilement, pas ici */
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    padding: max(22px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+    color: #FBF3EE;
+    font-family: 'Jost', system-ui, sans-serif;
+}
+
+#accueil * { box-sizing: border-box; }
+
+.accueil-barre {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.accueil-barre button {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid rgba(251, 243, 238, 0.28);
+    border-radius: 22px;
+    background: rgba(35, 28, 44, 0.6);
+    color: #FBF3EE;
+    font: 400 15px 'Jost', system-ui, sans-serif;
+    cursor: pointer;
+}
+.accueil-barre button:hover { border-color: rgba(251, 243, 238, 0.7); }
+
+.accueil-titre { margin: auto 0 26px; padding-top: 8px; text-align: center; }
+.accueil-titre h1 {
+    margin: 0;
+    font: 600 clamp(46px, 7vw, 76px)/1 'Cormorant Garamond', Georgia, serif;
+    color: #F3D9A6;
+}
+.accueil-titre p {
+    margin: 6px 0 0;
+    font: italic 500 clamp(19px, 2.3vw, 25px)/1.2 'Cormorant Garamond', Georgia, serif;
+    color: rgba(251, 243, 238, 0.85);
+}
+
+.accueil-cartes {
+    width: 100%;
+    max-width: 1120px;
+    margin-bottom: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+}
+
+/* ---- une carte : une image, et du papier crème ---- */
+.carte {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #FBF3EE;
+    color: #4B3B36;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(8, 5, 20, 0.45);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    animation: carte-arrive 0.5s ease backwards;
+}
+.carte:nth-child(2) { animation-delay: 0.08s; }
+.carte:nth-child(3) { animation-delay: 0.16s; }
+.carte:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(8, 5, 20, 0.6); }
+.carte:active { transform: translateY(1px) scale(0.99); }
+.carte:focus-visible, .accueil-barre button:focus-visible { outline: 3px solid #F3D9A6; outline-offset: 3px; }
+
+.carte canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 3;
+    object-fit: cover;
+    background: #231C2C;
+}
+
+.carte-texte { flex: 1; display: flex; flex-direction: column; padding: 18px 20px 20px; }
+.carte-numero { font-size: 14px; color: #93574F; }
+.carte h2 {
+    margin: 2px 0 8px;
+    font: 600 28px/1.1 'Cormorant Garamond', Georgia, serif;
+}
+.carte p { margin: 0 0 18px; font-size: 16px; line-height: 1.45; }
+
+.carte-bas { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.carte-verbe {
+    padding: 9px 22px;
+    border-radius: 20px;
+    background: #93574F;
+    color: #FFF9F5;
+    font-size: 16px;
+    font-weight: 500;
+}
+.carte:hover .carte-verbe { background: #7C463F; }
+.carte-duree { font-size: 14px; color: #7A655E; }
+
+.carte-etat {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 12px;
+    border-radius: 14px;
+    background: #FBF3EE;
+    color: #4B3B36;
+    font-size: 14px;
+    font-weight: 500;
+}
+.carte-etat.nouveau { background: #F3D9A6; }
+
+@keyframes carte-arrive { from { opacity: 0; transform: translateY(18px); } }
+@media (prefers-reduced-motion: reduce) { .carte { animation: none; transition: none; } }
+
+/* ---- téléphone, et tablette droite : l'image à gauche, le texte à droite ---- */
+@media (max-width: 820px) {
+    .accueil-titre { margin-bottom: 18px; }
+    .accueil-cartes { grid-template-columns: 1fr; gap: 14px; max-width: 560px; }
+    .carte { flex-direction: row; min-height: 158px; }
+    .carte canvas { width: 37%; height: auto; aspect-ratio: auto; align-self: stretch; flex: none; min-height: 0; }
+    .carte-texte { padding: 12px 14px 14px; min-width: 0; }
+    .carte h2 { font-size: 23px; margin-bottom: 4px; }
+    .carte p { font-size: 15px; line-height: 1.35; margin-bottom: 12px; }
+    .carte-verbe { padding: 7px 16px; font-size: 15px; }
+    .carte-etat { top: 8px; left: 8px; padding: 3px 9px; font-size: 13px; }
+}
+
+/* ---- écran bas (téléphone couché) ---- */
+@media (min-width: 821px) and (max-height: 720px) {
+    .accueil-titre { margin-bottom: 14px; margin-top: -30px; }
+    .accueil-titre h1 { font-size: 44px; }
+    .carte canvas { aspect-ratio: 2 / 1; }
+    .carte-texte { padding: 12px 16px 14px; }
+    .carte p { margin-bottom: 12px; font-size: 15px; }
+}

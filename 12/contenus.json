@@ -101,30 +101,34 @@
   {
     "jour": 12,
     "type": "surprise",
-    "icone": "enveloppe",
-    "titre": "Regarde ta boîte aux lettres",
-    "texte": "Une vraie lettre, avec un vrai timbre. Il paraît que ça existe encore.",
-    "pourEvan": "Poster une carte vers le 7–8 pour qu'elle arrive le 12."
+    "icone": "cadeau",
+    "titre": "Encore des bonbons !",
+    "texte": "Va piocher un petit paquet dans le colis Haribo. Régale-toi ❤️",
+    "pourEvan": "Rien à faire : les bonbons sont déjà chez elle."
   },
   {
     "jour": 13,
-    "type": "bon",
-    "icone": "couronne",
-    "titre": "Une soirée où tu décides tout",
-    "texte": "Le repas, le film, l'heure du coucher. Je dis oui à tout.",
-    "validite": "À utiliser à nos retrouvailles"
+    "type": "lien",
+    "icone": "film",
+    "titre": "Une petite vidéo pour Nous",
+    "texte": "Mets le son, installe-toi bien… et regarde jusqu'au bout ❤️",
+    "bouton": {
+      "texte": "Regarder",
+      "lien": "https://youtube.com/shorts/ySkpo_Ws3ow?feature=share"
+    },
+    "pourEvan": "Coller le lien de la vidéo dans bouton.lien."
   },
   {
     "jour": 14,
     "type": "lien",
-    "icone": "musique",
-    "titre": "Notre chanson",
-    "texte": "Mets tes écouteurs et ferme les yeux trois minutes. Je suis là.",
+    "icone": "cadeau",
+    "titre": "Les doudous préparent Noël",
+    "texte": "Il neige sur Kiel, et il n'y a pas de sapin. Cette nuit, pendant que tu dors, Bob et toute la bande te préparent une surprise. Mets le son, et ouvre le chapitre 3.",
     "bouton": {
-      "texte": "Écouter",
-      "lien": ""
+      "texte": "Ouvrir le chapitre 3",
+      "lien": "../10/octobre.html"
     },
-    "pourEvan": "Coller le lien de votre chanson dans bouton.lien."
+    "pourEvan": "Rien à faire : le lien ouvre le choix du chapitre, avec le nouveau chapitre 3."
   },
   {
     "jour": 15,

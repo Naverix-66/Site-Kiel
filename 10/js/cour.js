@@ -115,17 +115,110 @@ function peindreLaCour(options) {
     const t = nouvelleToile(COUR.L, COUR.H);
     const ctx = t.ctx;
     const alea = hasardFixe(20261009);
+    const neige = !!(options && options.neige);      // le chapitre 3
 
     peindreLeCiel(ctx, alea);
     peindreLeFond(ctx, alea);
+    if (neige) enneigerLeFond(ctx, alea);
     peindreLaPelouse(ctx, alea);
+    if (neige) enneigerLaPelouse(ctx, alea);
     peindreLaFacadeDeLoin(ctx, options && options.sansCorde);
     peindreLeChemin(ctx, alea);
-    peindreLArbre(ctx, alea);
-    peindreLesChoses(ctx, alea);
+    if (neige) enneigerLeChemin(ctx, alea);
+    peindreLArbre(ctx, alea, neige);
+    peindreLesChoses(ctx, alea, neige);
+    if (neige) enneigerLesChoses(ctx, alea);
     peindreLePremierPlan(ctx, alea);
+    if (neige) enneigerLePremierPlan(ctx, alea);
 
     return t.toile;
+}
+
+
+/* ------------------------------------------------------------
+   LA MÊME COUR, SOUS LA NEIGE (chapitre 3)
+   ------------------------------------------------------------
+   Chaque couche de neige se pose juste après ce qu'elle recouvre.
+   La neige n'est pas blanche : c'est la nuit, elle est bleue, et
+   elle ne blanchit que là où une lumière la touche.
+   ------------------------------------------------------------ */
+const NEIGE_COUR = { clair: [214, 224, 246], moyen: [168, 182, 216], ombre: [116, 130, 172], loin: [104, 118, 158] };
+
+function enneigerLeFond(ctx, alea) {
+    // le toit d'en face, et les couronnes des arbres
+    pave(ctx, 212, COUR.horizon - 106, 334, 9, NEIGE_COUR.loin);
+    for (let x = 212; x < 546; x += 4) pave(ctx, x, COUR.horizon - 97, 4, 1 + alea() * 3, NEIGE_COUR.loin);
+    for (let i = 0; i < 520; i++) {
+        pave(ctx, alea() * COUR.L, COUR.horizon - 20 - alea() * 90, 3 + alea() * 5, 2, [120, 134, 174, 0.35]);
+    }
+}
+
+function enneigerLaPelouse(ctx, alea) {
+    for (let y = COUR.horizon; y < COUR.sol + 34; y++) {
+        const k = (y - COUR.horizon) / (COUR.sol - COUR.horizon);
+        pave(ctx, 0, y, COUR.L, 1, melangeCouleur(NEIGE_COUR.loin, NEIGE_COUR.moyen, Math.min(1, k)));
+    }
+    // des creux et des bosses, de plus en plus larges
+    for (let i = 0; i < 420; i++) {
+        const y = COUR.horizon + alea() * (COUR.sol + 30 - COUR.horizon);
+        const k = (y - COUR.horizon) / (COUR.sol - COUR.horizon);
+        const c = alea() > 0.5 ? NEIGE_COUR.clair : NEIGE_COUR.ombre;
+        pave(ctx, alea() * COUR.L, y, 8 + k * 40 * alea(), 1 + k, [c[0], c[1], c[2], 0.3]);
+    }
+    // trois herbes qui dépassent encore
+    for (let i = 0; i < 46; i++) {
+        const x = alea() * COUR.L, y = COUR.horizon + 30 + alea() * 90;
+        trait(ctx, x, y, x + (alea() - 0.5) * 3, y - 3 - alea() * 4, [72, 80, 84]);
+    }
+}
+
+function enneigerLeChemin(ctx, alea) {
+    const y0 = COUR.sol + 30;
+    for (let y = y0; y < COUR.bas; y++) {
+        const k = (y - y0) / (COUR.bas - y0);
+        pave(ctx, 0, y, COUR.L, 1, melangeCouleur(NEIGE_COUR.moyen, NEIGE_COUR.ombre, k).concat([0.9]));
+    }
+    for (let i = 0; i < 160; i++) {
+        pave(ctx, alea() * COUR.L, y0 + alea() * 50, 10 + alea() * 30, 2, [214, 224, 246, 0.22]);
+    }
+}
+
+function enneigerLesChoses(ctx, alea) {
+    const couche = function (x, y, l, h) {
+        pave(ctx, x, y - h, l, h, NEIGE_COUR.clair);
+        pave(ctx, x + 1, y - h - 1, l - 2, 1, [236, 242, 254]);
+        for (let i = 0; i < l; i += 4) pave(ctx, x + i, y, 3, alea() * 3, NEIGE_COUR.clair);
+        pave(ctx, x, y - 1, l, 1, NEIGE_COUR.moyen);
+    };
+    for (let i = 0; i < COUR.velos.n; i++) couche(COUR.velos.x + i * 30 - 1, COUR.sol - 28, 25, 4);
+    for (let i = 0; i < 2; i++) couche(COUR.poubelles.x + i * 34 - 1, COUR.sol - 34, 28, 6);
+    couche(COUR.bac.x - 2, COUR.sol - COUR.bac.h, COUR.bac.l + 4, 8);
+    couche(22, COUR.sol - 14, 38, 4);
+
+    // les branches et le nid
+    const n = COUR.nid;
+    for (let x = n.x - n.l / 2 + 6; x < n.x + n.l / 2 - 6; x += 3) {
+        pave(ctx, x, n.y + 2 + Math.abs(x - n.x) * 0.16 + alea() * 2, 4, 4, NEIGE_COUR.clair);
+    }
+    // l'appui de chaque fenêtre de la façade
+    [[66, 116], [141, 116], [66, 246], [141, 246], [66, 376], [141, 376]].forEach(function (a) {
+        couche(a[0] - 30 + (a[0] > 100 ? 18 : 0), a[1], a[0] > 100 ? 24 : 60, 3);
+    });
+
+    // la congère au pied du mur et de l'arbre
+    for (let x = 0; x < COUR.L; x += 2) {
+        const h = 5 + Math.sin(x * 0.05) * 2 + Math.sin(x * 0.13) * 2 + alea() * 2;
+        pave(ctx, x, COUR.sol - h, 2, h + 4, NEIGE_COUR.clair);
+        pixel(ctx, x, COUR.sol - h, [240, 245, 255]);
+    }
+    for (let y = 0; y < 7; y++) pave(ctx, 0, COUR.sol + 3 + y, COUR.L, 1, NEIGE_COUR.clair.concat([0.7 - y * 0.1]));
+}
+
+function enneigerLePremierPlan(ctx, alea) {
+    for (let x = -4; x < COUR.L; x += 3) {
+        const y = COUR.bas - 26 - Math.sin(x * 0.11) * 6 - alea() * 10;
+        pave(ctx, x, y, 5, 3 + alea() * 3, [132, 146, 186, 0.8]);
+    }
 }
 
 
@@ -311,7 +404,7 @@ function peindreLeChemin(ctx, alea) {
 /* ------------------------------------------------------------
    LE GRAND ARBRE, ET LE NID
    ------------------------------------------------------------ */
-function peindreLArbre(ctx, alea) {
+function peindreLArbre(ctx, alea, neige) {
 
     const a = COUR.arbre;
     const gauche = a.x - a.largeur / 2;
@@ -345,7 +438,8 @@ function peindreLArbre(ctx, alea) {
 
     // La couronne : des masses sombres, et quelques feuilles rousses
     // — c'est le 8 octobre, ça commence à peine à tourner.
-    for (let i = 0; i < 340; i++) {
+    // (En décembre, il n'y en a plus une seule.)
+    for (let i = 0; i < (neige ? 0 : 340); i++) {
         const t = alea() * Math.PI * 2;
         const r = alea();
         const x = a.x + Math.cos(t) * r * 230;
@@ -357,7 +451,7 @@ function peindreLArbre(ctx, alea) {
         disque(ctx, x, y, 3 + alea() * 7, c);
     }
     // quelques feuilles isolées qui tombent
-    for (let i = 0; i < 26; i++) {
+    for (let i = 0; i < (neige ? 0 : 26); i++) {
         pave(ctx, alea() * COUR.L, 120 + alea() * (COUR.sol - 160), 3, 2,
             alea() > 0.5 ? COUL_COUR.feuilleRousse : COUL_COUR.feuilleOr);
     }
@@ -434,7 +528,7 @@ function peindreLeNid(ctx, alea) {
 /* ------------------------------------------------------------
    CE QU'IL Y A DANS LA COUR
    ------------------------------------------------------------ */
-function peindreLesChoses(ctx, alea) {
+function peindreLesChoses(ctx, alea, neige) {
 
     // Les arceaux à vélos bleus, contre le mur (photos 1 et 2).
     for (let i = 0; i < COUR.velos.n; i++) {
@@ -481,7 +575,7 @@ function peindreLesChoses(ctx, alea) {
     pave(ctx, 24, COUR.sol - 15, 34, 2, COUL_COUR.beton);
 
     // L'herbe haute du bord, là où Bob a atterri à la fin de l'acte III.
-    for (let x = 0; x < COUR.L; x += 2) {
+    for (let x = 0; x < (neige ? 0 : COUR.L); x += 2) {
         const h = 6 + alea() * 14;
         const c = COUL_COUR.herbe[Math.floor(alea() * COUL_COUR.herbe.length)];
         trait(ctx, x, COUR.sol + 2, x + (alea() - 0.5) * 5, COUR.sol - h, c);

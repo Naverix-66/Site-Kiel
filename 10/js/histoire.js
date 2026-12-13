@@ -578,6 +578,12 @@ function installerStudio() {
         return;
     }
 
+    // LE CHAPITRE 3 : le même appartement, deux mois plus tard.
+    if (typeof CHAPITRE !== "undefined" && CHAPITRE.courant === 3) {
+        installerChapitre3();
+        return;
+    }
+
     // L'ÉPILOGUE rejoue cette même scène avec un autre casting et
     // d'autres dialogues (epilogue.js). Le décor, Bob, la nuit, la
     // caméra, les zones : tout le reste est identique, et c'est

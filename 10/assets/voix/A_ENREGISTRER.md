@@ -3,9 +3,54 @@
 Généré par `node outils/voix.js` — ne pas modifier à la main.
 
 Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3` conseillé ; `.ogg`, `.wav`, `.m4a` acceptés), puis on relance le script.
-944 / 944 faites. ✅ = fichier déjà présent.
+1194 / 1194 faites. ✅ = fichier déjà présent.
 
-## bluey (124 répliques)
+## barty (13 répliques)
+
+**Voix :** Minuscule ourson, le sosie de Cakey en tout petit, garçon. Voix de tout petit enfant (3-4 ans), douce, émerveillée, un peu lente. Jamais criard (c'est Bluey qui crie).
+
+- ✅ `647a8c1a` — C'est quoi, Noël ?
+- ✅ `56bb5088` — La rose, c'est moi qui l'ai choisie.
+- ✅ `d98c2f99` — Moi aussi, j'ai fait une liste. Comme Cakey.
+- ✅ `4ef74dd8` — Cakey.
+- ✅ `4c42b2e3` — T'es très grand.
+- ✅ `32c21b99` — Tu le vois, Noël, de là-haut ?
+- ✅ `51e5293e` — Je sais pas bien écrire.
+- ✅ `ca71e8a5` — On peut faire Noël demain aussi ?
+- ✅ `ed4c2a62` — Moi, je tiens la patte de Cakey. C'est mon travail.
+- ✅ `005b9ec4` — Encore !
+- ✅ `cf1a4af8` — C'est ça, Noël ?
+- ✅ `b88940ec` — Moi, c'est mon premier Noël. Et toi ?
+- ✅ `e95bbac2` — C'était mon premier Noël. J'ai tout aimé. Le sapin, la neige, et toi. Si tu me cherches, je suis à côté de Cakey.
+
+## bernard (22 répliques)
+
+**Voix :** Petit chien en peluche, garçon. Un peu timide, très tranquille, drôle sans le faire exprès. Petite voix posée et détendue, jamais pressée, pince-sans-rire.
+
+- ✅ `0d14561c` — Je mets quoi ? « Salut, c'est Bernard » ?
+- ✅ `f7d877fe` — Ah. Je disais ça pour rire. Bon, je le garde.
+- ✅ `0204c2fb` — On est bien, chez vous. Ça sent le biscuit.
+- ✅ `f697327c` — Je me suis assis cinq minutes. C'était y a une heure, je crois.
+- ✅ `8aacfcc5` — Salut. J'ai vu la lumière.
+- ✅ `b3d8e357` — Si c'était pas pour moi, je fais demi-tour, hein. Y a pas de souci.
+- ✅ `2bfc539e` — Je crois. Vas-y, touche.
+- ✅ `5bfa74ba` — Moi aussi. On va faire comme si on savait.
+- ✅ `f59d4c8b` — J'ai aboyé. Mais j'ai une toute petite voix. Désolé.
+- ✅ `4a20b457` — Je compte, moi ? Ça fait deux minutes que je suis là.
+- ✅ `dbda5fde` — Il est beau, votre sapin. Et dessous, y a quoi ?
+- ✅ `bc5734bd` — Euh. Elle est où, ma place ?
+- ✅ `8c2886f2` — Je regardais pas.
+- ✅ `b0c68d53` — Bon. Si. Un peu.
+- ✅ `e1ac4cc2` — Je sais. T'es l'ours qui descend les murs. Je suis un peu fan.
+- ✅ `5ce17b04` — Moi, c'est Bernard.
+- ✅ `678b1c7e` — Oui. Quand elle a pris la lapine, j'ai aboyé. Enfin, j'ai fait « ouf ». Tout doucement.
+- ✅ `f4af47b3` — Ah, ouf. Celui-là, c'était du soulagement.
+- ✅ `cf692829` — Oh. C'est gentil. Je veux pas m'incruster.
+- ✅ `a91add74` — C'est que... le rebord est étroit. Et il fait noir. Et je suis un chien d'intérieur.
+- ✅ `46439145` — Ça marche. Je bouge pas. Je suis très fort pour ça.
+- ✅ `8b99aef3` — Salut, c'est Bernard. C'était mon premier Noël à moi aussi. Les autres m'ont dit que je pouvais rester, j'espère que ça te va. Merci pour la lumière.
+
+## bluey (151 répliques)
 
 **Voix :** Tout petit ourson bleu, garçon. Voix très aiguë d'enfant de 5 ans, surexcitée, parle vite, crie souvent. Débit rapide.
 
@@ -107,6 +152,33 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `6c156ad8` — IL L'A TOUCHÉE !! IL L'A TOUCHÉE !!
 - ✅ `a3a6aed7` — …ça c'est pas un pigeon…
 - ✅ `bfdb4db2` — J'AI VU UN OISEAU GÉANT !! IL AVAIT UN TRUC BLANC DANS LE BEC !!
+- ✅ `69919953` — BOB !! LE CIEL, IL TOMBE !!
+- ✅ `bab12fcb` — ELLE VA OÙ ?!
+- ✅ `d867c3ff` — ET APRÈS ?!
+- ✅ `7108779a` — Y A DES LUMIÈRES PARTOUT !!
+- ✅ `676aa8fd` — BOB ! REGARDE LÀ-BAS !!
+- ✅ `b16d49ee` — Y A UN ARBRE TOUT SEUL !!
+- ✅ `7b75aaa4` — ET Y A L'OISEAU GÉANT DESSUS !!
+- ✅ `ff9b05c7` — TU ME RAPPORTES DE LA NEIGE ?!
+- ✅ `512d327a` — J'AI COMPTÉ LES FLOCONS !! Y EN A QUATRE !!
+- ✅ `00f08ed3` — JE SAIS COMPTER QUE JUSQU'À QUATRE !!
+- ✅ `5a2ee0d8` — IL DORT, LE SAPIN ?!
+- ✅ `d3f2a28b` — FAUT LE RÉVEILLER !!
+- ✅ `202a6ed6` — J'AI DÉCOUPÉ DES ÉTOILES !! TOUT SEUL !!
+- ✅ `6a465e69` — C'EST UNE ÉTOILE TRÈS LOIN !!
+- ✅ `6cd9fec5` — COMMENT ON ÉCRIT « MAMAN » ?!
+- ✅ `25cbee25` — Y A DEUX FOIS LA MÊME CHOSE !!
+- ✅ `2bd5b160` — je regarde les lumières. chut.
+- ✅ `bbc99fa4` — IL EST DEBOUT !! LE SAPIN IL EST DEBOUT !!
+- ✅ `868a2b6c` — IL EST CASSÉ ?!
+- ✅ `e5aca8c6` — C'EST LE PLUS BEAU SAPIN DU MONDE !! ET J'EN AI VU UN !!
+- ✅ `28aa1989` — MOI JE VAIS TOUT EN HAUT !! TOUT EN HAUT !!
+- ✅ `2a0f6898` — J'AI TOUCHÉ L'ÉTOILE !! C'EST MOI L'ÉTOILE !!
+- ✅ `77f650f5` — ...oh.
+- ✅ `fe746f85` — UN CHIEN !! T'ES DOUX ?!
+- ✅ `a7f0f1dc` — IL EST DOUX !! ON LE GARDE !!
+- ✅ `2f195575` — ON A OUBLIÉ LES CADEAUX !!
+- ✅ `245b4a10` — TOUT LE MONDE TIRE !! SURTOUT SAMSAM !!
 - ✅ `02b7efca` — J'AI VU UN OISEAU GÉANT !!
 - ✅ `63fceec9` — ILS SONT LÀ !!! ILS SONT LÀ ILS SONT LÀ ILS SONT LÀ !!
 - ✅ `25f47d34` — JE M'EN FICHE DE MES OREILLES !!
@@ -120,7 +192,6 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `2b8a24e9` — C'ÉTAIT QUOI CE BRUIT ?!
 - ✅ `36c26bf4` — LE GÂTEAU FAIT PAS CE BRUIT-LÀ !!
 - ✅ `43f85884` — ...un train qui roule sur la MER ?!
-- ✅ `d867c3ff` — ET APRÈS ?!
 - ✅ `f01f618f` — BOB !! T'AS COMBIEN DE MARQUES DE BEC ?!
 - ✅ `268e8eb9` — MOI J'EN AI ZÉRO !!
 - ✅ `85460655` — ...c'est mieux ou c'est moins bien ?
@@ -131,10 +202,11 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `acddcd3f` — Bob.
 - ✅ `343d084d` — ...quand j'ai crié « elle arrive », tu m'as entendu ?
 - ✅ `38331ce1` — D'ACCORD !!
+- ✅ `67f33120` — Merci maman d'avoir toujours joué avec moi ! Même quand t'étais fatiguée ! J'AI ÉCRIT TOUT SEUL !!
 - ✅ `4d9d7185` — ON A FAIT LES MORTS !! TOUS ENSEMBLE !! C'EST LE MEILLEUR JEU DE LA NUIT !!
 - ✅ `9c3da0ea` — ENCORE !! ENFIN NON !! ENFIN SI !! ENFIN NON !!
 
-## bob (283 répliques)
+## bob (338 répliques)
 
 **Voix :** Grand ours brun, le héros, garçon. Voix masculine jeune et chaude, assurée, phrases courtes et franches, jamais ironique. Calme même dans le danger ; bafouille seulement quand il parle de Rosy.
 
@@ -347,6 +419,61 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `95849536` — Regarde le mur, Rosy. Pas en bas. Le mur.
 - ✅ `e686f14d` — Je sais, Samsam.
 - ✅ `2e21074b` — Je l'ai su tout du long.
+- ✅ `77f951e7` — C'est de la neige, Bluey.
+- ✅ `c86c7cc1` — Par terre.
+- ✅ `d4a7cab2` — Alors on s'en occupe.
+- ✅ `0e451db9` — Cette nuit.
+- ✅ `dc663b18` — C'est un sapin.
+- ✅ `d7ec239a` — On se connaît.
+- ✅ `11350565` — Il me faut une corde pour descendre. Et de quoi négocier.
+- ✅ `f332959c` — Il me faut quelque chose qu'elle aime.
+- ✅ `79a64f46` — Pas sans corde. J'ai déjà fait.
+- ✅ `69edc3ad` — J'y— oui. J'y pense déjà.
+- ✅ `776a38d8` — Si elle tient jusqu'en haut.
+- ✅ `2e1d52ed` — Bientôt. Je cherche un sapin.
+- ✅ `14e0b008` — Tu es toujours là.
+- ✅ `d88acbc2` — Samsam, il me faut une corde.
+- ✅ `836a464f` — Non.
+- ✅ `b9fd7b9b` — Il neige. Tu le gardes.
+- ✅ `97d430a1` — Ça aurait été étonnant.
+- ✅ `65f7fdca` — J'ai déjà vu un nid mieux rangé.
+- ✅ `24fc7b1a` — C'est long, c'est solide. Ça ira.
+- ✅ `e64eb92b` — Il me faut un biscuit. C'est pour la mouette.
+- ✅ `0d053f49` — Elle a rendu le pétale.
+- ✅ `9ff05301` — Il y en a plus que ça.
+- ✅ `3bb36d5e` — Cette fois, je sais où sont les briques.
+- ✅ `2358fd9d` — Elle sera contente.
+- ✅ `4b272319` — Oui. Je— oui. Beaucoup.
+- ✅ `aa3c1922` — Je suis en peluche.
+- ✅ `8985478e` — J'y pense déjà. Enfin— au ruban. À toi. Aux deux.
+- ✅ `88d212b1` — Et du gâteau ?
+- ✅ `3fdf0495` — Il y a quoi, dessus ?
+- ✅ `ee5a350d` — Pourquoi le plus beau ?
+- ✅ `9971673d` — Ça veut dire quoi ?
+- ✅ `d13d1d3c` — Et après ?
+- ✅ `72247a7b` — J'ai mis « Bonjour Klara ». Après, je sais pas.
+- ✅ `0db0ea7e` — Je surveille.
+- ✅ `ec2c2f53` — T'es un bon chef, Samsam.
+- ✅ `f6b87738` — Personne t'a demandé tout ça.
+- ✅ `eef1f0bb` — Ça va. Je m'assois juste deux—
+- ✅ `6cd8f79b` — Quelqu'un a besoin de moi ?
+- ✅ `42787e3d` — Il manque encore un bout.
+- ✅ `e7ba0c3d` — On était pas trop lourds ?
+- ✅ `5490dd3e` — Elle se réveille.
+- ✅ `d1c8cf61` — Dors. On s'occupe de tout.
+- ✅ `503a0db8` — C'est froid.
+- ✅ `00d50f10` — Ça veut dire « à donner ».
+- ✅ `39d9fa24` — J'ai besoin de l'arbre. C'est pour Klara.
+- ✅ `8713aa73` — J'ai un biscuit.
+- ✅ `348db958` — Merci. Joyeux Noël.
+- ✅ `7ea2cfc3` — Je l'attache, je m'assois dessus, et je freine avec les pieds.
+- ✅ `4bdaf2e5` — On est arrivés.
+- ✅ `38b175b2` — Moi, c'est Bob.
+- ✅ `85eae188` — Tu as vu la mouette, en octobre ?
+- ✅ `2713734b` — Rosy est rentrée. Elle va bien.
+- ✅ `aaaf4e16` — Viens chez nous.
+- ✅ `1bdc693e` — On est huit dans un studio. On s'incruste déjà tous.
+- ✅ `ce1f94ad` — Alors on va te faire de la lumière. Quand tu la vois, tu viens.
 - ✅ `2b830a78` — Tu es sûr ?
 - ✅ `4e2f80de` — Elle n'a rien entendu ?
 - ✅ `b18b3a01` — Tu m'as tenu.
@@ -379,6 +506,7 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `6329612c` — C'est mieux.
 - ✅ `57d320d8` — Chaque fois.
 - ✅ `00955192` — ...merci, Fraisy.
+- ✅ `6583792f` — Bonjour Klara. La nuit, je monte la garde. Tu peux dormir tranquille. Merci de m'avoir emmené. Joyeux Noël.
 - ✅ `4648422b` — ...c'est la mer.
 - ✅ `e9b8e80f` — Un.
 - ✅ `951d88e0` — Deux.
@@ -414,7 +542,6 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `b16ce25e` — Tous les matins je les ramasse, et j'en pose une sur sa table de nuit avant qu'elle ouvre les yeux.
 - ✅ `519f8da4` — Ça fait quatre ans.
 - ✅ `24164d59` — Je vais pas m'arrêter ce matin.
-- ✅ `836a464f` — Non.
 - ✅ `2130bcc0` — J'ai expliqué.
 - ✅ `612c051a` — Tu vois le carré jaune ?
 - ✅ `c7f50d3d` — C'est là qu'on habite.
@@ -422,7 +549,7 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `2673766b` — C'est tout ce qu'il y a à faire. Doudou me l'a dit au début de la nuit et je l'ai pas compris avant maintenant.
 - ✅ `541811c2` — Pardon. Doucement, cette fois.
 
-## cakey (160 répliques)
+## cakey (190 répliques)
 
 **Voix :** Grande peluche, fille, l'âme de la fête. Voix féminine chaleureuse et enjouée, malicieuse (elle garde des surprises).
 
@@ -562,6 +689,35 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `8f5a6e50` — Mais si quelqu'un voulait faire une crêpe cette nuit : farine, œuf, lait. Dans cet ordre.
 - ✅ `ea80d230` — Et sans réveiller celui qui dort sur le tapis.
 - ✅ `40ce28af` — Le sucre est à moi. On verra à la fin.
+- ✅ `a77003e8` — Justement ! Venez tous. Sans courir.
+- ✅ `aefddda2` — C'est bientôt Noël.
+- ✅ `02a33782` — Tu vas voir, Barty. C'est ton premier.
+- ✅ `6e273de0` — Bon. Regardez bien l'appartement, et dites-moi ce que vous voyez.
+- ✅ `03754ad7` — Voilà. Pas une guirlande, pas un sapin. Rien.
+- ✅ `152fc51e` — Elle se réveille, et c'est Noël. Et personne ne lui a rien dit. Surtout pas moi.
+- ✅ `d97835f7` — J'ai fait une liste. Un sapin. Des décorations. Du silence.
+- ✅ `5727c6db` — Mon gâteau n'est pas sur la liste.
+- ✅ `c51df5db` — Il faut d'abord qu'il tienne debout. Je parle du sapin.
+- ✅ `6696b6cf` — Bob, on le laisse dormir.
+- ✅ `396057e4` — Des bougies ! J'en ai toujours sur moi, en cas de fête imprévue.
+- ✅ `9c0945dc` — Merci, Samsam.
+- ✅ `309de652` — J'ai déjà fini ! Quatre pages !
+- ✅ `5cfcba7c` — J'ai écrit tout petit. Et j'ai barré les surprises.
+- ✅ `7f40eb17` — Tu te débrouilles très bien. Je le note, on le fêtera.
+- ✅ `d652ac92` — Bon. Pour la suite, il nous faut quelqu'un de grand.
+- ✅ `4424c476` — Il est MAGNIFIQUE ! Il est tordu, et il est magnifique !
+- ✅ `4e72f425` — Mais il est tout nu. Va voir les autres, chacun a préparé quelque chose.
+- ✅ `5fd39682` — Moi, je dirige. J'ai les pattes prises.
+- ✅ `528e4d57` — Non, Barty.
+- ✅ `832ff15a` — Il ne manque plus que la lumière !
+- ✅ `a25f1cab` — Oui, Barty. C'est ça.
+- ✅ `8ecf5826` — Attendez. Je compte.
+- ✅ `f72cb360` — Bluey. Fraisy. Doudou. Samsam. Rosy. Bob. Barty. Et Bernard.
+- ✅ `b756a40b` — Deux minutes, ça suffit largement.
+- ✅ `1f501f88` — Non. Il manque encore quelqu'un. Il arrive bientôt.
+- ✅ `7e6ffda7` — Samsam. C'est la meilleure idée de l'année.
+- ✅ `c114d082` — Et l'année est presque finie, donc c'est officiel.
+- ✅ `c248e242` — Tout le monde à sa place !
 - ✅ `b63ee832` — rien du tout. pas une fois.
 - ✅ `cf01f1d3` — on a été très forts.
 - ✅ `e7753a83` — il en reste, Bob. il en restera toujours.
@@ -584,10 +740,11 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `92b3d759` — il a mis vingt minutes à choisir. je l'ai laissé faire.
 - ✅ `25fbcce6` — pardon.
 - ✅ `adb1146a` — aujourd'hui, il fait tous les bruits qu'on veut.
+- ✅ `2e548dfe` — Merci de rendre les petits jours importants. Mon gâteau, je ne le partage avec personne. Mais je t'ai gardé une bougie.
 - ✅ `b77f6ce2` — Le gâteau n'a rien. Je l'ai tenu en l'air tout du long.
 - ✅ `97f84187` — Elle s'est rendormie en souriant. Elle devait rêver de quelque chose de joli.
 
-## doudou (135 répliques)
+## doudou (152 répliques)
 
 **Voix :** Très vieil ourson abîmé, le sage. Voix masculine âgée, grave et un peu éraillée, calme, parle lentement.
 
@@ -703,6 +860,22 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `b43462a9` — Laisse-la frapper, mon grand. Puis va la toucher pendant qu'elle se rattrape.
 - ✅ `40125e2c` — Elle vous ramène, mon grand. Regarde-la faire.
 - ✅ `3e671e95` — …le train de Sylt… il y avait du sable dans le wagon…
+- ✅ `777263b5` — Après, on la regarde.
+- ✅ `fe297eac` — J'ai connu un sapin qui tenait dans un verre d'eau.
+- ✅ `094fdf14` — C'était une seule branche, avec un fil doré. Le plus beau de tous.
+- ✅ `8b7c55ec` — Tout le monde était là.
+- ✅ `6a101faf` — Ici, quand on ne veut plus d'une chose, on la pose dehors avec un mot. « Zu verschenken ».
+- ✅ `ebf70913` — « À donner ». J'ai attendu une nuit avec ce mot-là, moi aussi, il y a longtemps.
+- ✅ `b76cddf8` — Après, quelqu'un est passé.
+- ✅ `cf49c02a` — Autrefois, on les plantait dans un seau, avec des cailloux.
+- ✅ `d1e392d6` — Tu vois. Tu savais déjà.
+- ✅ `9eb71de7` — Approche, mon grand. Il y a une couture, là, sous mon bras. Tire.
+- ✅ `d14d6d59` — Elle a fait tous mes Noëls. Je la gardais au chaud.
+- ✅ `c03e555d` — Moi aussi. On n'a jamais raté un sapin.
+- ✅ `3a3f8d53` — Ma patte tremble un peu. Tu me tiens la feuille ?
+- ✅ `729d2185` — Assieds-toi quand tu veux. Un sapin, ça se regarde assis.
+- ✅ `e619d858` — Non. Il a fini sa journée.
+- ✅ `5c68ca8d` — Voilà. Comme dans le verre d'eau.
 - ✅ `c02c12b9` — Ferme la fenêtre, mon grand.
 - ✅ `8c99c807` — Voilà.
 - ✅ `70e5aedd` — Rien.
@@ -724,10 +897,11 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `33dbe71f` — Elle avait un sac trop lourd et un papier avec une adresse dessus.
 - ✅ `81147ffe` — Elle a regardé l'immeuble longtemps avant de monter.
 - ✅ `d3eb4711` — Elle comptait les fenêtres.
+- ✅ `9f7beded` — Je suis tout usé parce que tu m'as beaucoup serré. Je n'échangerais pas une seule couture. Merci, ma grande.
 - ✅ `36d34340` — Moi, je n'ai pas couru. À mon âge, on fait le mort sur place. Personne ne voit la différence.
 - ✅ `8587deff` — Elle a le sommeil de ceux qui se sentent chez eux, mon grand. Mais ne tire pas trop sur la corde.
 
-## fraisy (80 répliques)
+## fraisy (98 répliques)
 
 **Voix :** Petite lapine, oreilles en fraise. Voix aiguë de petite fille, espiègle, gourmande, rieuse, un peu chaotique.
 
@@ -791,6 +965,23 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `45b644c3` — …y a quelqu'un ?
 - ✅ `ab03b684` — Y a quelqu'un qui marche sur la pointe des pattes. Je dis ça, je dis rien.
 - ✅ `9abfc7d9` — Si c'est toi Bob, t'as intérêt à m'en garder.
+- ✅ `41c6e0d4` — C'est quand on mange !
+- ✅ `f5792717` — Je vois rien.
+- ✅ `c6033ec4` — Je fais des biscuits ! J'en ai fait douze !
+- ✅ `344d267e` — Je goûte. Un cuisinier, ça goûte.
+- ✅ `1a8db2cb` — CELLE QUI A VOLÉ ROSY ?!
+- ✅ `61ee812a` — Ah oui. C'est vrai que ça compte.
+- ✅ `b95f8eb0` — Tiens. C'est le plus beau.
+- ✅ `082fded5` — Un sapin couché, c'est un buisson ! Mets-le debout, et je te donne un truc.
+- ✅ `6202f57d` — J'ai fait une guirlande en pop-corn ! Elle fait deux mètres !
+- ✅ `64211637` — Elle faisait deux mètres.
+- ✅ `9d4000ea` — Merci ! C'est moi qui ai choisi lesquels garder.
+- ✅ `64c4bf62` — Je peux dessiner une crêpe ?
+- ✅ `1f038eac` — Et si je rate, je peux manger la feuille ?
+- ✅ `9f42c77c` — J'ai remis des biscuits au four. Ceux-là, je les garde. Dans mon ventre.
+- ✅ `96a4e49d` — J'arrive ! Je suis légère ! Presque !
+- ✅ `9fa997bc` — Oh.
+- ✅ `d0ba8565` — Alors on coupe le gâteau ?
 - ✅ `1e4ecdd3` — ROSY ! t'as une odeur de brindille ! t'as une odeur de brindille et de— attends, tu sens la mer ?
 - ✅ `edaa8643` — elle pleure pas, Bluey, elle a du glaçage dans l'œil. c'est très fréquent.
 - ✅ `764ea531` — joyeux 8 octobre ! est-ce qu'on peut le refaire demain ?
@@ -809,10 +1000,11 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `3f1efeaa` — j'ai vérifié qu'elle était bonne. c'est différent. si elle était pas bonne tu aurais été déçu et j'ai pris ce risque pour toi.
 - ✅ `cd2adef1` — de rien !! elle est très bonne !! il en reste les trois quarts !!
 - ✅ `b772ad48` — ...les deux tiers.
+- ✅ `ea5fcf33` — Merci pour les miettes ! Je t'avais mis un biscuit avec la lettre. C'était un très bon biscuit.
 - ✅ `8ac67440` — J'ai fait la morte tellement bien que j'ai failli m'endormir pour de vrai.
 - ✅ `daab7d2d` — Si elle se réveille pour de bon, on lui propose un jus de mangue. Ça calme tout le monde.
 
-## rosy (79 répliques)
+## rosy (103 répliques)
 
 **Voix :** Lapine blanche avec une rose. Voix féminine douce, tendre, posée, un peu rêveuse.
 
@@ -861,6 +1053,29 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `43884389` — Et le matin, il y en a toujours une posée bien à plat sur la table. Je n'ai jamais su qui faisait ça.
 - ✅ `d84105c8` — Et voilà. Personne n'aura rien vu.
 - ✅ `f2f1cd58` — Oh non.
+- ✅ `2555532c` — Klara travaille tout le temps, en ce moment. Elle n'a pas eu une minute.
+- ✅ `35206fa5` — Bob, attends !
+- ✅ `b4ae1877` — Prends mon ruban. Pour attacher le sapin. Et pour penser à revenir.
+- ✅ `8ec67d41` — Tu redescends ce mur. Encore.
+- ✅ `4a754f23` — Fais attention quand même.
+- ✅ `486907b4` — Tu crois qu'elle sera contente ?
+- ✅ `635aec49` — Et nous, on sera ensemble pour Noël.
+- ✅ `5a60064e` — Il fait moins quatre, dehors.
+- ✅ `a771ba24` — Moi aussi, et j'ai froid pour toi.
+- ✅ `8050260a` — Pour attacher le sapin. Et pour que tu penses à revenir.
+- ✅ `2552554f` — Montre tes pattes. La guirlande t'a fait mal ?
+- ✅ `bd17100c` — Un peu, ça compte aussi.
+- ✅ `8dadf3bf` — J'ai gardé les rubans de tous les cadeaux de l'année.
+- ✅ `61cf9712` — Klara les jette. Moi, je les repêche.
+- ✅ `2a426ef8` — Il a fait de la luge avec Bob. C'est mon préféré.
+- ✅ `0db6db1b` — Tu crois qu'elle sait qu'on l'aime ?
+- ✅ `2e428f93` — Alors pourquoi on l'écrit ?
+- ✅ `4ae88b1c` — Bob a encore de la neige dans les oreilles. Je le laisse croire que je n'ai rien vu.
+- ✅ `467e428e` — Bob, tu as de la neige jusque dans les oreilles.
+- ✅ `7a847a56` — Descends doucement. Doucement. Doucement !
+- ✅ `3fd12d5f` — C'est toi qui m'as vue partir, en octobre ?
+- ✅ `4f79a9a7` — Tu étais le seul à regarder. Merci.
+- ✅ `f8f6692e` — On n'a pas d'argent. On n'a même pas de poches.
 - ✅ `1557cec7` — Est-ce que quelqu'un a froid ? Bluey, tu as les oreilles gelées.
 - ✅ `486af4b1` — Bob. C'est—
 - ✅ `77cdabe6` — Bob, tu devrais t'asseoir. Tu as descendu un mur.
@@ -874,6 +1089,7 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `856c4f02` — Et je me suis dit que le 8, une crêpe, c'était—
 - ✅ `90a836ad` — Tu l'as gardé trois semaines.
 - ✅ `3152f454` — Bob, aujourd'hui tu as été enlevé par une mouette.
+- ✅ `8d2d3e22` — Merci de nous asseoir l'un à côté de l'autre, Bob et moi, quand tu fais ton lit. Tu crois qu'on ne le remarque pas. On le remarque.
 - ✅ `aa7bf688` — Bob ?
 - ✅ `160b20ef` — Bob, tu es— qu'est-ce que tu fais ic—
 - ✅ `c9bd2343` — Est-ce que tout le monde va bien ? Est-ce que Bluey a dormi ? Il ne dort jamais quand il y a du bruit.
@@ -896,7 +1112,7 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `f30fb3fb` — Est-ce que tu viens de discuter avec une mouette ?
 - ✅ `a0201439` — Oui.
 
-## samsam (83 répliques)
+## samsam (127 répliques)
 
 **Voix :** Très gros ourson gris en pyjama, garçon. Voix grave, lente, gentille et rassurante, un peu timide.
 
@@ -976,10 +1192,54 @@ Chaque réplique s'enregistre dans **assets/voix/** sous le nom indiqué (`.mp3`
 - ✅ `7639c454` — Elle revient. Elle va repasser. Je ne lâche pas.
 - ✅ `e8240dd2` — Je ne lâche pas, Bob.
 - ✅ `db06d323` — ROSY ?
+- ✅ `fef8cda5` — Cette nuit ?
+- ✅ `335fd75d` — Je tiens.
+- ✅ `8d7f3106` — Je peux aider ?
+- ✅ `6bf07498` — D'accord. Je reste prêt.
+- ✅ `4cdb58a3` — Quand tu veux descendre, je suis là.
+- ✅ `fd3cc99f` — Il a l'habitude, maintenant.
+- ✅ `2f340f4a` — Alors il y a un carton, dans les rangements. Il y a « Noël » écrit dessus.
+- ✅ `d13f752a` — J'ai dormi contre tout l'été. Il fait un petit bruit de verre.
+- ✅ `8a73bfc5` — Elle est très bien comme ça.
+- ✅ `2f1f26b2` — Il a voyagé.
+- ✅ `b09f30db` — Celle-là est ronde.
+- ✅ `75365cea` — C'est vrai. De loin, elles sont rondes.
+- ✅ `607cb811` — M, A, M, A, N.
+- ✅ `6b704a95` — Oui. C'est pour que ça dure.
+- ✅ `cf9beec5` — Un peu. C'est pas grave.
+- ✅ `b679cf05` — Celui-là est mouillé.
+- ✅ `74f4f45a` — Pour les jours où elle oublie.
+- ✅ `fe62e516` — Il est beau, ton gâteau.
+- ✅ `ae4ec0ef` — Je t'ai donné une feuille.
+- ✅ `ecfaa0bb` — Pas encore. Bientôt.
+- ✅ `4286e1c0` — Tu me dis, et je t'aide.
+- ✅ `93253de4` — Il y a un seau dans la douche.
+- ✅ `a5b9ac52` — Elle est un peu abîmée.
+- ✅ `d19d2fd3` — Dors. Je m'occupe de la suite.
+- ✅ `0cc81ca6` — Qu'est-ce que tu fais, la nuit, quand elle dort ?
+- ✅ `a6571dbf` — Écris ça.
+- ✅ `dfd35a8c` — Je fais juste ce qu'on me demande.
+- ✅ `86b2356b` — Oui. C'est très bien.
+- ✅ `ab0f56f9` — Moi ?
+- ✅ `dc32e506` — Oui. D'accord. Oui.
+- ✅ `4332b1bf` — Pardon. Je t'emprunte.
+- ✅ `1cd3e391` — Je comprends.
+- ✅ `2aeec10b` — Moi aussi, je penche. C'est rien.
+- ✅ `0ff2f3be` — Il reste l'étoile.
+- ✅ `73fbe70c` — Monte. Je te porte.
+- ✅ `4cba2714` — Vous n'êtes jamais trop lourds.
+- ✅ `45619f66` — Elle a tenu Bob. Elle peut bien tenir une nuit de plus.
+- ✅ `9f32d7d3` — Une chacun.
+- ✅ `66bee14e` — C'était pour toi. Entre, il fait chaud.
+- ✅ `3f836664` — On pourrait lui dire merci.
+- ✅ `32a47f37` — Par écrit. Chacun sa lettre.
+- ✅ `ed035cbd` — Là. À côté de moi.
+- ✅ `27e35cd3` — Encore un peu. C'est presque prêt.
 - ✅ `b5754486` — Tu es rentré.
 - ✅ `41c0634f` — J'ai senti quand tu es arrivé au bout. La corde a fait un bruit différent.
 - ✅ `7496181c` — Je n'avais rien d'autre à faire.
 - ✅ `516edadf` — Mon pyjama sent la pluie.
 - ✅ `00aadda7` — C'est la première fois qu'il va quelque part.
+- ✅ `15f3937d` — Je prends beaucoup de place dans ton lit. Tu ne m'as jamais demandé de me pousser. Merci.
 - ✅ `54cdf758` — Pour une fois, ne pas pouvoir me lever, ça m'a arrangé.
 - ✅ `3bdafadd` — Elle a dit un mot en dormant. Je crois que c'était un prénom.

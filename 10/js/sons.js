@@ -110,6 +110,16 @@ const SONS = {
     dehors:         { fichier: "Patterns_On_The_Glass.mp3", debut: 0, fin: 172, depart: 36, volume: 0.20 },
     pluie:          { fichier: "wind_trough_window.mp3", debut: 1.2, volume: 0.2, vitesse: 1.6 },
 
+    // ---- le chapitre 3 : les trois musiques de Noël d'Evan ----
+    // « tardif » : 4 Mo chacune, donc téléchargées seulement quand on
+    // arrive au chapitre 3 (musiqueDeNoel, dans noel_decor.js).
+    // « noel » : elles se poussent moins que les autres pendant les
+    // petits jeux, parce que la luge et le sapin se jouent AVEC.
+    // « fin » : on reboucle avant le fondu de sortie (mesuré).
+    noel_appart:    { fichier: "noel_appart.mp3", fin: 169, volume: 0.15, tardif: true, noel: true },
+    noel_neige:     { fichier: "noel_neige.mp3", fin: 168, volume: 0.2, tardif: true, noel: true },
+    noel_matin:     { fichier: "noel_matin.mp3", fin: 167, volume: 0.18, tardif: true, noel: true },
+
     // ---- l'acte II ----
     mystique:       { fichier: "mystic_sounds.mp3", volume: 0.45 },
     prise:          { fichier: "click_text.mp3", debut: 0.14, duree: 0.2, volume: 0.9, vitesse: 0.55 },
@@ -121,7 +131,7 @@ const SONS = {
 // La hauteur du babillage de chacun (1 = normale).
 const VOIX = {
     bob: 0.85, samsam: 0.68, doudou: 0.78, cakey: 1.12,
-    fraisy: 1.25, bluey: 1.45, rosy: 1.18,
+    fraisy: 1.25, bluey: 1.45, rosy: 1.18, bernard: 1.2, barty: 1.5,
 };
 
 const CLE_SON_COUPE = "bob-octobre-son-coupe";
@@ -160,11 +170,19 @@ function preparerLesSons() {
         son.branche = true;
         const debloquer = function () {
             if (!son.ctx) demarrerAudio();
-            else if (son.ctx.state === "suspended") son.ctx.resume();
+            else if (son.ctx.state !== "running") son.ctx.resume();
         };
         window.addEventListener("pointerdown", debloquer);
         window.addEventListener("touchstart", debloquer);
         window.addEventListener("keydown", debloquer);
+
+        // Une page cachée se tait : sinon, avec deux onglets ouverts (ou
+        // le téléphone verrouillé), deux musiques se superposent.
+        document.addEventListener("visibilitychange", function () {
+            if (!son.ctx) return;
+            if (document.hidden) son.ctx.suspend();
+            else son.ctx.resume();
+        });
     }
 
     creerBoutonDuSon();
@@ -183,7 +201,9 @@ function preparerLesSons() {
         // ⚠️ AVANT le test sur Bob : à l'acte III, Bob n'est pas un
         // objet de la scène (acte3.js le dessine lui-même), et la
         // musique resterait bloquée au volume de la dernière phrase.
+        const noel = SONS[son.musiqueEnCours].noel;
         const pousse = son.morceauJusquA > son.ctx.currentTime ? 0.2
+            : noel ? (dialogueEnCours() || voix.lecture ? 0.5 : 1)
             : (jeuEnCours() ? 0.15 : (dialogueEnCours() ? 0.65 : 1));
         if (pousse !== son.pousseMusique && son.boucles[son.musiqueEnCours]) {
             son.pousseMusique = pousse;
@@ -237,6 +257,7 @@ function demarrerAudio() {
     const optionnels = [];
     Object.keys(SONS).forEach(function (nom) {
         const f = SONS[nom].fichier;
+        if (SONS[nom].tardif) return;
         if (fichiers.indexOf(f) < 0) fichiers.push(f);
         if (SONS[nom].optionnel && optionnels.indexOf(f) < 0) optionnels.push(f);
     });
@@ -453,7 +474,7 @@ function creerBoutonDuSon() {
         signe.pos = p;
         signe.text = son.coupe ? "×" : "♪";
         // Caché pendant les dialogues : la boîte prend le bas de l'écran.
-        const visible = !dialogueEnCours() && !jeuEnCours();
+        const visible = !dialogueEnCours() && !jeuEnCours() && !document.getElementById("accueil");
         son.bouton.opacity = visible ? 0.55 : 0;
         signe.opacity = visible ? 1 : 0;
     };
