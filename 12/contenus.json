@@ -133,10 +133,9 @@
   {
     "jour": 15,
     "type": "surprise",
-    "icone": "bulle",
-    "titre": "Un bubble tea sur moi",
-    "texte": "Le parfum de ton choix, la taille de ton choix. Regarde ton compte.",
-    "pourEvan": "Virement bubble tea (≈ 6 €)."
+    "icone": "cadeau",
+    "titre": "Ooopss encore des bonbons !",
+    "texte": "Va vite piocher un petit paquet de bonbon dans le carton Haribo",
   },
   {
     "jour": 16,
