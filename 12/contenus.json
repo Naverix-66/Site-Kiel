@@ -121,22 +121,21 @@
   {
     "jour": 14,
     "type": "lien",
-    "icone": "musique",
-    "titre": "Notre chanson",
-    "texte": "Mets tes écouteurs et ferme les yeux trois minutes. Je suis là.",
+    "icone": "cadeau",
+    "titre": "Les doudous préparent Noël",
+    "texte": "Il neige sur Kiel, et il n'y a pas de sapin. Cette nuit, pendant que tu dors, Bob et toute la bande te préparent une surprise. Mets le son, et ouvre le chapitre 3.",
     "bouton": {
-      "texte": "Écouter",
-      "lien": ""
+      "texte": "Ouvrir le chapitre 3",
+      "lien": "../10/octobre.html"
     },
-    "pourEvan": "Coller le lien de votre chanson dans bouton.lien."
+    "pourEvan": "Rien à faire : le lien ouvre le choix du chapitre, avec le nouveau chapitre 3."
   },
   {
     "jour": 15,
     "type": "surprise",
-    "icone": "bulle",
-    "titre": "Un bubble tea sur moi",
-    "texte": "Le parfum de ton choix, la taille de ton choix. Regarde ton compte.",
-    "pourEvan": "Virement bubble tea (≈ 6 €)."
+    "icone": "cadeau",
+    "titre": "Ooopss encore des bonbons !",
+    "texte": "Va vite piocher un petit paquet de bonbons dans le carton Haribo !"
   },
   {
     "jour": 16,
