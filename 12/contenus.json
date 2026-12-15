@@ -139,11 +139,14 @@
   },
   {
     "jour": 16,
-    "type": "bon",
-    "icone": "couverts",
-    "titre": "Un resto, tu choisis",
-    "texte": "N'importe lequel. Même celui dont je n'arrive pas à prononcer le nom.",
-    "validite": "À utiliser à nos retrouvailles"
+    "type": "lien",
+    "icone": "enveloppe",
+    "titre": "Une petite lettre pour toi",
+    "texte": "Pour te partager toute ma force pendant tes exams. T'es courageuse mon cœur, tes efforts vont payer ! Prends soin de toi et donne tout, encore quelques jours… après, tu pourras enfin te reposer ❤️",
+    "bouton": {
+      "texte": "Lire ma lettre",
+      "lien": "https://think-of-you.vercel.app/card/7662f1cd"
+    }
   },
   {
     "jour": 17,
