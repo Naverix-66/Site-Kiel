@@ -151,10 +151,10 @@
   {
     "jour": 17,
     "type": "surprise",
-    "icone": "sapin",
-    "titre": "Ce soir, marché de Noël",
-    "texte": "Ton vin chaud et ta gourmandise sont payés. Une seule condition : m'envoyer une photo.",
-    "pourEvan": "Virement (≈ 10 €) dans la journée."
+    "icone": "couverts",
+    "titre": "Ce soir, c'est moi qui régale",
+    "texte": "Je m'occupe de ton repas de ce soir. T'as juste à me dire une heure, et je m'occupe de tout le reste ❤️",
+    "pourEvan": "Lui demander l'heure, puis commander le repas livré le 17."
   },
   {
     "jour": 18,
