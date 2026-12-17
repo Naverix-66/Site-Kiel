@@ -158,13 +158,12 @@
   },
   {
     "jour": 18,
-    "type": "mot",
-    "titre": "Une question pour toi",
-    "texte": "Quel a été ton plus beau moment de l'année ? Réponds-moi, je veux tous les détails.",
-    "bouton": {
-      "texte": "Lui répondre",
-      "sms": true
-    }
+    "type": "surprise",
+    "icone": "cadeau",
+    "pluie": "oursons",
+    "titre": "Le gros paquet !",
+    "texte": "Aujourd'hui, c'est le jackpot : le gros paquet de bonbons est tout à toi. Régale-toi ❤️",
+    "pourEvan": "Le gros paquet de bonbons (déjà chez elle)."
   },
   {
     "jour": 19,
