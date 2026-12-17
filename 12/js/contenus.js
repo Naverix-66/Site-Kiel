@@ -42,6 +42,8 @@
    bouton     { texte: "Écouter", lien: "https://…" }
               ou { texte: "Répondre", sms: true } (ouvre Messages
               vers CONFIG.telephone)
+   pluie      "oursons" → une pluie d'oursons en gélatine quand la carte
+              s'ouvre
    pourEvan   ton pense-bête : n'apparaît QUE dans le planning dev
    ============================================================ */
 

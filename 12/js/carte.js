@@ -438,6 +438,7 @@ const CARTE = (function () {
             // Le moment où la carte « se pose » : paillettes et carillon.
             setTimeout(function () {
                 DECOR.eclater(centre.x, centre.y, premiereFois ? 80 : 30, premiereFois ? 1 : 0.6);
+                if (contenu.pluie === "oursons") DECOR.pluieOursons(premiereFois ? 70 : 35);
                 SONS.carillon();
             }, duree * 0.8);
 

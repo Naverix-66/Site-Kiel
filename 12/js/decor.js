@@ -135,6 +135,102 @@ const DECOR = (function () {
     }
 
     /* ------------------------------------------------------------
+       LA PLUIE D'OURSONS (« pluie": "oursons" sur une case)
+       ------------------------------------------------------------
+       Un ourson en gélatine = des ronds et des ovales (tête, oreilles,
+       ventre, pattes) dessinés une seule fois par couleur dans un petit
+       canvas, puis recopiés en tournant pendant qu'ils tombent.
+       ------------------------------------------------------------ */
+    const COULEURS_OURSONS = [
+        [232, 52, 60], [255, 140, 30], [255, 205, 40], [90, 190, 70], [250, 245, 235], [200, 40, 120],
+    ];
+    const spritesOursons = COULEURS_OURSONS.map(function (c) {
+        const s = document.createElement("canvas");
+        s.width = 64;
+        s.height = 80;
+        const p = s.getContext("2d");
+        const plein = "rgba(" + c.join(",") + ",0.88)";
+        const sombre = "rgba(" + c.map(function (v) { return Math.round(v * 0.72); }).join(",") + ",0.9)";
+        function rond(x, y, rx, ry) {
+            p.beginPath();
+            p.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+            p.fill();
+        }
+        // une ombre plus foncée sur le bord, puis le corps translucide
+        [[sombre, 0], [plein, -1.6]].forEach(function (couche) {
+            p.fillStyle = couche[0];
+            const d = couche[1];
+            rond(18, 12, 7 + d, 7 + d);            // oreilles
+            rond(46, 12, 7 + d, 7 + d);
+            rond(32, 24, 16 + d, 14 + d);          // tête
+            rond(32, 52, 17 + d, 19 + d);          // ventre
+            rond(14, 44, 7 + d, 9 + d);            // bras
+            rond(50, 44, 7 + d, 9 + d);
+            rond(20, 70, 9 + d, 8 + d);            // pieds
+            rond(44, 70, 9 + d, 8 + d);
+        });
+        // le reflet de la gélatine
+        p.fillStyle = "rgba(255,255,255,0.55)";
+        rond(25, 19, 4, 3);
+        rond(25, 45, 3.5, 7);
+        // le petit museau
+        p.fillStyle = "rgba(255,255,255,0.25)";
+        rond(32, 29, 6, 4);
+        return s;
+    });
+    const oursons = [];
+
+    function pluieOursons(nombre) {
+        if (MOUVEMENT_REDUIT) nombre = Math.round(nombre / 3);
+        for (let i = 0; i < nombre; i++) {
+            oursons.push({
+                x: Math.random() * largeur,
+                y: -60 - Math.random() * hauteur * 0.9,      // ils n'arrivent pas tous en même temps
+                vx: hasard(-30, 30),
+                vy: hasard(60, 160),
+                rotation: Math.random() * Math.PI * 2,
+                vitesseRotation: hasard(-3, 3),
+                taille: hasard(0.45, 0.8),
+                sprite: spritesOursons[i % spritesOursons.length],
+                rebonds: 0,
+                vie: 0,
+            });
+        }
+    }
+
+    function dessinerOursons(dt) {
+        for (let i = oursons.length - 1; i >= 0; i--) {
+            const o = oursons[i];
+            o.vie += dt;
+            o.vy += 520 * dt;                      // la gravité
+            o.x += o.vx * dt;
+            o.y += o.vy * dt;
+            o.rotation += o.vitesseRotation * dt;
+            // un petit rebond « gélatine » sur le bas de l'écran
+            if (o.y > hauteur - 20 && o.vy > 0 && o.rebonds < 2) {
+                o.y = hauteur - 20;
+                o.vy *= -0.38;
+                o.vx *= 0.7;
+                o.vitesseRotation *= 0.5;
+                o.rebonds++;
+            }
+            const opacite = o.vie > 4.5 ? Math.max(0, 1 - (o.vie - 4.5) / 0.8) : 1;
+            if (opacite <= 0 || o.y > hauteur + 80) {
+                oursons.splice(i, 1);
+                continue;
+            }
+            pinceauPaillettes.save();
+            pinceauPaillettes.globalAlpha = opacite;
+            pinceauPaillettes.translate(o.x, o.y);
+            pinceauPaillettes.rotate(o.rotation);
+            pinceauPaillettes.scale(o.taille, o.taille);
+            pinceauPaillettes.drawImage(o.sprite, -32, -40);
+            pinceauPaillettes.restore();
+        }
+    }
+
+
+    /* ------------------------------------------------------------
        LA BOUCLE D'ANIMATION
        ------------------------------------------------------------ */
     let derniereImage = 0;
@@ -185,6 +281,7 @@ const DECOR = (function () {
 
     function dessinerPaillettes(dt) {
         pinceauPaillettes.clearRect(0, 0, largeur, hauteur);
+        if (oursons.length) dessinerOursons(dt);
         if (eclats.length) {
             // « lighter » : les couleurs s'additionnent, ce qui fait briller
             pinceauPaillettes.globalCompositeOperation = "lighter";
@@ -240,6 +337,9 @@ const DECOR = (function () {
 
         // Une gerbe de paillettes au point (x, y) de l'écran.
         eclater: eclater,
+
+        // Une pluie d'oursons en gélatine sur tout l'écran.
+        pluieOursons: pluieOursons,
 
         // Une gerbe centrée sur un élément de la page.
         eclaterSur: function (element, nombre, force) {
