@@ -179,10 +179,10 @@
   {
     "jour": 20,
     "type": "surprise",
-    "icone": "cadeau",
-    "titre": "Un colis arrive",
-    "texte": "Guette le facteur aujourd'hui : il a quelque chose pour toi.",
-    "pourEvan": "Commander un petit cadeau livré le 20."
+    "icone": "enveloppe",
+    "titre": "Boîte aux lettres !",
+    "texte": "Normalement, une petite surprise t'attend, cachée !",
+    "pourEvan": "La surprise doit être dans sa boîte aux lettres le 20."
   },
   {
     "jour": 21,
