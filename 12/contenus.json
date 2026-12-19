@@ -167,11 +167,14 @@
   },
   {
     "jour": 19,
-    "type": "photo",
-    "image": "assets/souvenir_2.jpg",
-    "titre": "Nous deux",
-    "legende": "Ma photo préférée. De loin.",
-    "pourEvan": "Déposer une photo dans 12/assets/souvenir_2.jpg."
+    "type": "lien",
+    "icone": "film",
+    "titre": "Une petite vidéo de nous deux",
+    "texte": "Mets le son, et souris : c'est nous ❤️",
+    "bouton": {
+      "texte": "Regarder",
+      "lien": "https://youtu.be/JgwDuBsEX6I"
+    }
   },
   {
     "jour": 20,
