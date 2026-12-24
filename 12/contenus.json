@@ -186,33 +186,34 @@
   },
   {
     "jour": 21,
-    "type": "bon",
-    "icone": "lune",
-    "titre": "Le premier câlin",
-    "texte": "Celui des retrouvailles. Dix minutes minimum, sans téléphone, sans regarder l'heure.",
-    "validite": "À utiliser à nos retrouvailles"
+    "type": "surprise",
+    "icone": "cadeau",
+    "titre": "Un dernier petit paquet",
+    "texte": "Va piocher un dernier petit paquet de bonbons. Régale-toi ❤️"
   },
   {
     "jour": 22,
     "type": "surprise",
-    "icone": "soleil",
-    "titre": "Le petit-déjeuner",
-    "texte": "Croissants, jus d'orange et grasse matinée. C'est réglé, regarde ton compte.",
-    "pourEvan": "Virement petit-déj (≈ 8 €) avant 9 h."
+    "icone": "tasse",
+    "titre": "Toi et moi",
+    "texte": "Ce soir, direction Cup & Cino ! ❤️",
+    "pourEvan": "Cup & Cino le 22 au soir."
   },
   {
     "jour": 23,
-    "type": "mot",
-    "titre": "Demain…",
-    "texte": "Plus qu'une case. La plus belle, tout en haut. Dors bien."
+    "type": "surprise",
+    "icone": "tasse",
+    "titre": "Demain, c'est le grand jour",
+    "texte": "En attendant, je t'offre un bon petit café pour te réveiller ☕",
+    "pourEvan": "Le café du 23 au matin."
   },
   {
     "jour": 24,
     "type": "surprise",
     "icone": "cadeau",
     "grattage": true,
-    "titre": "Joyeux Noël, Klara",
-    "texte": "Ton vrai cadeau t'attend. Appelle-moi, je veux voir ta tête quand tu l'ouvres.",
-    "pourEvan": "Le cadeau principal : envoyé à temps, ou caché quelque part."
+    "titre": "Joyeux Noël !!!",
+    "texte": "Ce soir, tu ouvres enfin tes cadeaux, Klara 🤫❤️",
+    "pourEvan": "Les cadeaux de Noël."
   }
 ]
